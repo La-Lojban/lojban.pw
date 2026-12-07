@@ -14,15 +14,15 @@
 1,13,,2,"Lähe nyt kanssa laulamahan,",,"Мы споем с тобою вместе,",runo_only,ordinal_candidate,ko zi klama kansa mu'i,"Come soon and join me, moved by the wish",?-^-^-^-,MATCH
 1,14,,2,Saa kera sanelemahan.,,Мы с тобой промолвим слово.,runo_only,ordinal_candidate,lo nu sanga gi'e bacru,to sing and to speak.,?-^-?-^-,MATCH
 1,15,,2,"Yhtehen yhyttyämme,",,"Наконец мы увидались,",runo_only,ordinal_candidate,.i mi'o pu zi simpenmi,You and I have just met,?-^-?-^-,MATCH
-1,16,,2,Kahta'alta käytyämme;,,С двух сторон теперь сошлися!,runo_only,ordinal_candidate,ba lo nu relfarkla ba'o,after we had come from opposite directions.,?-^-^-^-,MATCH
-1,17,,2,"Harvoin yhtehen yhymme,",,"Редко мы бываем вместе,",runo_only,ordinal_candidate,.i ca sotroi lo nu mi'o,It is now a rare occasion when you and I,?-^-?-^-,MATCH
-1,18,,2,Saamme toinen toisihimme,,Редко ходим мы друг к другу,runo_only,ordinal_candidate,ca simpenmi vi le stuzi,"meet each other in this place,",?-^-?-^-,MATCH
+1,16,,2,Kahta'alta käytyämme;,,С двух сторон теперь сошлися!,runo_only,ordinal_candidate,ba le nu mi'o relfarkla,after we came from two different directions.,?-^-?-^-,MATCH
+1,17,,2,"Harvoin yhtehen yhymme,",,"Редко мы бываем вместе,",runo_only,ordinal_candidate,.i ca sotroi le nu mi'o,It is now a rare occasion,?-^-?-^-,MATCH
+1,18,,2,Saamme toinen toisihimme,,Редко ходим мы друг к другу,runo_only,ordinal_candidate,ca simpenmi vi le stuzi,"when we meet each other in this place,",?-^-?-^-,MATCH
 1,19,,2,"Näillä raukoilla rajoilla,",,"На пространстве этом бедном,",runo_only,ordinal_candidate,pe le pindi jimte vi ti,"here at the edge of these poor borderlands,",?-^-^-^-,MATCH
 1,20,20,2,Poloisilla Pohjan mailla.,,В крае севера убогом.,runo_only,ordinal_candidate,vi le betri berti tumla,in the harsh lands of the north.,?-^-^-^-,MATCH
 1,21,,3,"Lyökämme käsi kätehen,",,"Так давай свои мне руки,",runo_only,ordinal_candidate,.i .e'o co'a simjorne,"Please, let us join",?-^-?-^-,MATCH
 1,22,,3,"Sormet sormien lomahan,",,"Пальцы наши вместе сложим,",runo_only,ordinal_candidate,fa le xance .e le degji,"hands and fingers,",?-^-?-^-,MATCH
 1,23,,3,"Lauloaksemme hyviä,",,"Песни славные споем мы,",runo_only,ordinal_candidate,te zu'e le nu fa mi'o,so that you and I,?-^-?-^-,MATCH
-1,24,,3,"Parahia pannaksemme,",,Начиная с самых лучших;,runo_only,ordinal_candidate,sanga le rairsagzgi ca'o,"can go on singing the finest songs,",^-^-^-^-,MATCH
+1,24,,3,"Parahia pannaksemme,",,Начиная с самых лучших;,runo_only,ordinal_candidate,sanga fe le zabna zgike,"can sing the nice music,",^-^-^-^-,MATCH
 1,25,,3,"Kuulla noien kultaisien,",,"Пусть друзья услышат пенье,",runo_only,ordinal_candidate,te zu'e le nu le dirba,so that our dear ones,?-^-?-^-,MATCH
 1,26,,3,"Tietä mieli-tehtoisien,",,Пусть приветливо внимают,runo_only,ordinal_candidate,ca'o tirna gi'e jimpe,"can listen and understand,",?-^-?-^-,MATCH
 1,27,,3,"Nuorisossa nousevassa,",,"Меж растущей молодежью,",runo_only,ordinal_candidate,vi le ma'a banro verba,"among our growing children,",?-^-^-^-,MATCH
@@ -46,7 +46,7 @@
 1,45,,5,Sampo ei puuttunut sanoja,,Пели мне они о Сампо,runo_only,ordinal_candidate,.i la .SAmpom. sorvlaralte,"Sampo kept many words in store,",?-^---^-,MATCH
 1,46,,5,Eikä Louhi luottehia:,,"И о чарах хитрой Лоухи,",runo_only,ordinal_candidate,".i la .LO,u'is. sormafsku",and Louhi uttered spell after spell.,?-^---^-,MATCH
 1,47,,5,"Vanheni sanoihin sampo,",,"И старело Сампо в песнях,",runo_only,ordinal_candidate,.i la .SAmpom. vlatolci'o,"Sampo grew old among words,",?-^---^-,MATCH
-1,48,,5,"Katoi Louhi luottehisin,",,"И от чар погибла Лоухи,",runo_only,ordinal_candidate,".i la .LO,u'is. mafcanci",and Louhi vanished amid her spells.,?-^---^-,MATCH
+1,48,,5,"Katoi Louhi luottehisin,",,"И от чар погибла Лоухи,",runo_only,ordinal_candidate,".i la .LO,u'is. mafcanci",and Louhi vanished from spells.,?-^---^-,MATCH
 1,49,,5,"Virsihin Wipunen kuoli,",,"С песней Випунен скончался,",runo_only,ordinal_candidate,.i la .VIpunen. sagmorsi,"Vipunen died while singing,",?-^---^-,MATCH
 1,50,50,5,Lemminkäinen leikkilöihin.,,В битве умер Лемминкяйнен.,runo_only,ordinal_candidate,.i la .LEMinkainen. jvimro,and Lemminkäinen died in a contest.,?-^---^-,MATCH
 1,51,,6,"Viel' on muitaki sanoja,",,Слов других храню немало,runo_only,ordinal_candidate,.i mi cilre fe le du'u,I learned,?-^-?-^-,MATCH
@@ -54,9 +54,9 @@
 1,53,,6,"Tie-ohesta tempomia,",,"Я нарвал их на тропинке,",runo_only,ordinal_candidate,kei ne'a le klaji .i mi,there beside the road. I,?-^-^-^-,MATCH
 1,54,,6,"Kanervoista katkomia,",,"Их на вереске сломал я,",runo_only,ordinal_candidate,vimcu fi le spatrkanerva,"took them from the heather,",^-^---^-,MATCH
 1,55,,6,"Risukoista riipomia,",,"Их с кусточков отломил я,",runo_only,ordinal_candidate,gi'e lacpu fi le demspa,pulled them from brushwood,?-^-?-^-,MATCH
-1,56,,6,"Vesoista vetelemiä,",,"Их набрал себе на ветках,",runo_only,ordinal_candidate,gi'e lacpu fi le cifspa,and drew them from young shoots.,?-^-?-^-,MATCH
-1,57,,6,"Päästä heinän hieromia,",,"Их собрал себе я в травах,",runo_only,ordinal_candidate,.i le pa sasxrula pu te,A grass blossom was what,?-^-^-^-,MATCH
-1,58,,6,"Raitiolta ratkomia,",,"Их я поднял на дороге,",runo_only,ordinal_candidate,lacpu .i mi pu lajlacpu,I pulled them from. I pulled words from the lane,^-^-?-^-,MATCH
+1,56,,6,"Vesoista vetelemiä,",,"Их набрал себе на ветках,",runo_only,ordinal_candidate,gi'e lacpu fi le citspa,and drew them from young shoots.,?-^-?-^-,MATCH
+1,57,,6,"Päästä heinän hieromia,",,"Их собрал себе я в травах,",runo_only,ordinal_candidate,.i le xrula be le srasu,From a grass blossom,?-^-?-^-,MATCH
+1,58,,6,"Raitiolta ratkomia,",,"Их я поднял на дороге,",runo_only,ordinal_candidate,cu terlacpu .i lajlacpu,I pulled them. From the lane I pulled words,?-^-?-^-,MATCH
 1,59,,6,"Paimenessa käyessäni,",,"Пастухом бродя по тропкам,",runo_only,ordinal_candidate,ca le nu mi citno kurji,"when I was a young herder,",?-^-^-^-,MATCH
 1,60,60,6,"Lasna karjan laitumilla,",,"И на пастбищах мальчишкой,",runo_only,ordinal_candidate,vi le solji je bictitla,"on the golden, honey-sweet",?-^-?-^-,MATCH
 1,61,,6,"Metisillä mättähillä,",,"Где луга богаты медом,",runo_only,ordinal_candidate,cmana fe lei bakni .i fa,"hills, looking after the cattle.",^-^-^-^-,MATCH
@@ -64,16 +64,16 @@
 1,63,,6,"Mustan Muurikin jälessä,",,Вслед за Мурикки-коровой,runo_only,ordinal_candidate,xekri bakni .i la .KImon.,was a black cow. Kimmo,^-^-?-^-,MATCH
 1,64,,6,Kimmon kirjavan keralla.,,И за пестрой идя Киммо.,runo_only,ordinal_candidate,sorska bakni gi'e kansa,was a dappled cow and kept me company.,^-^-?-^-,MATCH
 1,65,,7,"Vilu mulle virttä virkkoi,",,"Насказал мороз мне песен,",runo_only,ordinal_candidate,.i le lenku ta'e sanga,"The cold used to sing,",?-^-?-^-,MATCH
-1,66,,7,"Sae saatteli runoja,",,"И нанес мне песен дождик,",runo_only,ordinal_candidate,.i le carvi ca'o sagbei,and the rain kept carrying songs.,?-^-?-^-,MATCH
-1,67,,7,"Virttä toista tuulet toivat,",,"Мне навеял песен ветер,",runo_only,ordinal_candidate,.i le brife pu datsagbei,"The wind brought a different song,",?-^-?-^-,MATCH
-1,68,,7,"Meren aaltoset ajoivat,",,"Принесли морские волны,",runo_only,ordinal_candidate,.i le boxna ca'o sagbei,and the waves went on carrying songs.,?-^-?-^-,MATCH
+1,66,,7,"Sae saatteli runoja,",,"И нанес мне песен дождик,",runo_only,ordinal_candidate,.i le carvi cu sagbe'i,"The rain brought songs,",?-^-?-^-,MATCH
+1,67,,7,"Virttä toista tuulet toivat,",,"Мне навеял песен ветер,",runo_only,ordinal_candidate,.i le brife co'i jmina,"and the wind added another,",?-^-?-^-,MATCH
+1,68,,7,"Meren aaltoset ajoivat,",,"Принесли морские волны,",runo_only,ordinal_candidate,.i le boxna cu sagbe'i,and the waves brought songs.,?-^-?-^-,MATCH
 1,69,,7,"Linnut liitteli sanoja,",,"Мне слова сложили птицы,",runo_only,ordinal_candidate,.i le cipni ca'o vlazba,"The birds kept making words,",?-^-?-^-,MATCH
-1,70,70,7,Puien latvat lausehia.,,Речи дали мне деревья.,runo_only,ordinal_candidate,.i jufselsku le ricma'a,and the treetops uttered phrases.,?-^-?-^-,MATCH
+1,70,70,7,Puien latvat lausehia.,,Речи дали мне деревья.,runo_only,ordinal_candidate,.i le tricu cu ca jipsku,and the treetops uttered words.,?-^-?-^-,MATCH
 1,71,,8,"Ne minä kerälle käärin,",,"Я в один клубок смотал их,",runo_only,ordinal_candidate,.i mi zbasu fe le cilboi,"I made a ball of thread,",?-^-?-^-,MATCH
 1,72,,8,Sovittelin sommelolle;,,"Их в одну связал я связку,",runo_only,ordinal_candidate,.i mi zbasu fe le bakfu,and I made a bundle.,?-^-?-^-,MATCH
 1,73,,8,"Kerän pistin kelkkahani,",,"Положил клубок на санки,",runo_only,ordinal_candidate,.i mi punji fe le cilboi,I put the ball of thread,?-^-?-^-,MATCH
 1,74,,8,Sommelon rekoseheni;,,Положил на сани связку,runo_only,ordinal_candidate,.e le bakfu le salcarce,and the bundle on the sled.,?-^-?-^-,MATCH
-1,75,,8,"Vein kelkalla kotihin,",,"И к избе привез на санках,",runo_only,ordinal_candidate,.i mi salbei fi le zdani,I sledded them home,?-^-?-^-,MATCH
+1,75,,8,"Vein kelkalla kotihin,",,"И к избе привез на санках,",runo_only,ordinal_candidate,.i mi bevri fi le zdani,I carried them home,?-^-?-^-,MATCH
 1,76,,8,"Rekosella riihen luoksi,",,На санях привез к овину,runo_only,ordinal_candidate,ne'a le pa sorcu dinju,past the barn.,?-^-^-^-,MATCH
 1,77,,8,"Panin aitan parven päähän,",,И в амбаре под стропила,runo_only,ordinal_candidate,.i se vasru le zdaga'u,The loft held them,?-^-?-^-,MATCH
 1,78,,8,Vaskisehen vakkasehen.,,В медном ларчике их спрятал.,runo_only,ordinal_candidate,ne'i le pa tunka tanxe,inside a copper chest.,?-^-^-^-,MATCH
@@ -93,16 +93,16 @@
 1,92,,11,Kaunihinki kalkuttelen,,"Зазвучит она приятно,",runo_only,ordinal_candidate,gi'e lausku ba le nu mi,and say it aloud after I,?-^-?-^-,MATCH
 1,93,,11,"Ruoalta rukihiselta,",,Если пива поднесут мне,runo_only,ordinal_candidate,citka le pa mraji nanba,eat the rye bread,^-^-^-^-,MATCH
 1,94,,11,Oluelta ohraiselta:,,И дадут ржаного хлеба.,runo_only,ordinal_candidate,gi'e pinxe le pa birje,and drink the beer,?-^-?-^-,MATCH
-1,95,,11,"Kun ei tuotane olutta,",,"Если ж мне не будет пива,",runo_only,ordinal_candidate,be le bavmi .i ganai mi,made from barley. If I,?-^-?-^-,MATCH
-1,96,,11,"Tarittane taari-vettä,",,"Не предложат молодого,",runo_only,ordinal_candidate,ba na cpacu le pa birje,receive no beer,?-^-?-^-,MATCH
-1,97,,11,"Laulan suulta laihemmalta,",,Стану петь и всухомятку,runo_only,ordinal_candidate,.a la .TAris. gi mi sanga,"or taari, then I will sing",?-^-?-^-,MATCH
-1,98,,11,Vetoselta vierettelen,,"Иль спою с одной водою,",runo_only,ordinal_candidate,co sudmoklu ja jacpinxe,"dry-mouthed or drinking water,",?-^-?-^-,MATCH
+1,95,,11,"Kun ei tuotane olutta,",,"Если ж мне не будет пива,",runo_only,ordinal_candidate,be le bavmi .i ba ganai,made from barley. If I,?-^-?-^-,MATCH
+1,96,,11,"Tarittane taari-vettä,",,"Не предложат молодого,",runo_only,ordinal_candidate,mi na cpacu le se pinxe,do not get that drink,?-^-?-^-,MATCH
+1,97,,11,"Laulan suulta laihemmalta,",,Стану петь и всухомятку,runo_only,ordinal_candidate,.a le nanba djacu gi mi,"or kvass, I will",?-^-^-^-,MATCH
+1,98,,11,Vetoselta vierettelen,,"Иль спою с одной водою,",runo_only,ordinal_candidate,taske ja jacpinxe sanga,"sing thirsty or while drinking water,",^-^-^-^-,MATCH
 1,99,,11,"Tämän iltamme iloksi,",,"Чтобы вечер был веселым,",runo_only,ordinal_candidate,te zu'e le nu ma'a ca,so that we may now,?-^-?-^-,MATCH
 1,100,100,11,"Päivän kuulun kunniaksi,",,Чтобы день наш был украшен,runo_only,ordinal_candidate,vancygleki .e le nu fa,enjoy the evening and,--^-?-^-,MATCH
 1,101,,11,"Vaiko huomenen huviksi,",,И чтоб утренним весельем,runo_only,ordinal_candidate,ma'a ba zi baldjesalci,"soon celebrate the great day,",?-^---^-,MATCH
 1,102,,11,Uuen aamun alkeheksi.,,Завтра день у нас начался.,runo_only,ordinal_candidate,.a le nu ba cernypluka,or take pleasure in the morning ahead.,?-^---^-,MATCH
-1,103,,12,"Noin kuulin saneltavaksi,",,"Я, бывало, слышал речи,",runo_only,ordinal_candidate,.i mi tirna le skusance,"So I heard the words spoken,",?-^-?-^-,MATCH
-1,104,,12,Tiesin virttä tehtäväksi:,,"Слышал, как слагались песни.",runo_only,ordinal_candidate,.i mi ganse le nu sagzba,and learned how to make a song.,?-^-?-^-,MATCH
+1,103,,12,"Noin kuulin saneltavaksi,",,"Я, бывало, слышал речи,",runo_only,ordinal_candidate,.i mi tirna le se bacru,"So I heard the words spoken,",?-^-?-^-,MATCH
+1,104,,12,Tiesin virttä tehtäväksi:,,"Слышал, как слагались песни.",runo_only,ordinal_candidate,.i mi certu le ka sagzba,and knew how to compose songs.,?-^-?-^-,MATCH
 1,105,,12,"Yksin meillä yöt tulevat,",,"По одной идут к нам ночи,",runo_only,ordinal_candidate,.i pa nicte co'a temci,One night begins to pass.,?-^-?-^-,MATCH
 1,106,,12,"Yksin päivät valkeavat,",,Дни идут поодиночке,runo_only,ordinal_candidate,.i pa donri co'a temci,One day begins to pass.,?-^-?-^-,MATCH
 1,107,,12,"Yksin syntyi Wäinämöinen,",,"Был один и Вяйнямёйнен,",runo_only,ordinal_candidate,.i la .VAInamoinen. po'o,Väinämöinen alone,?-^---^-,MATCH
@@ -112,16 +112,16 @@
 1,111,,13,"Olipa impi ilman tyttö,",,"Дочь воздушного пространства,",runo_only,ordinal_candidate,.i la .ILmatars. pu nixli,Ilmatar was a maiden,?-^---^-,MATCH
 1,112,,13,"Kave Luonnotar korea,",,"Стройное дитя творенья,",runo_only,ordinal_candidate,gi'e ze'u melvartixnu,and long remained the beautiful daughter of the air.,?-^---^-,MATCH
 1,113,,13,"Piti viikoista pyhyyttä,",,"Долго девой оставалась,",runo_only,ordinal_candidate,gi'e ze'u stali curve,She long remained untouched,?-^-^-^-,MATCH
-1,114,,13,"Iän kaiken impeyttä,",,Долгий век жила в девицах,runo_only,ordinal_candidate,gi'e pu ze'e nu'ogle,"and was never with a lover,",?-^-?-^-,MATCH
+1,114,,13,"Iän kaiken impeyttä,",,Долгий век жила в девицах,runo_only,ordinal_candidate,gi'e nu'o carmi prami,"and was never with a lover,",?-^-^-^-,MATCH
 1,115,,13,"Ilman pitkillä pihoilla,",,"Средь воздушного простора,",runo_only,ordinal_candidate,vi lo clani vacri canlu,"in the long reaches of the air,",?-^-^-^-,MATCH
 1,116,,13,Tasaisilla tanterilla.,,В растянувшихся равнинах.,runo_only,ordinal_candidate,vi lo pinta ganra foldi,"on the broad, level fields.",?-^-^-^-,MATCH
-1,117,,14,"Ikävystyi aikojansa,",,"Так жила — и заскучала,",runo_only,ordinal_candidate,.i pu co'a tolselci'i,Then she began to grow bored,?-^---^-,MATCH
+1,117,,14,"Ikävystyi aikojansa,",,"Так жила — и заскучала,",runo_only,ordinal_candidate,.i pu co'a no'e gleki,Then she began to grow bored,?-^-?-^-,MATCH
 1,118,,14,"Ouostui elämätänsä,",,Странной жизнь такая стала:,runo_only,ordinal_candidate,gi'e tatpi lo nu jmive,and grew tired of living,?-^-?-^-,MATCH
-1,119,,14,"Aina yksin ollessansa,",,Постоянно жить одною,runo_only,ordinal_candidate,kei ca lo nu ze'e sepli,"in constant solitude,",?-^-?-^-,MATCH
-1,120,120,14,Impenä eläessänsä,,И девицей оставаться,runo_only,ordinal_candidate,gi'e pu nu'ogle jmive,living without ever having lain with anyone,?-^-^-^-,MATCH
+1,119,,14,"Aina yksin ollessansa,",,Постоянно жить одною,runo_only,ordinal_candidate,kei ca lo nu kansa no da,"in constant solitude,",?-^-^-^-,MATCH
+1,120,120,14,Impenä eläessänsä,,И девицей оставаться,runo_only,ordinal_candidate,gi'e nu'o prami speni,never being a loving spouse,?-^-^-^-,MATCH
 1,121,,14,"Ilman pitkillä pihoilla,",,"В той большой стране воздушной,",runo_only,ordinal_candidate,vi lo clani vacri canlu,"in the long reaches of the air,",?-^-^-^-,MATCH
 1,122,,14,Avaroilla autioilla.,,Средь пустынного пространства.,runo_only,ordinal_candidate,vi le kunti ganra stuzi,"in the wide, empty places.",?-^-^-^-,MATCH
-1,123,,15,"Jop' on astuiksenalemma,",,"И спустилась вниз девица,",runo_only,ordinal_candidate,.i mo'i ni'a pu klama,So she went downward,?-^-?-^-,MATCH
+1,123,,15,"Jop' on astuiksenalemma,",,"И спустилась вниз девица,",runo_only,ordinal_candidate,.i pu klama mo'i ni'a,So she went downward,?-^-?-^-,MATCH
 1,124,,15,"Laskeusi lainehille,",,"В волны вод она склонилась,",runo_only,ordinal_candidate,gi'e fulta vi le boxna,"and floated on the waves,",?-^-?-^-,MATCH
 1,125,,15,"Meren selvälle selälle,",,"На хребет прозрачный моря,",runo_only,ordinal_candidate,vi le ganra xamsi sefta,"on the broad surface of the sea,",?-^-^-^-,MATCH
 1,126,,15,Ulapallen aukealle;,,На равнины вод открытых;,runo_only,ordinal_candidate,vi le ganra djacu foldi,on the wide expanse of water.,?-^-^-^-,MATCH
@@ -132,7 +132,7 @@
 1,131,,16,"Tuuli neittä tuuitteli,",,"Ветром деву закачало,",runo_only,ordinal_candidate,.i le brife pu slicatke,The wind rocked,?-^-?-^-,MATCH
 1,132,,16,"Aalto impeä ajeli,",,"Било волнами девицу,",runo_only,ordinal_candidate,la .ilmAtars. .i le boxna,Ilmatar. The waves,?-^-?-^-,MATCH
 1,133,,16,"Ympäri selän sinisen,",,"Закачало в синем море,",runo_only,ordinal_candidate,ca'o bevri la .ilmAtars.,kept carrying Ilmatar,?-^-?-^-,MATCH
-1,134,,16,Lakkipäien lainehien;,,На волнах с вершиной белой.,runo_only,ordinal_candidate,fu le blanu xasfomsefta,"across the blue, foam-covered sea.",?-^---^-,MATCH
+1,134,,16,Lakkipäien lainehien;,,На волнах с вершиной белой.,runo_only,ordinal_candidate,fu le blanu je fomboxna,"over the blue, foaming waves.",?-^-?-^-,MATCH
 1,135,,16,"Tuuli tuuli kohtuiseksi,",,"Ветер плод надул девице,",runo_only,ordinal_candidate,.i le brife co'i rorci,The wind begot,?-^-?-^-,MATCH
 1,136,,16,Meri paksuksi panevi.,,Полноту дало ей море.,runo_only,ordinal_candidate,le pa tarbi .i pu banro,the unborn child. The maiden,?-^-?-^-,MATCH
 1,137,,17,"Kantoi kohtua kovoa,",,"И носила плод тяжелый,",runo_only,ordinal_candidate,fa le nixli gau le xamsi,swelled through the action of the sea.,?-^-?-^-,MATCH
@@ -141,23 +141,23 @@
 1,140,140,17,"Yheksän yrön ikeä,",,Девять жизней человека,runo_only,ordinal_candidate,no'u le so naurji'etei,a span equal to nine men's lifetimes.,?-^---^-,MATCH
 1,141,,17,"Eikä synny syntyminen,",,"А родов не наступало,",runo_only,ordinal_candidate,.i no cifnu ba'o jbena,No child came to birth.,?-^-?-^-,MATCH
 1,142,,17,Luovu luomatoin sikiö.,,Не зачатый — не рождался.,runo_only,ordinal_candidate,.i no tarbi ba'o cliva,No unborn child came forth.,?-^-?-^-,MATCH
-1,143,,18,"Vieri impi veen emona,",,"Мать воды, она металась",runo_only,ordinal_candidate,.i ze'u jacmamta limna,For a long time she swam as the mother of the waters.,?-^-^-^-,MATCH
-1,144,,18,"Uipi iät, uipi lännet,",,"То к востоку, то на запад,",runo_only,ordinal_candidate,gi'e ze'u sunsiclimna,"She swam east and west for a long time,",?-^---^-,MATCH
-1,145,,18,"Uipi luotehet, etelät,",,"То на юг, а то на север",runo_only,ordinal_candidate,gi'e pu bersicnanlimna,"swam northwest and south,",?-^---^-,MATCH
-1,146,,18,"Uipi kaikki ilman rannat,",,"И ко всем небесным странам,",runo_only,ordinal_candidate,gi'e limna vi ro tankoi,and swam along every shore.,?-^-?-^-,MATCH
+1,143,,18,"Vieri impi veen emona,",,"Мать воды, она металась",runo_only,ordinal_candidate,.i pu ca'o limkla le pa,The mother of the waters swam,?-^-^-^-,MATCH
+1,144,,18,"Uipi iät, uipi lännet,",,"То к востоку, то на запад,",runo_only,ordinal_candidate,stuna .e le stici ku .e,"east and west,",^-^-^-^-,MATCH
+1,145,,18,"Uipi luotehet, etelät,",,"То на юг, а то на север",runo_only,ordinal_candidate,le berstici .e le snanu,"northwest and south,",?-^-?-^-,MATCH
+1,146,,18,"Uipi kaikki ilman rannat,",,"И ко всем небесным странам,",runo_only,ordinal_candidate,.i ca limna vi ro tankoi,and swam along every shore.,?-^-?-^-,MATCH
 1,147,,18,"Tuskissa tulisen synnyn,",,"Тяжко мучимая болью,",runo_only,ordinal_candidate,gi'e pu ze'u jbecortu,"For a long time she suffered the pains of birth,",?-^-?-^-,MATCH
 1,148,,18,Vatsan vaivoissa kovissa;,,Полнотой в тяжелом чреве,runo_only,ordinal_candidate,gi'e cortu fe le betfu,and her belly hurt.,?-^-?-^-,MATCH
 1,149,,18,"Eikä synny syntyminen,",,А родов не наступало.,runo_only,ordinal_candidate,.i no cifnu ba'o jbena,No child came to birth.,?-^-?-^-,MATCH
 1,150,150,18,Luovu luomatoin sikiö.,,Не зачатый — не рождался.,runo_only,ordinal_candidate,.i no tarbi ba'o cliva,No unborn child came forth.,?-^-?-^-,MATCH
-1,151,,19,"Itkeä hyryttelevi,",,"Тихо стала дева плакать,",runo_only,ordinal_candidate,.i le nixli pu mliklaku,The maiden wept softly.,?-^-?-^-,MATCH
+1,151,,19,"Itkeä hyryttelevi,",,"Тихо стала дева плакать,",runo_only,ordinal_candidate,.i pu milxe klaku ca'o,The maiden kept weeping softly.,?-^-^-^-,MATCH
 1,152,,20,"Sanan virkkoi, noin nimesi:",,Говорить слова такие:,runo_only,ordinal_candidate,.i le nixli co'a cusku,She began to speak.,?-^-?-^-,MATCH
 1,153,,20,"""Voi poloinen päiviäni,",,"«Горе мне, судьбой гонимой,",runo_only,ordinal_candidate,lu mi dunku ca le djedi,“I grieve through my days.,?-^-?-^-,MATCH
 1,154,,20,Lapsi kurja kulkuani!,,"Мне, скиталице, бедняжке!",runo_only,ordinal_candidate,.i mi betri litru verba,I am a child on a wretched journey.,?-^-^-^-,MATCH
-1,155,,20,"Jo olen joutunut johonki,",,"Разве многого достигла,",runo_only,ordinal_candidate,.i mi klama su'o stuzi,"I have come somewhere,",?-^-?-^-,MATCH
-1,156,,20,"Iäkseni ilman alle,",,"Что из воздуха я вышла,",runo_only,ordinal_candidate,.i mi ze'e tsanyni'a,forever under the sky.,?-^---^-,MATCH
+1,155,,20,"Jo olen joutunut johonki,",,"Разве многого достигла,",runo_only,ordinal_candidate,.i mi klama .i mi ze'e,"I have come somewhere, and forever I",?-^-?-^-,MATCH
+1,156,,20,"Iäkseni ilman alle,",,"Что из воздуха я вышла,",runo_only,ordinal_candidate,xabju vi le pa varni'a,dwell here beneath the sky.,^-^-?-^-,MATCH
 1,157,,20,"Tuulen tuuiteltavaksi,",,"Что меня гоняет буря,",runo_only,ordinal_candidate,.i le brife ca slicatke,The wind now rocks,?-^-?-^-,MATCH
 1,158,,20,"Aaltojen ajeltavaksi,",,Что волна меня качает,runo_only,ordinal_candidate,fe mi .i le boxna ca'o,"me, and the waves keep",?-^-^-^-,MATCH
-1,159,,20,"Näillä väljillä vesillä,",,"На морской воде обширной,",runo_only,ordinal_candidate,bevri mi fu le vi jacfoi,"carrying me over these waters,",^-^-?-^-,MATCH
+1,159,,20,"Näillä väljillä vesillä,",,"На морской воде обширной,",runo_only,ordinal_candidate,bevri mi fu le vi djacu,"carrying me over these waters,",^-^-?-^-,MATCH
 1,160,160,20,"Lakeilla lainehilla.""",,На равнинах вод открытых.,runo_only,ordinal_candidate,vi le ganra xamsi boxna,over the broad waves of the sea.,?-^-^-^-,MATCH
 1,161,,21,"""Parempi olisi ollut",,Лучше б в небе на просторе,runo_only,ordinal_candidate,.i da'i pu mutce xagmau,It would have been far better,?-^-^-^-,MATCH
 1,162,,21,"Ilman impenä eleä,",,"Дочкой воздуха осталась,",runo_only,ordinal_candidate,fa lo nu mi pu varnixli,to live as a maiden of the air,?-^-?-^-,MATCH
@@ -168,26 +168,26 @@
 1,167,,21,"Aalloissa asuakseni,",,"Жить, томясь, в холодных водах,",runo_only,ordinal_candidate,.i mi jmive vi le boxna,I live among the waves,?-^-?-^-,MATCH
 1,168,,21,"Veessä vierielläkseni.""",,По волнам блуждать бессменно.,runo_only,ordinal_candidate,gi'e fulta vi le djacu,and float in the water.,?-^-?-^-,MATCH
 1,169,,22,"""Oi Ukko ylijumala,",,"О ты, Укко, бог верховный!",runo_only,ordinal_candidate,.i doi .UKos. noi ralcevni,"O Ukko, chief god,",?-^-?-^-,MATCH
-1,170,170,22,Ilman kaiken kannattaja!,,"Ты, всего носитель неба!",runo_only,ordinal_candidate,ku'o doi le tsanysarji,you who hold up the sky!,?-^---^-,MATCH
-1,171,,22,"Tule tänne tarvittaissa,",,"Ты сойди на волны моря,",runo_only,ordinal_candidate,ko ca klama le vi stuzi,Come here now,?-^-?-^-,MATCH
+1,170,170,22,Ilman kaiken kannattaja!,,"Ты, всего носитель неба!",runo_only,ordinal_candidate,zi'e noi ca tsanysarji,and bearer of the sky!,?-^---^-,MATCH
+1,171,,22,"Tule tänne tarvittaissa,",,"Ты сойди на волны моря,",runo_only,ordinal_candidate,.i ko klama le vi stuzi,"Come here,",?-^-?-^-,MATCH
 1,172,,22,"Käy tänne kutsuttaessa,",,Поспеши скорей на помощь!,runo_only,ordinal_candidate,ca lo nu do ca te cpedu,when you are called.,?-^-?-^-,MATCH
-1,173,,22,"Päästä piika pintehestä,",,Ты избавь от болей деву,runo_only,ordinal_candidate,.i gau ko mi ca tolpinfu,Set me free now.,?-^-?-^-,MATCH
+1,173,,22,"Päästä piika pintehestä,",,Ты избавь от болей деву,runo_only,ordinal_candidate,.i gau ko mi co'u pinfu,Set me free now.,?-^-?-^-,MATCH
 1,174,,22,"Vaimo vatsan vääntehestä,",,И жену от муки чрева!,runo_only,ordinal_candidate,.i gau ko mi na ca befcro,Take away the pain in my belly.,?-^-?-^-,MATCH
 1,175,,22,"Käy pian, välehen jou'u,",,"Поспеши, не медли боле,",runo_only,ordinal_candidate,.i ko sutra klama vi ti,Hurry here.,?-^-^-^-,MATCH
 1,176,,22,"Välehemmin tarvitahan!""",,Я в нужде к тебе взываю!»,runo_only,ordinal_candidate,.i mi tcetcu le nu sidju,I sorely need help.”,?-^-?-^-,MATCH
 1,177,,23,"Kului aikoa vähäisen,",,"Мало времени проходит,",runo_only,ordinal_candidate,li'u .i le tortei co'i,A short while,?-^-^-^-,MATCH
 1,178,,23,"Pirahteli pikkaraisen,",,Протекло едва мгновенье,runo_only,ordinal_candidate,temci .i ba zi fa le pa,passed. Soon afterward a,^-^-?-^-,MATCH
 1,179,,23,"Tuli sotka suora lintu,",,"Вот летит красотка утка,",runo_only,ordinal_candidate,melbi datka co'i klama,beautiful duck arrived.,^-^-?-^-,MATCH
-1,180,180,23,"Lenteä lekuttelevi,",,"Воздух крыльями колышет,",runo_only,ordinal_candidate,.i le datka ca'o slivoi,"The duck kept fluttering,",?-^-?-^-,MATCH
-1,181,,23,"Etsien pesän sioa ,",,"Для гнезда местечка ищет,",runo_only,ordinal_candidate,gi'e sisku lo ka cpizda,looking for somewhere to nest,?-^-?-^-,MATCH
-1,182,,23,Asunmaata arvaellen.,,Ищет места для жилища.,runo_only,ordinal_candidate,kei gi'e pu stuzypensi,and considering where to settle.,?-^---^-,MATCH
-1,183,,24,"Lenti iät, lenti lännet,",,"Мчится к западу, к востоку,",runo_only,ordinal_candidate,gi'e pu sunsicyvofli,"It flew east and west,",?-^---^-,MATCH
-1,184,,24,"Lenti luotehet, etelät.",,"Мчится к югу и на север,",runo_only,ordinal_candidate,gi'e ca bersicnanvofli,then northwest and south.,?-^---^-,MATCH
+1,180,180,23,"Lenteä lekuttelevi,",,"Воздух крыльями колышет,",runo_only,ordinal_candidate,.i pu ca'o vofli gi'e,The duck kept flying and,?-^-^-^-,MATCH
+1,181,,23,"Etsien pesän sioa ,",,"Для гнезда местечка ищет,",runo_only,ordinal_candidate,sisku lo ka cpizda kei .i,looked for a nest site.,^-^-^-^-,MATCH
+1,182,,23,Asunmaata arvaellen.,,Ищет места для жилища.,runo_only,ordinal_candidate,pensi .i pu klama le pa,considered where to settle. She went,^-^-^-^-,MATCH
+1,183,,24,"Lenti iät, lenti lännet,",,"Мчится к западу, к востоку,",runo_only,ordinal_candidate,stuna .e le stici ku .e,"east and west,",^-^-^-^-,MATCH
+1,184,,24,"Lenti luotehet, etelät.",,"Мчится к югу и на север,",runo_only,ordinal_candidate,le berstici .e le snanu,northwest and south.,?-^-?-^-,MATCH
 1,185,,24,"Ei löyä tiloa tuota,",,"Но найти не может места,",runo_only,ordinal_candidate,.i le datka na pu facki,The duck could not find,?-^-?-^-,MATCH
 1,186,,24,"Paikkoa pahintakana,",,"Ни малейшего местечка,",runo_only,ordinal_candidate,le du'u makau xlastuzi,even a poor place,?-^-?-^-,MATCH
 1,187,,24,"Kuhun laatisi pesänsä,",,Где бы свить гнездо сумела,runo_only,ordinal_candidate,be le nu ba zbasu le pa,where it might make a,?-^-^-^-,MATCH
 1,188,,24,Ottaisi olo-siansa.,,И жилище приготовить.,runo_only,ordinal_candidate,cpizda .e le pa zdadi'u,nest and a dwelling.,^-^-?-^-,MATCH
-1,189,,25,"Liitelevi, laatelevi,",,"Полетала, осмотрелась,",runo_only,ordinal_candidate,.i le datka ca'o slivoi,"The duck kept fluttering,",?-^-?-^-,MATCH
+1,189,,25,"Liitelevi, laatelevi,",,"Полетала, осмотрелась,",runo_only,ordinal_candidate,.i le datka ca'o vofli,"The duck kept fluttering,",?-^-?-^-,MATCH
 1,190,190,25,"Arvelee, ajattelevi:",,"Призадумалась, сказала:",runo_only,ordinal_candidate,gi'e pensi gi'e cusku,"thinking, and said,",?-^-?-^-,MATCH
 1,191,,25,"""Teenkö tuulehen tupani,",,"«Коль совью гнездо на ветре,",runo_only,ordinal_candidate,lu ganai mi zbasu le pa,“If I make a,?-^-^-^-,MATCH
 1,192,,25,"Aalloillen asuinsiani,",,"На волне жилье поставлю,",runo_only,ordinal_candidate,cpizda goi ko'a vi le pa,nest in the,^-^-?-^-,MATCH
@@ -200,12 +200,12 @@
 1,199,,26,"Sotkalle pesän siaksi,",,"Чтоб гнездо слепила утка,",runo_only,ordinal_candidate,jo'u le janbongu to'o,"together with her shoulder bone, from",?-^-^-^-,MATCH
 1,200,200,26,Asunmaaksi armahaksi.,,Приготовила жилище.,runo_only,ordinal_candidate,le pa xamsi te zu'e le,"the sea, so that",?-^-?-^-,MATCH
 1,201,,27,"Tuo sotka sorea lintu,",,"Утка, та красотка птица,",runo_only,ordinal_candidate,nu le datka ba zdazbasu,the duck could build a home.,?-^-?-^-,MATCH
-1,202,,27,"Liiteleikse, laateleikse,",,"Полетала, осмотрелась,",runo_only,ordinal_candidate,.i le datka pu slivofli,The duck fluttered,?-^-?-^-,MATCH
+1,202,,27,"Liiteleikse, laateleikse,",,"Полетала, осмотрелась,",runo_only,ordinal_candidate,.i le datka ca'o vofli,"The duck kept fluttering,",?-^-?-^-,MATCH
 1,203,,27,Keksi polven veen emosen,,Увидала в синих волнах,runo_only,ordinal_candidate,gi'e viska le pa cidni,and saw a knee,?-^-?-^-,MATCH
 1,204,,27,"Sinerväisellä selällä,",,Матери воды колено.,runo_only,ordinal_candidate,vi le blanu xamsi sefta,on the blue surface of the sea.,?-^-^-^-,MATCH
 1,205,,27,"Luuli heinä-mättähäksi,",,Приняла его за кочку,runo_only,ordinal_candidate,.i pu jinvi le du'u le,It thought the,?-^-?-^-,MATCH
 1,206,,27,Tuoreheksi turpeheksi.,,И сочла за дерн зеленый.,runo_only,ordinal_candidate,cidni ca vi crino derxi,knee was a green mound.,^-^-^-^-,MATCH
-1,207,,28,"Lentelevi, liitelevi,",,"Полетала, осмотрелась,",runo_only,ordinal_candidate,.i za'u re'u slivofli,It fluttered again,?-^-?-^-,MATCH
+1,207,,28,"Lentelevi, liitelevi,",,"Полетала, осмотрелась,",runo_only,ordinal_candidate,.i le datka co'a vofli,"The duck took flight again,",?-^-?-^-,MATCH
 1,208,,28,"Päähän polven laskeuvi,",,На колено опустилась,runo_only,ordinal_candidate,gi'e zutse le pa cidni,and settled on the knee.,?-^-?-^-,MATCH
 1,209,,28,"Siihen laativi pesänsä,",,"И гнездо себе готовит,",runo_only,ordinal_candidate,.i pu zbasu le pa cpizda,It made a nest,?-^-?-^-,MATCH
 1,210,210,28,"Muni kultaiset munansa,",,Золотые сносит яйца:,runo_only,ordinal_candidate,gi'e punji le vi sovda,and laid its eggs there.,?-^-?-^-,MATCH
@@ -236,17 +236,17 @@
 1,235,,32,Munasen yläinen puoli,,"Из яйца, из верхней части,",runo_only,ordinal_candidate,.i le gapru sovda pagbu,The upper piece of the egg,?-^-^-^-,MATCH
 1,236,,32,"Yläiseksi taivahaksi,",,"Встал высокий свод небесный,",runo_only,ordinal_candidate,co'i binxo le vi tsani,became this sky.,?-^-?-^-,MATCH
 1,237,,32,Yläpuoli ruskeaista,,"Из желтка, из верхней части,",runo_only,ordinal_candidate,.i le gapru pelxu pagbu,The upper yellow piece,?-^-^-^-,MATCH
-1,238,,32,"Päivöseksi paistamahan,",,Солнце светлое явилось;,runo_only,ordinal_candidate,co'i binxo le camsolri,became the shining sun.,?-^-?-^-,MATCH
+1,238,,32,"Päivöseksi paistamahan,",,Солнце светлое явилось;,runo_only,ordinal_candidate,co'i binxo le pa solri,became the sun.,?-^-?-^-,MATCH
 1,239,,32,Yläpuoli valkeaista,,"Из белка, из верхней части,",runo_only,ordinal_candidate,.i le gapru blabi pagbu,The upper white piece,?-^-^-^-,MATCH
-1,240,240,32,Se kuuksi kumottamahan;,,Ясный месяц появился;,runo_only,ordinal_candidate,co'i binxo le camlunra,became the shining moon.,?-^-?-^-,MATCH
+1,240,240,32,Se kuuksi kumottamahan;,,Ясный месяц появился;,runo_only,ordinal_candidate,co'i binxo le pa lunra,became the moon.,?-^-?-^-,MATCH
 1,241,,32,"Mi munassa kirjavaista,",,"Из яйца, из пестрой части,",runo_only,ordinal_candidate,.i le sovda sorska mokca,The speckled spots of the egg,?-^-^-^-,MATCH
 1,242,,32,"Ne tähiksi taivahalle,",,Звезды сделались на небе;,runo_only,ordinal_candidate,co'i binxo le ro tarci,became all the stars.,?-^-?-^-,MATCH
 1,243,,32,"Mi munassa mustukaista,",,"Из яйца, из темной части,",runo_only,ordinal_candidate,.i le sovda xekri mokca,The black spots of the egg,?-^-^-^-,MATCH
 1,244,,32,Nepä ilman pilvilöiksi.,,Тучи в воздухе явились.,runo_only,ordinal_candidate,co'i binxo le ro dilnu,became all the clouds.,?-^-?-^-,MATCH
 1,245,,33,"Ajat eellehen menevät,",,"И вперед уходит время,",runo_only,ordinal_candidate,.i pu ca'o ze'u temci,Time kept going by for a long while.,?-^-?-^-,MATCH
 1,246,,33,"Vuoet tuota tuonnemmaksi,",,"Год вперед бежит за годом,",runo_only,ordinal_candidate,.i le temci ca'o nanca,"The passing time went on for years,",?-^-?-^-,MATCH
-1,247,,33,"Uuen päivän paistaessa,",,"При сиянье юном солнца,",runo_only,ordinal_candidate,ca le nu pu solrydirce,while the sun shone,?-^---^-,MATCH
-1,248,,33,Uuen kuun kumottaessa;,,В блеске месяца младого.,runo_only,ordinal_candidate,kei ca le nu lunrydirce,and while the moon shone.,?-^---^-,MATCH
+1,247,,33,"Uuen päivän paistaessa,",,"При сиянье юном солнца,",runo_only,ordinal_candidate,ca le nu fa le pa solri,while the sun,?-^-?-^-,MATCH
+1,248,,33,Uuen kuun kumottaessa;,,В блеске месяца младого.,runo_only,ordinal_candidate,.e le lunra ca'o dirce,and the moon were shining.,?-^-?-^-,MATCH
 1,249,,33,"Aina uipi veen emonen,",,"Мать воды плывет по морю,",runo_only,ordinal_candidate,.i fa le jacmamta ze'u,For a long time the mother of the waters,?-^-^-^-,MATCH
 1,250,250,33,"Veen emonen, ilman impi,",,"Мать воды, творенья дева,",runo_only,ordinal_candidate,ca varnixli gi'e limna,remained the maiden of the air and swam,?-^-?-^-,MATCH
 1,251,,33,"Noilla vienoilla vesillä,",,"По водам, дремотой полным,",runo_only,ordinal_candidate,vi le smaji ganra djacu,"in the wide, still waters,",?-^-^-^-,MATCH
@@ -263,12 +263,12 @@
 1,262,,34,Ulapalla aukealla.,,На равнинах вод открытых.,runo_only,ordinal_candidate,be le ganra klina xamsi,"of the wide, clear sea.",?-^-^-^-,MATCH
 1,263,,35,"Kussa kättä käännähytti,",,Только руку простирала,runo_only,ordinal_candidate,.i le xance co'a muvdu,"Her hand began to move,",?-^-?-^-,MATCH
 1,264,,35,Siihen niemet siivoeli;,,Мыс за мысом воздвигался;,runo_only,ordinal_candidate,.i va cupra lo tumjipno,and there she made headlands.,?-^-?-^-,MATCH
-1,265,,35,"Kussa pohjasi jalalla,",,Где ногою становилась,runo_only,ordinal_candidate,.i le jamfu ca lolpencu,"Her foot touched the bottom,",?-^-?-^-,MATCH
+1,265,,35,"Kussa pohjasi jalalla,",,Где ногою становилась,runo_only,ordinal_candidate,.i le jamfu ca lolpe'u,"Her foot touched the bottom,",?-^-?-^-,MATCH
 1,266,,35,Kala-hauat kaivaeli;,,Вырывала рыбам ямы;,runo_only,ordinal_candidate,.i va cupra lo fipkevna,and there she made hollows for fish.,?-^-?-^-,MATCH
 1,267,,35,"Kussa ilman kuplistihe,",,Где ногою дна касалась,runo_only,ordinal_candidate,.i pu cupra lo varbolci,"She made bubbles of air,",?-^-?-^-,MATCH
 1,268,,35,Siihen syöverit syventi.,,Вглубь глубины уходили.,runo_only,ordinal_candidate,.i va cupra lo jaurkevna,and there she made deep hollows in the water.,?-^-?-^-,MATCH
-1,269,,36,"Kylin maahan kääntelihe,",,Где земли касалась боком,runo_only,ordinal_candidate,.i le mlana pu tumpencu,"Her side touched the land,",?-^-?-^-,MATCH
-1,270,270,36,Siihen sai sileät rannat;,,Ровный берег появлялся;,runo_only,ordinal_candidate,.i va cupra le pa pinkoi,and there she made smooth shores.,?-^-?-^-,MATCH
+1,269,,36,"Kylin maahan kääntelihe,",,Где земли касалась боком,runo_only,ordinal_candidate,.i le mlana va tumpencu,"Her side touched the land there,",?-^-?-^-,MATCH
+1,270,270,36,Siihen sai sileät rannat;,,Ровный берег появлялся;,runo_only,ordinal_candidate,.i va cupra le pa xulkoi,and there she made smooth shores.,?-^-?-^-,MATCH
 1,271,,36,"Jaloin maahan kääntelihe,",,Где земли ногой касалась,runo_only,ordinal_candidate,.i le jamfu va tumpencu,"Her foot touched the land there,",?-^-?-^-,MATCH
 1,272,,36,Siihen loi lohi-apajat;,,Там лососьи тони стали;,runo_only,ordinal_candidate,.i va cupra le pa stuzi,and there she made a place,?-^-?-^-,MATCH
 1,273,,37,"Päin päätyi maata vasten,",,И куда главой склонялась,runo_only,ordinal_candidate,be le nu fa le salmone,for salmon,?-^-?-^-,MATCH
@@ -281,7 +281,7 @@
 1,280,280,38,Merimiesten pään menoksi.,,Моряки найдут погибель.,runo_only,ordinal_candidate,.i va jaurmro fa lo blopre,and sailors drowned.,?-^-?-^-,MATCH
 1,281,,39,"Jo oli saaret siivottuna,",,"Вот уж созданы утесы,",runo_only,ordinal_candidate,.i le daplu pu se zbasu,The islands had been made.,?-^-?-^-,MATCH
 1,282,,39,"Luotu luotoset merehen,",,"Скалы в море основались,",runo_only,ordinal_candidate,.i pu zbasu le xasrokci,She made the rocks in the sea.,?-^-?-^-,MATCH
-1,283,,39,"Ilman pielet pistettynä,",,"Уж столбы ветров воздвиглись,",runo_only,ordinal_candidate,.i pu punji le tsakamju,She set the pillars of the sky in place.,?-^-?-^-,MATCH
+1,283,,39,"Ilman pielet pistettynä,",,"Уж столбы ветров воздвиглись,",runo_only,ordinal_candidate,.i pu punji le tankamju,She set the sky-pillars in place.,?-^-?-^-,MATCH
 1,284,,39,"Maat ja manteret sanottu,",,"Создались земные страны,",runo_only,ordinal_candidate,.i vlacupra le ro tumla,She spoke all the lands into being.,?-^-?-^-,MATCH
 1,285,,39,"Kirjattu kivihin kirjat,",,"Камни ярко запестрели,",runo_only,ordinal_candidate,.i le rokci pu se jadni,"The stones were marked,",?-^-?-^-,MATCH
 1,286,,39,Veetty viivat kallioihin.,,"Встали в трещинах утесы,",runo_only,ordinal_candidate,.i pu katna le rajroksfe,and she cut lines into the rock faces.,?-^-?-^-,MATCH
@@ -302,7 +302,7 @@
 1,301,,42,"Sanovi sanalla tuolla,",,Он сказал слова такие,runo_only,ordinal_candidate,.i pu cusku le vi valsi,He spoke these words,?-^-?-^-,MATCH
 1,302,,42,Lausui tuolla lausehella:,,И такие молвил речи:,runo_only,ordinal_candidate,gi'e co'i bacru fe lu,"and said aloud,",?-^-^-^-,MATCH
 1,303,,42,"""Kuu keritä, päivyt päästä,",,"«Месяц, солнце золотое",runo_only,ordinal_candidate,doi le lunra doi le solri,"“O Moon, O Sun,",?-^-?-^-,MATCH
-1,304,,42,"Otava yhä opeta,",,И Медведица на небе!,runo_only,ordinal_candidate,doi la .OTavas. ko sidju,"O Otava, the Big Dipper, help",?-^---^-,MATCH
+1,304,,42,"Otava yhä opeta,",,И Медведица на небе!,runo_only,ordinal_candidate,doi ze tarci ko ca sidju,"O Seven Stars, help",?-^-?-^-,MATCH
 1,305,,42,"Miestä ouoilta ovilta,",,Дайте выход поскорее,runo_only,ordinal_candidate,mi le nu mi cliva le pa,me leave the,?-^-^-^-,MATCH
 1,306,,42,"Veräjiltä vierahilta,",,"Из неведомой мне двери,",runo_only,ordinal_candidate,vorme poi ca cizra mi ku,"door that is strange to me,",^-^-^-^-,MATCH
 1,307,,42,"Näiltä pieniltä pesiltä,",,Из затворов непривычных,runo_only,ordinal_candidate,.e le cmalu tarbi zdani,"the small home of the unborn,",?-^-^-^-,MATCH
