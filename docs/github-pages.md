@@ -30,7 +30,7 @@ The workflow already has `contents: read`, `pages: write`, and `id-token: write`
 
 ## Site search
 
-The browser searches a static index in a Web Worker using [vector scoring adapted from `ssg-search`](https://github.com/sebastienrousseau/static-site-generator/tree/56081ea8a11eccdb054e50b8b7b203a8726cf929/crates/ssg-search). It embeds queries with the same [multilingual Model2Vec model](https://huggingface.co/univo-models/static-similarity-mrl-multilingual-int8-128/tree/ee7c2cb71e6948246b2bf45ef47083d215d69f2a) used to index rendered pages. Results in the current language come first, with exact matches taking priority within each group. The index and model are hosted with the site and loaded when a visitor first searches.
+The browser searches a static index in a Web Worker using [vector scoring adapted from `ssg-search`](https://github.com/sebastienrousseau/static-site-generator/tree/56081ea8a11eccdb054e50b8b7b203a8726cf929/crates/ssg-search). It embeds queries with the same [multilingual Model2Vec model](https://huggingface.co/univo-models/static-similarity-mrl-multilingual-int8-128/tree/ee7c2cb71e6948246b2bf45ef47083d215d69f2a) used to index rendered pages. Results in the current language come first, with exact matches taking priority within each group. The index and model are hosted with the site. The browser preloads them after the page finishes loading and shows download progress if a visitor opens search first.
 
 The index generator downloads and verifies the pinned model files on the first build and caches them in `tmp/search-model/`. Subsequent builds can use the cached files offline.
 

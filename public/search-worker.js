@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT
 
 let searchPromise;
-let modelPromise;
 let latestRequestId;
 
 function normalize(text) {
@@ -13,42 +12,75 @@ function normalize(text) {
     .replace(/\u2019/g, "'");
 }
 
-async function fetchAsset(url) {
-  const response = await fetch(url);
-  if (!response.ok)
-    throw new Error(`Search asset ${url}: HTTP ${response.status}`);
-  return response;
+function reportDownload(signal) {
+  const received = new Map();
+  let sizes;
+  let previous = null;
+
+  function report() {
+    if (!sizes || signal.aborted) return;
+    const total = Object.values(sizes).reduce((sum, bytes) => sum + bytes, 0);
+    if (!total) return;
+    const loaded = Object.entries(sizes).reduce(
+      (sum, [name, bytes]) => sum + Math.min(bytes, received.get(name) ?? 0),
+      0,
+    );
+    const progress = Math.floor((loaded / total) * 100);
+    if (progress === previous) return;
+    previous = progress;
+    self.postMessage({ type: "loading", progress });
+  }
+
+  self.postMessage({ type: "loading", progress: null });
+  // The manifest holds uncompressed sizes, matching the bytes Fetch streams.
+  fetch("search-data/downloads.json", { signal })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((manifest) => {
+      sizes = manifest;
+      report();
+    })
+    .catch(() => {});
+
+  return async function fetchAsset(url) {
+    const response = await fetch(url, { signal });
+    if (!response.ok)
+      throw new Error(`Search asset ${url}: HTTP ${response.status}`);
+    if (!response.body) return response;
+    return new Response(
+      response.body.pipeThrough(
+        new TransformStream({
+          transform(chunk, controller) {
+            received.set(url, (received.get(url) ?? 0) + chunk.byteLength);
+            report();
+            controller.enqueue(chunk);
+          },
+        }),
+      ),
+    );
+  };
 }
 
-function loadModel() {
-  modelPromise ??= import("./search-semantic.mjs")
-    .then(async (engine) => {
-      const base = `./${engine.modelAssets}`;
-      const [{ Tokenizer }, config, weights] = await Promise.all([
-        import(`${base}/tokenizers.mjs`),
-        fetchAsset(`${base}/tokenizer.json`).then((response) =>
-          response.json(),
-        ),
-        fetchAsset(`${base}/model.bin`).then((response) =>
-          response.arrayBuffer(),
-        ),
-      ]);
-      return {
-        ...engine,
-        embed: engine.createEncoder(Tokenizer, config, new Int8Array(weights)),
-      };
-    })
-    .catch((error) => {
-      modelPromise = undefined;
-      throw error;
-    });
-  return modelPromise;
+async function loadModel(fetchAsset) {
+  const engine = await import("./search-semantic.mjs");
+  const base = engine.modelAssets;
+  const [{ Tokenizer }, config, weights] = await Promise.all([
+    import(`./${base}/tokenizers.mjs`),
+    fetchAsset(`${base}/tokenizer.json`).then((response) => response.json()),
+    fetchAsset(`${base}/model.bin`).then((response) => response.arrayBuffer()),
+  ]);
+  return {
+    ...engine,
+    embed: engine.createEncoder(Tokenizer, config, new Int8Array(weights)),
+  };
 }
 
 function loadSearch() {
-  searchPromise ??= Promise.all([
+  if (searchPromise) return searchPromise;
+  const controller = new AbortController();
+  const fetchAsset = reportDownload(controller.signal);
+  searchPromise = Promise.all([
     fetchAsset("search-index.json").then((response) => response.json()),
-    loadModel(),
+    loadModel(fetchAsset),
   ])
     .then(([{ entries, content, semantic }, model]) => {
       if (semantic.assets !== model.modelAssets)
@@ -82,8 +114,15 @@ function loadSearch() {
         })),
       };
     })
+    .then((index) => {
+      controller.abort();
+      self.postMessage({ type: "ready" });
+      return index;
+    })
     .catch((error) => {
+      controller.abort();
       searchPromise = undefined;
+      self.postMessage({ type: "error" });
       throw error;
     });
   return searchPromise;
@@ -171,13 +210,22 @@ function search({ entries, model, vectors, previews }, query, currentLanguage) {
   return results;
 }
 
-self.onmessage = async ({ data: { id, query, currentLanguage } }) => {
+self.onmessage = async ({ data: { type, id, query, currentLanguage } }) => {
+  if (type === "preload") {
+    // Starting a query while this is pending reuses the same download.
+    await loadSearch().catch(() => {});
+    return;
+  }
   latestRequestId = id;
   try {
     const index = await loadSearch();
     if (id === latestRequestId)
-      self.postMessage({ id, results: search(index, query, currentLanguage) });
+      self.postMessage({
+        type: "results",
+        id,
+        results: search(index, query, currentLanguage),
+      });
   } catch {
-    if (id === latestRequestId) self.postMessage({ id });
+    if (id === latestRequestId) self.postMessage({ type: "results", id });
   }
 };

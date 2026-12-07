@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import Link from "next/link";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
 
@@ -9,24 +15,36 @@ type SearchResult = {
   snippet: string;
 };
 
-type SearchResponse = {
-  id: number;
-  results?: SearchResult[];
-};
+type LoadMessage =
+  | { type: "ready" | "error" }
+  | { type: "loading"; progress: number | null };
+
+type LoadState = LoadMessage | { type: "idle" };
+
+type SearchResponse =
+  | LoadMessage
+  | { type: "results"; id: number; results?: SearchResult[] };
 
 export function SiteSearch({
   currentLanguage,
-  getColor,
+  buttonClassName,
 }: {
   currentLanguage: string;
-  getColor: (className: string) => string;
+  buttonClassName: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const worker = useRef<Worker | null>(null);
   const requestId = useRef(0);
+  const pending = useRef<{
+    id: number;
+    query: string;
+    language: string;
+  } | null>(null);
   const resultsPane = useRef<HTMLDivElement>(null);
+  const [loadState, setLoadState] = useState<LoadState>({ type: "idle" });
+  const [retryCount, setRetryCount] = useState(0);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [response, setResponse] = useState<{
@@ -37,59 +55,109 @@ export function SiteSearch({
   const [active, setActive] = useState(-1);
   const searchQuery = query.trim();
 
-  useEffect(() => () => worker.current?.terminate(), []);
+  const getWorker = useCallback(() => {
+    if (worker.current) return worker.current;
+    const searchWorker = new Worker("/search-worker.js");
+    worker.current = searchWorker;
+    searchWorker.onmessage = ({ data }: MessageEvent<SearchResponse>) => {
+      if (data.type !== "results") {
+        setLoadState(data);
+        return;
+      }
+      const request = pending.current;
+      if (request?.id !== data.id) return;
+      setResponse({
+        query: request.query,
+        language: request.language,
+        results: data.results,
+      });
+      setActive(-1);
+      resultsPane.current?.scrollTo(0, 0);
+    };
+    searchWorker.onerror = () => {
+      searchWorker.terminate();
+      worker.current = null;
+      setLoadState({ type: "error" });
+    };
+    return searchWorker;
+  }, []);
+
+  const preload = useCallback(() => {
+    setLoadState((state) =>
+      state.type === "error" ? { type: "loading", progress: null } : state,
+    );
+    try {
+      getWorker().postMessage({ type: "preload" });
+    } catch {
+      setLoadState({ type: "error" });
+    }
+  }, [getWorker]);
+
+  useEffect(() => {
+    let cancelScheduledLoad: (() => void) | undefined;
+    const schedule = () => {
+      if (typeof window.requestIdleCallback === "function") {
+        const idle = window.requestIdleCallback(preload, { timeout: 1500 });
+        cancelScheduledLoad = () => window.cancelIdleCallback(idle);
+      } else {
+        const timer = window.setTimeout(preload, 250);
+        cancelScheduledLoad = () => window.clearTimeout(timer);
+      }
+    };
+
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
+
+    return () => {
+      window.removeEventListener("load", schedule);
+      cancelScheduledLoad?.();
+      worker.current?.terminate();
+      worker.current = null;
+    };
+  }, [preload]);
 
   useEffect(() => {
     if (!open || !searchQuery) return;
 
     const id = ++requestId.current;
-    function complete(results?: SearchResult[]) {
-      if (id !== requestId.current) return;
-      setResponse({ query: searchQuery, language: currentLanguage, results });
-      setActive(-1);
-      resultsPane.current?.scrollTo(0, 0);
-    }
-
+    pending.current = { id, query: searchQuery, language: currentLanguage };
     const timer = window.setTimeout(() => {
       try {
-        const searchWorker = worker.current ?? new Worker("/search-worker.js");
-        worker.current = searchWorker;
-        searchWorker.onmessage = ({ data }: MessageEvent<SearchResponse>) => {
-          if (data.id === id) complete(data.results);
-        };
-        searchWorker.onerror = () => {
-          searchWorker.terminate();
-          worker.current = null;
-          complete();
-        };
-        searchWorker.postMessage({ id, query: searchQuery, currentLanguage });
+        getWorker().postMessage({
+          type: "query",
+          id,
+          query: searchQuery,
+          currentLanguage,
+        });
       } catch {
-        complete();
+        setLoadState({ type: "error" });
       }
     }, 120);
 
     return () => {
       window.clearTimeout(timer);
-      requestId.current++;
+      pending.current = null;
     };
-  }, [open, searchQuery, currentLanguage]);
+  }, [open, searchQuery, currentLanguage, retryCount, getWorker]);
 
-  function openSearch() {
+  const openSearch = useCallback(() => {
     const element = dialog.current;
     if (!element || element.open) return;
     element.showModal();
     input.current?.focus();
     setOpen(true);
-  }
+    preload();
+  }, [preload]);
 
-  function closeSearch(restoreFocus = true) {
+  const closeSearch = useCallback((restoreFocus = true) => {
     dialog.current?.close();
+    pending.current = null;
     setOpen(false);
     setQuery("");
     setResponse(undefined);
     setActive(-1);
     if (restoreFocus) trigger.current?.focus({ preventScroll: true });
-  }
+  }, []);
 
   useEffect(() => {
     function onShortcut(event: KeyboardEvent) {
@@ -102,18 +170,19 @@ export function SiteSearch({
     }
     window.addEventListener("keydown", onShortcut);
     return () => window.removeEventListener("keydown", onShortcut);
-  }, []);
+  }, [closeSearch, openSearch]);
 
   const results = searchQuery ? response?.results : undefined;
   const current =
     response?.query === searchQuery && response.language === currentLanguage;
+  const loading = loadState.type === "idle" || loadState.type === "loading";
+  const progress = loadState.type === "loading" ? loadState.progress : null;
+  const failed = loadState.type === "error" || (current && !response?.results);
   const message = !searchQuery
     ? "Type to search the site."
-    : !response
-      ? "Searching…"
-      : response?.results
-        ? "No results found."
-        : "Search couldn’t load. Edit your query to try again.";
+    : current
+      ? "No results found."
+      : "Searching…";
 
   function selectResult(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -131,9 +200,9 @@ export function SiteSearch({
         aria-label="Search"
         aria-haspopup="dialog"
         onClick={openSearch}
-        className={`mx-1 flex size-11 items-center justify-center rounded-md text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${getColor("bg-deep-orange-300")} ${getColor("hover:bg-deep-orange-200")}`}
+        className={buttonClassName}
       >
-        <MagnifyingGlassIcon className="size-5" aria-hidden="true" />
+        <MagnifyingGlassIcon className="size-6" aria-hidden="true" />
       </button>
       <dialog
         ref={dialog}
@@ -212,7 +281,48 @@ export function SiteSearch({
             ref={resultsPane}
             className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-gutter:stable]"
           >
-            {results?.length ? (
+            {loading ? (
+              <div className="mx-auto max-w-xs px-4 py-6 text-center text-sm text-gray-600">
+                <p>
+                  {progress === 100 ? "Preparing search…" : "Loading search…"}
+                  {progress !== null && progress < 100 && (
+                    <span className="ml-2 tabular-nums">{progress}%</span>
+                  )}
+                </p>
+                <div
+                  role="progressbar"
+                  aria-label="Search download"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={progress ?? undefined}
+                  className="mt-2 h-2 w-full overflow-hidden rounded-full bg-brown-100"
+                >
+                  <div
+                    className={`h-full rounded-full bg-brown-600 ${progress === null ? "w-1/3 motion-safe:animate-pulse" : ""}`}
+                    style={
+                      progress === null ? undefined : { width: `${progress}%` }
+                    }
+                  />
+                </div>
+              </div>
+            ) : failed ? (
+              <div className="px-4 py-6 text-center text-sm text-gray-700">
+                <p role="status">Search couldn’t load.</p>
+                <button
+                  type="button"
+                  className="mt-2 rounded-md bg-brown-100 px-3 py-2 font-medium text-brown-900 hover:bg-brown-200"
+                  onClick={() => {
+                    worker.current?.terminate();
+                    worker.current = null;
+                    setResponse(undefined);
+                    preload();
+                    setRetryCount((count) => count + 1);
+                  }}
+                >
+                  Retry
+                </button>
+              </div>
+            ) : results?.length ? (
               <>
                 <span className="sr-only" role="status">
                   {results.length} results found.

@@ -61,10 +61,10 @@ const tw = {
   navBtnIconWrap:
     "absolute flex items-center justify-center text-xl opacity-80 left-1 top-1 bottom-1",
   navBtnLabel: "truncate py-1 relative z-10 pl-4",
-  rightCluster: "flex shrink-0 items-center overflow-visible",
-  burgerBtn:
-    "select-none inline-flex items-center justify-center p-2 rounded-md text-white lg:hidden focus:outline-none transition-all duration-150 hover:shadow-lg hover:scale-110",
-  burgerIcon: "block h-6 w-6",
+  rightCluster: "flex shrink-0 items-center gap-1 overflow-visible",
+  iconButton:
+    "flex size-11 select-none items-center justify-center rounded-md text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white",
+  buttonIcon: "size-6",
   panel: "bg-gray-100 shadow-lg",
   panelInner: "flex flex-col gap-0 py-2",
   burgerLinksRow: "mx-2 flex flex-wrap gap-1.5 sm:mx-3",
@@ -166,11 +166,8 @@ function LanguageSelectMobile({
 
   return (
     <Menu as="div" className="relative sm:hidden">
-      <MenuButton
-        aria-label="Change language"
-        className="flex size-11 items-center justify-center rounded-md text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-      >
-        <GlobeAltIcon className="size-6" aria-hidden="true" />
+      <MenuButton aria-label="Change language" className={tw.iconButton}>
+        <GlobeAltIcon className={tw.buttonIcon} aria-hidden="true" />
       </MenuButton>
       <MenuItems
         modal={false}
@@ -301,26 +298,20 @@ function TopbarTocSection({
   );
 }
 
-function BurgerButton({
-  open,
-  getColor,
-}: {
-  open: boolean;
-  getColor: (c: string) => string;
-}) {
+function BurgerButton({ open }: { open: boolean }) {
   return (
     <Popover.Button
       type="button"
       onClick={() => {
         getClosestHeaderId();
       }}
-      className={`${tw.burgerBtn} ${getColor("bg-deep-orange-400")} ${getColor("hover:bg-deep-orange-300")}`}
+      className={`${tw.iconButton} lg:hidden`}
     >
       <span className="sr-only">Open main menu</span>
       {open ? (
-        <XMarkIcon id="xicon" className={tw.burgerIcon} aria-hidden="true" />
+        <XMarkIcon id="xicon" className={tw.buttonIcon} aria-hidden="true" />
       ) : (
-        <Bars3Icon className={tw.burgerIcon} aria-hidden="true" />
+        <Bars3Icon className={tw.buttonIcon} aria-hidden="true" />
       )}
     </Popover.Button>
   );
@@ -472,10 +463,10 @@ export default function TopBar({
 
                   <SiteSearch
                     currentLanguage={currentLanguage}
-                    getColor={getColor}
+                    buttonClassName={tw.iconButton}
                   />
 
-                  <BurgerButton open={open} getColor={getColor} />
+                  <BurgerButton open={open} />
                 </div>
               </div>
             </div>

@@ -46,6 +46,7 @@ export function enableKorporaSelection(root: HTMLElement) {
   let columns: number[] = [];
   let anchor: Point | undefined;
   let end: Point | undefined;
+  let activeKind: SelectionKind = "cells";
   let focused: HTMLTableCellElement | undefined;
   let selected = new Set<HTMLTableCellElement>();
   let dragging: Gesture | undefined;
@@ -82,6 +83,7 @@ export function enableKorporaSelection(root: HTMLElement) {
     const next = new Set<HTMLTableCellElement>();
     if (range) {
       for (let row = range.firstRow; row <= range.lastRow; row++) {
+        if (activeKind === "rows") next.add(rows[row][0]);
         for (const column of range.columns) {
           const cell = rows[row]?.[column];
           if (cell) next.add(cell);
@@ -111,11 +113,13 @@ export function enableKorporaSelection(root: HTMLElement) {
 
   function clear() {
     anchor = end = undefined;
+    activeKind = "cells";
     pendingTap = undefined;
     paint();
   }
 
   function select(start: Point, target: Point, kind: SelectionKind) {
+    activeKind = kind;
     if (kind === "rows") {
       anchor = { row: start.row || 1, column: columns[1] };
       end = { row: target.row || 1, column: columns[columns.length - 1] };
@@ -203,9 +207,7 @@ export function enableKorporaSelection(root: HTMLElement) {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "a") {
       event.preventDefault();
       pendingTap = undefined;
-      anchor = { row: 0, column: columns[0] };
-      end = { row: rows.length - 1, column: columns[columns.length - 1] };
-      paint();
+      select({ row: 0, column: columns[0] }, { row: 0, column: columns[columns.length - 1] }, "columns");
       return;
     }
     if ((event.ctrlKey || event.metaKey) && event.key === " ") {

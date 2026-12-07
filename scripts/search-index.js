@@ -196,11 +196,19 @@ async function writeIndex() {
     }
   }
   const temporaryPath = `${destination}.${process.pid}.tmp`;
-  fs.writeFileSync(
-    temporaryPath,
-    JSON.stringify({ entries, content, semantic }),
-  );
+  const indexJson = JSON.stringify({ entries, content, semantic });
+  fs.writeFileSync(temporaryPath, indexJson);
   fs.renameSync(temporaryPath, destination);
+
+  const sizes = { "search-index.json": Buffer.byteLength(indexJson) };
+  for (const file of ["model.bin", "tokenizer.json"]) {
+    const asset = `${semantic.assets}/${file}`;
+    sizes[asset] = fs.statSync(path.join(directory, asset)).size;
+  }
+  const manifest = path.join(directory, "search-data", "downloads.json");
+  const temporaryManifest = `${manifest}.${process.pid}.tmp`;
+  fs.writeFileSync(temporaryManifest, JSON.stringify(sizes));
+  fs.renameSync(temporaryManifest, manifest);
   console.log(`Indexed ${entries.length} entries in ${destination}`);
 }
 
