@@ -35,7 +35,7 @@
 1,34,,4,"Joukahaisen jousen tiestä,",,"И на стрелах Ёукахайнен,",runo_only,ordinal_candidate,la .iokA'ainen. celbargu,"Joukahainen's drawn bow,",?-^---^-,MATCH
 1,35,,4,"Pohjan peltojen periltä,",,"В дальних северных полянах,",runo_only,ordinal_candidate,fi le la .poxIAn. pudjipno,"from the far edge of Pohjola's fields,",?-^-^-^-,MATCH
 1,36,,4,Kalevalan kankahilta.,,На просторах Калевалы.,runo_only,ordinal_candidate,fi le la .kalEval. cicfoi,from the woodland heaths of Kalevala.,?-^-^-^-,MATCH
-1,37,,5,Niit' ennen isoni lauloi,,"Их певал отец мой прежде,",runo_only,ordinal_candidate,.i le patfu ta'e sanga,My father used to sing it,?-^-?-^-,MATCH
+1,37,,5,Niit' ennen isoni lauloi,,"Их певал отец мой прежде,",runo_only,ordinal_candidate,.i le patfu pu ki sanga,Back then my father sang it,?-^-?-^-,MATCH
 1,38,,5,Kirvesvartta vuollessansa;,,Топорище вырезая;,runo_only,ordinal_candidate,gi'e zbasu le mruveljai,as he made an axe handle.,?-^-?-^-,MATCH
 1,39,,5,Niitä äitini opetti,,"Мать меня им научила,",runo_only,ordinal_candidate,.i le mamta fe mi ctuca,"My mother taught it to me,",?-^-?-^-,MATCH
 1,40,40,5,"Väätessänsä värttinätä,",,За своею прялкой сидя;,runo_only,ordinal_candidate,.i le jendu ca'o carna,and the spindle kept turning.,?-^-?-^-,MATCH
@@ -77,18 +77,18 @@
 1,76,,8,"Rekosella riihen luoksi,",,На санях привез к овину,runo_only,ordinal_candidate,ne'a le pa sorcu dinju,past the barn.,?-^-^-^-,MATCH
 1,77,,8,"Panin aitan parven päähän,",,И в амбаре под стропила,runo_only,ordinal_candidate,.i se vasru le zdaga'u,The loft held them,?-^-?-^-,MATCH
 1,78,,8,Vaskisehen vakkasehen.,,В медном ларчике их спрятал.,runo_only,ordinal_candidate,ne'i le pa tunka tanxe,inside a copper chest.,?-^-^-^-,MATCH
-1,79,,9,"Viikon on virteni vilussa,",,"Долго песни на морозе,",runo_only,ordinal_candidate,.i le mi se sanga ze'u,For a long time my songs,?-^-^-^-,MATCH
-1,80,80,9,Kauan kaihossa siaisnut;,,Долго скрытые лежали.,runo_only,ordinal_candidate,stali vi le lenku manku,have stayed in the cold and dark.,^-^-^-^-,MATCH
-1,81,,9,"Veänkö vilusta virret,",,Не убрать ли их с мороза?,runo_only,ordinal_candidate,.i xu vimcu le mi sagzgi,Shall I take out my songs,?-^-?-^-,MATCH
+1,79,,9,"Viikon on virteni vilussa,",,"Долго песни на морозе,",runo_only,ordinal_candidate,.i le mi se sanga ca ki,At that time my songs,?-^-^-^-,MATCH
+1,80,80,9,Kauan kaihossa siaisnut;,,Долго скрытые лежали.,runo_only,ordinal_candidate,stali ze'u vi le manku,stayed in the dark for a long time.,^-^-?-^-,MATCH
+1,81,,9,"Veänkö vilusta virret,",,Не убрать ли их с мороза?,runo_only,ordinal_candidate,.i pei vimcu le mi sagzgi,What do you think? Shall I take my songs,?-^-?-^-,MATCH
 1,82,,9,"Lapan laulut pakkasesta,",,Песен с холода не взять ли?,runo_only,ordinal_candidate,fi le lenku gi'e lacpu,from the cold and draw them out?,?-^-?-^-,MATCH
-1,83,,9,"Tuon tupahan vakkaseni,",,"Не внести ль ларец в жилище,",runo_only,ordinal_candidate,.i xu bevri le mi tanxe,Shall I carry my chest,?-^-?-^-,MATCH
-1,84,,9,"Rasian rahin nenähän,",,"На скамью сундук поставить,",runo_only,ordinal_candidate,fi le kumfa .i xu mi ba,into the room? Shall I,?-^-?-^-,MATCH
+1,83,,9,"Tuon tupahan vakkaseni,",,"Не внести ль ларец в жилище,",runo_only,ordinal_candidate,.i pei bevri le mi tanxe,How about I carry my chest,?-^-?-^-,MATCH
+1,84,,9,"Rasian rahin nenähän,",,"На скамью сундук поставить,",runo_only,ordinal_candidate,fi le kumfa .i pei mi ba,into the room? How about I,?-^-?-^-,MATCH
 1,85,,9,"Alle kuulun kurkihirren,",,"Под прекрасные стропила,",runo_only,ordinal_candidate,punji fi le tizyji'o,"set it at the end of the bench,",^-^---^-,MATCH
 1,86,,9,Alle kaunihin katoksen;,,Под хорошей этой кровлей;,runo_only,ordinal_candidate,ni'a le pa drudi .i'u,under the roof I appreciate?,?-^-^-^-,MATCH
-1,87,,9,"Aukaisen sanaisen arkun,",,"Не открыть ли ларчик песен,",runo_only,ordinal_candidate,.i pei kargau le mi gacri,Shall I open the lid,?-^-?-^-,MATCH
+1,87,,9,"Aukaisen sanaisen arkun,",,"Не открыть ли ларчик песен,",runo_only,ordinal_candidate,.i pei kargau le mi gacri,How about I open the lid,?-^-?-^-,MATCH
 1,88,,9,"Virsilippahan viritän,",,"Сундучок, словами полный,",runo_only,ordinal_candidate,be le mi se sanga sorcu,of the chest where I keep my songs?,?-^-^-^-,MATCH
-1,89,,9,"Kerittelen pään kerältä,",,За конец клубок не взять ли,runo_only,ordinal_candidate,.i xu lacpu le ciljipno,Shall I draw out the end of the thread?,?-^-?-^-,MATCH
-1,90,90,10,Suorin solmun sommelolta?,,И моток не распустить ли?,runo_only,ordinal_candidate,.i xu vimcu fe le jgena,Shall I undo the knot?,?-^-?-^-,MATCH
+1,89,,9,"Kerittelen pään kerältä,",,За конец клубок не взять ли,runo_only,ordinal_candidate,.i pei lacpu le ciljipno,How about I draw out the end of the thread?,?-^-?-^-,MATCH
+1,90,90,10,Suorin solmun sommelolta?,,И моток не распустить ли?,runo_only,ordinal_candidate,.i pei vimcu fe le jgena,How about I undo the knot?,?-^-?-^-,MATCH
 1,91,,11,"Niin laulan hyvänki virren,",,"Песню славную спою я,",runo_only,ordinal_candidate,.i .ui sanga le se sanga,"Gladly, I will sing the song",?-^-?-^-,MATCH
 1,92,,11,Kaunihinki kalkuttelen,,"Зазвучит она приятно,",runo_only,ordinal_candidate,gi'e lausku ba le nu mi,and say it aloud after I,?-^-?-^-,MATCH
 1,93,,11,"Ruoalta rukihiselta,",,Если пива поднесут мне,runo_only,ordinal_candidate,citka le pa mraji nanba,eat the rye bread,^-^-^-^-,MATCH
