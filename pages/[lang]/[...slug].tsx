@@ -34,7 +34,7 @@ import {
   organizationJsonLd,
   webSiteJsonLd,
 } from "../../lib/seo";
-import { listKorporaTsvBasenames } from "../../lib/korpora/corpusCore";
+import { listKorporaBasenames } from "../../lib/korpora/corpusCore";
 
 const TextsImageGallery = dynamic(
   () =>
@@ -475,7 +475,7 @@ export async function getStaticPaths() {
     ignoreTitles: false,
   });
 
-  const korporaBasenames = new Set(listKorporaTsvBasenames());
+  const korporaBasenames = new Set(listKorporaBasenames());
 
   return {
     paths: posts

@@ -1,5 +1,5 @@
 /**
- * Korpora texts: one shared template; body comes from `data/assets/korpora-tsv/<slug>.tsv`
+ * Korpora texts: one shared template; body comes from CSV or TSV in `data/assets/korpora-tsv/`
  * and optional `data/assets/korpora-tsv/<slug>.md` preamble.
  */
 import { useMemo, useState } from "react";
@@ -11,12 +11,12 @@ import { PageTocSidebar } from "../../../components/page-toc-sidebar";
 import { getAllPosts, Items } from "../../../lib/api";
 import markdownToHtml from "../../../lib/markdownToHtml";
 import {
-  loadProcessedCorpusFromTsv,
+  loadProcessedCorpus,
   buildKorporaReader,
   getCorpusPostFields,
   langKeyFromShort,
   getPreambleMdPath,
-  listKorporaTsvBasenames,
+  listKorporaBasenames,
   shortFromLangKey,
   korporaLanguageKeys,
   resolveKorporaDisplayTitle,
@@ -168,7 +168,7 @@ export async function getStaticProps({
 }: {
   params: PageParams;
 }) {
-  const data = loadProcessedCorpusFromTsv(params.korporaSlug);
+  const data = loadProcessedCorpus(params.korporaSlug);
   if (!data) {
     return { notFound: true };
   }
@@ -272,7 +272,7 @@ export async function getStaticProps({
 }
 
 export async function getStaticPaths() {
-  const basenames = listKorporaTsvBasenames();
+  const basenames = listKorporaBasenames();
   const shorts = korporaLanguageKeys.map((k) => shortFromLangKey(k));
 
   const paths: { params: PageParams }[] = [];

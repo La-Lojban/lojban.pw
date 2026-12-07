@@ -1153,6 +1153,10 @@ article table.korpora__table[data-korpora-grid] {
   @apply h-56 w-auto max-w-full object-contain;
 }
 
+.korpora__text {
+  white-space: pre-line;
+}
+
 .korpora__table [data-korpora-nowrap] .korpora__text {
   white-space: nowrap;
   overflow-x: auto;

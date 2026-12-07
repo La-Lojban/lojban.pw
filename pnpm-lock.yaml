@@ -25,6 +25,9 @@ importers:
       '@heroicons/react':
         specifier: ^2.2.0
         version: 2.2.0(react@19.2.1)
+      d3-dsv:
+        specifier: 3.0.1
+        version: 3.0.1
       html-react-parser:
         specifier: ^5.2.10
         version: 5.2.10(@types/react@19.2.7)(react@19.2.1)
@@ -71,6 +74,9 @@ importers:
       '@types/archiver':
         specifier: ^6.0.2
         version: 6.0.4
+      '@types/d3-dsv':
+        specifier: 3.0.7
+        version: 3.0.7
       '@types/jsdom':
         specifier: ^21.1.7
         version: 21.1.7

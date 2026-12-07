@@ -1,9 +1,10 @@
 /**
- * Local korpora corpus: `data/assets/korpora-tsv/*.tsv` (+ optional same-named `*.md` preamble).
+ * Local CSV and TSV corpora in `data/assets/korpora-tsv/` with optional Markdown preambles.
  * Shared by the Next.js route and the korpora maintenance script.
  */
 import fs from "fs";
 import path from "path";
+import { csvParseRows } from "d3-dsv";
 import matter from "gray-matter";
 import { sluggify } from "../html-prettifier/slugger";
 import locales from "../../config/locales.json";
@@ -82,22 +83,34 @@ export function shortFromLangKey(langKey: string): string {
   return langInfo[langKey]?.short ?? langKey;
 }
 
-export function listKorporaTsvBasenames(): string[] {
+const corpusExtensions = [".csv", ".tsv"];
+
+export function listKorporaSourceFiles(): string[] {
   const dir = getKorporaTsvPath();
   if (!fs.existsSync(dir)) return [];
   return fs
     .readdirSync(dir, { withFileTypes: true })
-    .filter((d) => d.isFile() && d.name.endsWith(".tsv"))
-    .map((d) => path.parse(d.name).name)
+    .filter((d) => d.isFile() && corpusExtensions.includes(path.extname(d.name)))
+    .map((d) => d.name)
     .sort();
 }
 
-function parseTsvRows(raw: string) {
-  const lines = raw.split(/\r?\n/).filter((line) => line.trim().length > 0);
-  if (lines.length < 2) {
-    throw new Error("Korpora TSV needs a header row and at least one data row.");
+export function listKorporaBasenames(): string[] {
+  return [...new Set(listKorporaSourceFiles().map((file) => path.parse(file).name))].sort();
+}
+
+function parseCorpusRows(raw: string, extension: string) {
+  const content = raw.replace(/^\uFEFF/, "");
+  // Legacy TSV cells may start with a literal double quote, so only CSV uses
+  // quote-aware parsing.
+  const rows = extension === ".csv"
+    ? csvParseRows(content).filter((row) => row.some((cell) => cell.trim()))
+    : content.split(/\r?\n/).filter((line) => line.trim()).map((line) => line.split("\t"));
+  if (rows.length < 2) {
+    throw new Error("A corpus needs a header row and at least one data row.");
   }
-  const headerCells = lines[0].split("\t").map((h) => h.trim());
+  const [header, ...dataRows] = rows;
+  const headerCells = header.map((cell) => cell.trim());
   const languageColumns = headerCells
     .map((lang, index) => ({ lang, index }))
     .filter(({ lang }) => !lang.startsWith("!"));
@@ -109,8 +122,7 @@ function parseTsvRows(raw: string) {
   for (const lang of langs) {
     if (lang.includes("||")) columnsWithTables[lang] = true;
   }
-  for (const line of lines.slice(1)) {
-    const cells = line.split("\t");
+  for (const cells of dataRows) {
     for (const { lang, index } of languageColumns) {
       columns[lang].push(cells[index] ?? "");
     }
@@ -255,13 +267,17 @@ function processColumnsToCorpus(
   };
 }
 
-export function loadProcessedCorpusFromTsv(basename: string): ProcessedCorpusData | null {
+export function loadProcessedCorpus(basename: string): ProcessedCorpusData | null {
   const dir = getKorporaTsvPath();
-  const tsvPath = path.join(dir, `${basename}.tsv`);
-  if (!fs.existsSync(tsvPath)) return null;
-  const raw = fs.readFileSync(tsvPath, "utf-8");
-  const { langs, columns, columnsWithTables, verses } = parseTsvRows(raw);
-  return processColumnsToCorpus(basename, langs, columns, columnsWithTables, verses);
+  // CSV can preserve source fields that a compatibility TSV omits.
+  for (const extension of corpusExtensions) {
+    const sourcePath = path.join(dir, basename + extension);
+    if (!fs.existsSync(sourcePath)) continue;
+    const raw = fs.readFileSync(sourcePath, "utf-8");
+    const { langs, columns, columnsWithTables, verses } = parseCorpusRows(raw, extension);
+    return processColumnsToCorpus(basename, langs, columns, columnsWithTables, verses);
+  }
+  return null;
 }
 
 export function getPreambleMdPath(basename: string): string {
@@ -275,6 +291,7 @@ type KorporaSidecarFields = {
   author?: string;
   description?: string;
   coverImage?: string;
+  columns?: Map<string, string>;
   visibleColumns?: string[];
 };
 
@@ -298,6 +315,7 @@ function readKorporaSidecarFields(basename: string): KorporaSidecarFields {
     typeof coverRaw === "string" && coverRaw.startsWith("/assets/")
       ? coverRaw
       : undefined;
+  const columns = d.columns;
   const out: KorporaSidecarFields = {
     name: typeof d.name === "string" ? d.name : undefined,
     title: typeof d.title === "string" ? d.title : undefined,
@@ -305,6 +323,10 @@ function readKorporaSidecarFields(basename: string): KorporaSidecarFields {
     description:
       typeof d.description === "string" ? d.description : undefined,
     coverImage,
+    columns: columns && typeof columns === "object" && !Array.isArray(columns)
+      ? new Map(Object.entries(columns).filter((entry): entry is [string, string] =>
+          typeof entry[1] === "string"))
+      : undefined,
     visibleColumns: Array.isArray(d.visibleColumns) ? d.visibleColumns.filter((col): col is string => typeof col === "string") : undefined,
   };
   sidecarCache.set(basename, out);
@@ -367,10 +389,15 @@ export function buildKorporaReader(
   pageLangKey: string
 ) {
   const { columns, langs, figurePlacements, rowKinds, verses, nowrapColIds, rtlColIds, columnsWithTables } = data;
-  const preferred = readKorporaSidecarFields(data.basename).visibleColumns?.filter((lang) => langs.includes(lang));
+  const sidecar = readKorporaSidecarFields(data.basename);
+  // Frontmatter maps source headers to reader labels in display order.
+  const selected = [...(sidecar.columns?.keys() ?? [])].filter((lang) => langs.includes(lang));
+  const available = selected.length ? selected : langs;
+  const preferred = sidecar.visibleColumns?.filter((lang) => available.includes(lang));
   const langsOrdered = preferred?.length
-    ? [...new Set([...preferred, ...langs])]
-    : orderLangsForPage(langs, pageLangKey);
+    ? [...new Set([...preferred, ...available])]
+    : selected.length ? selected : orderLangsForPage(langs, pageLangKey);
+  const columnLabel = (lang: string) => sidecar.columns?.get(lang) ?? corpusColumnLabel(lang);
   const hasSourceNumbers = verses.some(Boolean);
   const visible = new Set(preferred?.length ? preferred : langsOrdered);
   const nowrapSet = new Set(nowrapColIds);
@@ -385,7 +412,7 @@ export function buildKorporaReader(
   const hiddenClass = (lang: string) => visible.has(lang) ? "" : " korpora__col--hidden";
 
   const buttons = langsOrdered.map((lang) =>
-    `<button type="button" class="korpora__toggle" data-korpora-col="${escapeHtml(cssifyName(lang))}" aria-pressed="${visible.has(lang)}">${escapeHtml(corpusColumnLabel(lang))}</button>`
+    `<button type="button" class="korpora__toggle" data-korpora-col="${escapeHtml(cssifyName(lang))}" aria-pressed="${visible.has(lang)}">${escapeHtml(columnLabel(lang))}</button>`
   );
 
   const rowCount = columns[langs[0]]?.length ?? 0;
@@ -423,7 +450,7 @@ export function buildKorporaReader(
   }
 
   const labels = langsOrdered.map((lang) => {
-    const label = escapeHtml(corpusColumnLabel(lang));
+    const label = escapeHtml(columnLabel(lang));
     return `<th scope="col" class="korpora__th${hiddenClass(lang)}" ${columnAttrs(lang)}><button type="button" class="korpora__select-column" aria-label="Select ${label} column">${label}</button></th>`;
   });
   labels.unshift('<th scope="col" class="korpora__verse" data-korpora-col="verse"><button type="button" class="korpora__select-column" aria-label="Select line numbers column">Line</button></th>');
@@ -478,7 +505,7 @@ export function getKorporaListingMeta(basename: string): {
   title: string;
   priority: number;
 } | null {
-  const data = loadProcessedCorpusFromTsv(basename);
+  const data = loadProcessedCorpus(basename);
   if (!data) return null;
   const h = data.headers["glico"];
   return { title: h?.header ?? basename, priority: h.priority };

@@ -2,23 +2,18 @@ import * as fs from "fs";
 import * as path from "path";
 import * as prettier from "prettier";
 import archiver from "archiver";
-import { getMdPagesPath, getPublicAssetsPath } from "../paths";
+import { getKorporaTsvPath, getMdPagesPath } from "../paths";
+import { listKorporaSourceFiles } from "./corpusCore";
 
-const TSV_FOLDER_NAME = "korpora-tsv";
-const tsvIndexFilename = "korpora-tsv.md";
+const corpusAssetsUrl = "/assets/korpora-tsv";
+const indexFilename = "korpora-tsv.md";
 
-async function createTsvZip(): Promise<string | null> {
-  const tsvOutputDir = path.join(getPublicAssetsPath(), TSV_FOLDER_NAME);
-  const tsvFiles = fs
-    .readdirSync(tsvOutputDir, { withFileTypes: true })
-    .filter((dirent) => dirent.isFile() && dirent.name.endsWith(".tsv"))
-    .map((dirent) => dirent.name)
-    .sort();
+async function createCorpusZip(files: string[]): Promise<string | null> {
+  if (files.length === 0) return null;
 
-  if (tsvFiles.length === 0) return null;
-
+  const sourceDir = getKorporaTsvPath();
   const zipFilename = "korpora-tsv-all.zip";
-  const zipPath = path.join(tsvOutputDir, zipFilename);
+  const zipPath = path.join(sourceDir, zipFilename);
 
   return new Promise((resolve, reject) => {
     const output = fs.createWriteStream(zipPath);
@@ -36,62 +31,51 @@ async function createTsvZip(): Promise<string | null> {
 
     archive.pipe(output);
 
-    tsvFiles.forEach((file) => {
-      archive.file(path.join(tsvOutputDir, file), { name: file });
+    files.forEach((file) => {
+      archive.file(path.join(sourceDir, file), { name: file });
     });
 
     archive.finalize();
   });
 }
 
-async function writeTsvIndexFile(): Promise<void> {
+async function writeCorpusIndex(): Promise<void> {
   const mdPagesPath = getMdPagesPath();
   if (!fs.existsSync(mdPagesPath)) return;
 
   const targetDirectory = path.join(mdPagesPath, "en");
   fs.mkdirSync(targetDirectory, { recursive: true });
 
-  const tsvDir = path.join(getPublicAssetsPath(), TSV_FOLDER_NAME);
-  const tsvFiles = fs.existsSync(tsvDir)
-    ? fs
-        .readdirSync(tsvDir, { withFileTypes: true })
-        .filter((dirent) => dirent.isFile() && dirent.name.endsWith(".tsv"))
-        .map((dirent) => dirent.name)
-        .sort()
-    : [];
-
-  const zipFilename = await createTsvZip();
+  const files = listKorporaSourceFiles();
+  const zipFilename = await createCorpusZip(files);
 
   const listBody =
-    tsvFiles.length === 0
-      ? "_No TSV files in `data/assets/korpora-tsv/`._"
-      : tsvFiles
+    files.length === 0
+      ? "_No corpus files in `data/assets/korpora-tsv/`._"
+      : files
           .map((file) => {
-            const title = path.parse(file).name;
-            return `- [${title}](/assets/${TSV_FOLDER_NAME}/${file})`;
+            const { name, ext } = path.parse(file);
+            return `- [${name} (${ext.slice(1).toUpperCase()})](${corpusAssetsUrl}/${file})`;
           })
           .join("\n");
 
   const zipLink = zipFilename
-    ? `\n\n**Download all TSV files:** [${zipFilename}](/assets/${TSV_FOLDER_NAME}/${zipFilename})`
+    ? `\n\n**Download all corpus files:** [${zipFilename}](${corpusAssetsUrl}/${zipFilename})`
     : "";
 
   const content = `---
-title: Korpora TSV Index
+title: Korpora Downloads
 meta.type: korpora
 ---
 
-Source TSV files live in \`data/assets/korpora-tsv/\` (served at \`/assets/${TSV_FOLDER_NAME}/\`).
+CSV and TSV source files live in \`data/assets/korpora-tsv/\` (served at \`${corpusAssetsUrl}/\`).
 
 ${listBody}${zipLink}
 `;
 
-  const targetPath = path.join(targetDirectory, tsvIndexFilename);
+  const targetPath = path.join(targetDirectory, indexFilename);
   const formatted = await prettier.format(content, { filepath: targetPath });
   fs.writeFileSync(targetPath, formatted);
 }
 
-(async () => {
-  fs.mkdirSync(getPublicAssetsPath(), { recursive: true });
-  await writeTsvIndexFile();
-})();
+void writeCorpusIndex();

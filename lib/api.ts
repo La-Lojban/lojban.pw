@@ -3,8 +3,8 @@ import { join, resolve, relative, extname, dirname } from "path";
 import matter from "gray-matter";
 import { promises as fsp } from "fs";
 import {
-  listKorporaTsvBasenames,
-  loadProcessedCorpusFromTsv,
+  listKorporaBasenames,
+  loadProcessedCorpus,
   getCorpusPostFields,
   shortFromLangKey,
   korporaLanguageKeys,
@@ -12,7 +12,6 @@ import {
   resolveKorporaAuthorLine,
   resolveKorporaDescriptionLine,
 } from "./korpora/corpusCore";
-import { getKorporaTsvPath } from "./paths";
 
 const postsDirectory = process.env.md_content || "";
 
@@ -167,11 +166,10 @@ export async function getPostBySlug(
 }
 
 function getKorporaSyntheticPosts(fields: string[]): Items[] {
-  const dir = getKorporaTsvPath();
-  const basenames = listKorporaTsvBasenames();
+  const basenames = listKorporaBasenames();
   const posts: Items[] = [];
   for (const basename of basenames) {
-    const data = loadProcessedCorpusFromTsv(basename);
+    const data = loadProcessedCorpus(basename);
     if (!data) continue;
     for (const langKey of korporaLanguageKeys) {
       const short = shortFromLangKey(langKey);
@@ -235,7 +233,7 @@ export async function getAllPosts(
 
   const isBookChapterPost = (p: Items) =>
     p.slug[1] === "books" && p.slug.length >= 4;
-  const korporaBasenames = new Set(listKorporaTsvBasenames());
+  const korporaBasenames = new Set(listKorporaBasenames());
   const filteredPosts = posts
     .filter((post) => {
       const s = post.slug;
