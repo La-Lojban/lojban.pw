@@ -32,7 +32,7 @@
 1,31,,3,"Vyöltä vanhan Wäinämöisen,",,"И на чреслах Вяйнямёйнен,",runo_only,ordinal_candidate,pu fi le fagni'a ku pe,from beneath the forge of,?-^-^-^-,MATCH
 1,32,,3,"Alta ahjon Ilmarisen,",,"И в горниле Ильмаринен,",runo_only,ordinal_candidate,la .ilmArinen. fi le la,"Ilmarinen, from the",?-^---^-,MATCH
 1,33,,3,"Päästä kalvan Kaukomielen,",,"На секире Каукомъели,",runo_only,ordinal_candidate,.kaukomIEl. xarjipno fi le,"tip of Kaukomieli's sword, from",--^-^-^-,MATCH
-1,34,,4,"Joukahaisen jousen tiestä,",,"И на стрелах Ёукахайнен,",runo_only,ordinal_candidate,la .iokAxainen. celbargu,"Joukahainen's drawn bow,",?-^---^-,MATCH
+1,34,,4,"Joukahaisen jousen tiestä,",,"И на стрелах Ёукахайнен,",runo_only,ordinal_candidate,la .iokA'ainen. celbargu,"Joukahainen's drawn bow,",?-^---^-,MATCH
 1,35,,4,"Pohjan peltojen periltä,",,"В дальних северных полянах,",runo_only,ordinal_candidate,fi le la .poxIAn. pudjipno,"from the far edge of Pohjola's fields,",?-^-^-^-,MATCH
 1,36,,4,Kalevalan kankahilta.,,На просторах Калевалы.,runo_only,ordinal_candidate,fi le la .kalEval. cicfoi,from the woodland heaths of Kalevala.,?-^-^-^-,MATCH
 1,37,,5,Niit' ennen isoni lauloi,,"Их певал отец мой прежде,",runo_only,ordinal_candidate,.i le patfu ta'e sanga,My father used to sing it,?-^-?-^-,MATCH
@@ -44,15 +44,15 @@
 1,43,,5,"Maitopartana pahaisna,",,Был я крошкой и питался,runo_only,ordinal_candidate,.i le ladru ca'o sruri,Milk was all around,?-^-?-^-,MATCH
 1,44,,5,Piimäsuuna pikkaraisna.,,"Молоком еще, малютка,",runo_only,ordinal_candidate,le mi moklu .i sarladru,my mouth. Sour milk.,?-^-?-^-,MATCH
 1,45,,5,Sampo ei puuttunut sanoja,,Пели мне они о Сампо,runo_only,ordinal_candidate,.i la .SAmpom. na valclaxu,"Sampo had no shortage of words,",?-^-?-^-,MATCH
-1,46,,5,Eikä Louhi luottehia:,,"И о чарах хитрой Лоухи,",runo_only,ordinal_candidate,.i la .LO'uxis. nalclaxu,and Louhi had spells to spare.,?-^---^-,MATCH
+1,46,,5,Eikä Louhi luottehia:,,"И о чарах хитрой Лоухи,",runo_only,ordinal_candidate,".i la .LO,u'is. nalclaxu",and Louhi had spells to spare.,?-^---^-,MATCH
 1,47,,5,"Vanheni sanoihin sampo,",,"И старело Сампо в песнях,",runo_only,ordinal_candidate,.i la .SAmpom. valtolci'o,"Sampo grew old among words,",?-^---^-,MATCH
-1,48,,5,"Katoi Louhi luottehisin,",,"И от чар погибла Лоухи,",runo_only,ordinal_candidate,.i la .LO'uxis. mafcanci,"Louhi vanished into magic,",?-^---^-,MATCH
+1,48,,5,"Katoi Louhi luottehisin,",,"И от чар погибла Лоухи,",runo_only,ordinal_candidate,".i la .LO,u'is. mafcanci","Louhi vanished into magic,",?-^---^-,MATCH
 1,49,,5,"Virsihin Wipunen kuoli,",,"С песней Випунен скончался,",runo_only,ordinal_candidate,.i la .VIpunen. pu sagmro,"Vipunen died in song,",?-^---^-,MATCH
 1,50,50,5,Lemminkäinen leikkilöihin.,,В битве умер Лемминкяйнен.,runo_only,ordinal_candidate,.i la .LEMinkainen. kelmro,and Lemminkäinen died in play.,?-^---^-,MATCH
 1,51,,6,"Viel' on muitaki sanoja,",,Слов других храню немало,runo_only,ordinal_candidate,.i mi cilre fe le du'u,I learned,?-^-?-^-,MATCH
 1,52,,6,"Ongelmoita oppimia,",,"И познаний, мне известных:",runo_only,ordinal_candidate,makau drata makfa valsi,"what other words of magic there were,",?-^-^-^-,MATCH
 1,53,,6,"Tie-ohesta tempomia,",,"Я нарвал их на тропинке,",runo_only,ordinal_candidate,kei ne'a le klaji .i mi,there beside the road. I,?-^-^-^-,MATCH
-1,54,,6,"Kanervoista katkomia,",,"Их на вереске сломал я,",runo_only,ordinal_candidate,vimcu to'o la .kalUnas.,"broke them off the heather,",^-^-?-^-,MATCH
+1,54,,6,"Kanervoista katkomia,",,"Их на вереске сломал я,",runo_only,ordinal_candidate,vimcu fi le spatrkanerva,"took them from the heather,",^-^---^-,MATCH
 1,55,,6,"Risukoista riipomia,",,"Их с кусточков отломил я,",runo_only,ordinal_candidate,gi'e lacpu fi le demspa,pulled them from brushwood,?-^-?-^-,MATCH
 1,56,,6,"Vesoista vetelemiä,",,"Их набрал себе на ветках,",runo_only,ordinal_candidate,gi'e lacpu fi le cifspa,and drew them from young shoots.,?-^-?-^-,MATCH
 1,57,,6,"Päästä heinän hieromia,",,"Их собрал себе я в травах,",runo_only,ordinal_candidate,.i le pa sasxrula pu te,A grass blossom was what,?-^-^-^-,MATCH
@@ -84,7 +84,7 @@
 1,83,,9,"Tuon tupahan vakkaseni,",,"Не внести ль ларец в жилище,",runo_only,ordinal_candidate,.i xu bevri le mi tanxe,Shall I carry my chest,?-^-?-^-,MATCH
 1,84,,9,"Rasian rahin nenähän,",,"На скамью сундук поставить,",runo_only,ordinal_candidate,fi le kumfa .i xu mi ba,into the room? Shall I,?-^-?-^-,MATCH
 1,85,,9,"Alle kuulun kurkihirren,",,"Под прекрасные стропила,",runo_only,ordinal_candidate,punji fi le tizyji'o,"set it at the end of the bench,",^-^---^-,MATCH
-1,86,,9,Alle kaunihin katoksen;,,Под хорошей этой кровлей;,runo_only,ordinal_candidate,ni'a le pa drudi .uisai,under the roof I’m so pleased with?,?-^-^-^-,MATCH
+1,86,,9,Alle kaunihin katoksen;,,Под хорошей этой кровлей;,runo_only,ordinal_candidate,ni'a le pa drudi .i'u,under the roof I appreciate?,?-^-^-^-,MATCH
 1,87,,9,"Aukaisen sanaisen arkun,",,"Не открыть ли ларчик песен,",runo_only,ordinal_candidate,.i pei kargau le mi gacri,Shall I open the lid,?-^-?-^-,MATCH
 1,88,,9,"Virsilippahan viritän,",,"Сундучок, словами полный,",runo_only,ordinal_candidate,be le mi se sanga sorcu,of the chest where I keep my songs?,?-^-^-^-,MATCH
 1,89,,9,"Kerittelen pään kerältä,",,За конец клубок не взять ли,runo_only,ordinal_candidate,.i xu lacpu le ciljipno,Shall I draw out the end of the thread?,?-^-?-^-,MATCH
@@ -311,7 +311,7 @@
 1,310,310,42,"Ilmoillen inehmon lasta,",,"Вы дитяти дайте волю,",runo_only,ordinal_candidate,.e lo bartu vacri stuzi,"and to a place out in the air,",?-^-^-^-,MATCH
 1,311,,42,"Kuuta taivon katsomahan,",,"Чтобы видеть месяц светлый,",runo_only,ordinal_candidate,te zu'e le nu mi viska,so that I can see,?-^-?-^-,MATCH
 1,312,,42,"Päiveä ihoamahan,",,"Чтоб на солнце любоваться,",runo_only,ordinal_candidate,le pa lunra .e le solri,the moon and the sun,?-^-?-^-,MATCH
-1,313,,42,"Otavaista oppimahan,",,"На Медведицу дивиться,",runo_only,ordinal_candidate,gi'e zgana la .otAVas.,and look upon Otava,?-^-?-^-,MATCH
+1,313,,42,"Otavaista oppimahan,",,"На Медведицу дивиться,",runo_only,ordinal_candidate,gi'e zgana le ze tarci,and look upon the Seven Stars,?-^-?-^-,MATCH
 1,314,,42,"Tähtiä tähyämähän!""",,Поглядеть на звезды неба!»,runo_only,ordinal_candidate,.e lo carmi tarci li'u,and the shining stars.”,?-^-^-^-,MATCH
 1,315,,43,Kun ei kuu kerittänynnä,,"Но не дал свободы месяц,",runo_only,ordinal_candidate,.i le lunra na pu sidju,The moon did not help.,?-^-?-^-,MATCH
 1,316,,43,"Eikä päivyt päästänynnä,",,И не выпустило солнце.,runo_only,ordinal_candidate,.i le solri na pu sidju,The sun did not help.,?-^-?-^-,MATCH
@@ -338,7 +338,7 @@
 1,337,,46,"Nousi kuuta katsomahan,",,"Встал, чтоб видеть светлый месяц,",runo_only,ordinal_candidate,.i pu sanli te zu'e le,He stood so that,?-^-?-^-,MATCH
 1,338,,46,"Päiveä ihoamahan,",,"Чтоб на солнце любоваться,",runo_only,ordinal_candidate,nu ca viska le pa lunra,he could see the moon,?-^-?-^-,MATCH
 1,339,,46,"Otavaista oppimahan,",,"На Медведицу дивиться,",runo_only,ordinal_candidate,.e le solri gi'e zgana,"and the sun, and gaze at",?-^-?-^-,MATCH
-1,340,340,46,Tähtiä tähyämähän.,,Поглядеть на звезды неба.,runo_only,ordinal_candidate,la .otAVas. .e le tarci,Otava and the stars.,?-^-?-^-,MATCH
+1,340,340,46,Tähtiä tähyämähän.,,Поглядеть на звезды неба.,runo_only,ordinal_candidate,le ze tarci .e le tarci,the Seven Stars and the stars.,?-^-?-^-,MATCH
 1,341,,47,"Se oli synty Wäinämöisen,",,"Так родился Вяйнямёйнен,",runo_only,ordinal_candidate,.i la .VAInamoinen. po'u,"Väinämöinen, namely",?-^---^-,MATCH
 1,342,,47,Rotu rohkean runojan,,Племени певцов удалых,runo_only,ordinal_candidate,le pa virnu vitno sanga,"the brave, everlasting singer,",?-^-^-^-,MATCH
 1,343,,47,"Kapehesta kantajasta,",,"Знаменитый прародитель,",runo_only,ordinal_candidate,pu ca jbena fe le ri pa,was born of his,?-^-?-^-,MATCH

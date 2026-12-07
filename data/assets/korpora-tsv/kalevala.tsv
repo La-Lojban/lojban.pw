@@ -36,7 +36,7 @@ le la .VAInamoinen. befsri	from Väinämöinen's belt,	Virsiä virittämiä	Эт
 pu fi le fagni'a ku pe	from beneath the forge of	Vyöltä vanhan Wäinämöisen,	И на чреслах Вяйнямёйнен,	31	3
 la .ilmArinen. fi le la	Ilmarinen, from the	Alta ahjon Ilmarisen,	И в горниле Ильмаринен,	32	3
 .kaukomIEl. xarjipno fi le	tip of Kaukomieli's sword, from	Päästä kalvan Kaukomielen,	На секире Каукомъели,	33	3
-la .iokAxainen. celbargu	Joukahainen's drawn bow,	Joukahaisen jousen tiestä,	И на стрелах Ёукахайнен,	34	4
+la .iokA'ainen. celbargu	Joukahainen's drawn bow,	Joukahaisen jousen tiestä,	И на стрелах Ёукахайнен,	34	4
 fi le la .poxIAn. pudjipno	from the far edge of Pohjola's fields,	Pohjan peltojen periltä,	В дальних северных полянах,	35	4
 fi le la .kalEval. cicfoi	from the woodland heaths of Kalevala.	Kalevalan kankahilta.	На просторах Калевалы.	36	4
 .i le patfu ta'e sanga	My father used to sing it	Niit' ennen isoni lauloi	Их певал отец мой прежде,	37	5
@@ -48,15 +48,15 @@ gi'e gunro vi le cidni	rolling by her knee.	Eessä polven pyöriessä,	У кол
 .i le ladru ca'o sruri	Milk was all around	Maitopartana pahaisna,	Был я крошкой и питался	43	5
 le mi moklu .i sarladru	my mouth. Sour milk.	Piimäsuuna pikkaraisna.	Молоком еще, малютка,	44	5
 .i la .SAmpom. na valclaxu	Sampo had no shortage of words,	Sampo ei puuttunut sanoja	Пели мне они о Сампо	45	5
-.i la .LO'uxis. nalclaxu	and Louhi had spells to spare.	Eikä Louhi luottehia:	И о чарах хитрой Лоухи,	46	5
+.i la .LO,u'is. nalclaxu	and Louhi had spells to spare.	Eikä Louhi luottehia:	И о чарах хитрой Лоухи,	46	5
 .i la .SAmpom. valtolci'o	Sampo grew old among words,	Vanheni sanoihin sampo,	И старело Сампо в песнях,	47	5
-.i la .LO'uxis. mafcanci	Louhi vanished into magic,	Katoi Louhi luottehisin,	И от чар погибла Лоухи,	48	5
+.i la .LO,u'is. mafcanci	Louhi vanished into magic,	Katoi Louhi luottehisin,	И от чар погибла Лоухи,	48	5
 .i la .VIpunen. pu sagmro	Vipunen died in song,	Virsihin Wipunen kuoli,	С песней Випунен скончался,	49	5
 .i la .LEMinkainen. kelmro	and Lemminkäinen died in play.	Lemminkäinen leikkilöihin.	В битве умер Лемминкяйнен.	50	5
 .i mi cilre fe le du'u	I learned	Viel' on muitaki sanoja,	Слов других храню немало	51	6
 makau drata makfa valsi	what other words of magic there were,	Ongelmoita oppimia,	И познаний, мне известных:	52	6
 kei ne'a le klaji .i mi	there beside the road. I	Tie-ohesta tempomia,	Я нарвал их на тропинке,	53	6
-vimcu to'o la .kalUnas.	broke them off the heather,	Kanervoista katkomia,	Их на вереске сломал я,	54	6
+vimcu fi le spatrkanerva	took them from the heather,	Kanervoista katkomia,	Их на вереске сломал я,	54	6
 gi'e lacpu fi le demspa	pulled them from brushwood	Risukoista riipomia,	Их с кусточков отломил я,	55	6
 gi'e lacpu fi le cifspa	and drew them from young shoots.	Vesoista vetelemiä,	Их набрал себе на ветках,	56	6
 .i le pa sasxrula pu te	A grass blossom was what	Päästä heinän hieromia,	Их собрал себе я в травах,	57	6
@@ -88,7 +88,7 @@ fi le lenku gi'e lacpu	from the cold and draw them out?	Lapan laulut pakkasesta,
 .i xu bevri le mi tanxe	Shall I carry my chest	Tuon tupahan vakkaseni,	Не внести ль ларец в жилище,	83	9
 fi le kumfa .i xu mi ba	into the room? Shall I	Rasian rahin nenähän,	На скамью сундук поставить,	84	9
 punji fi le tizyji'o	set it at the end of the bench,	Alle kuulun kurkihirren,	Под прекрасные стропила,	85	9
-ni'a le pa drudi .uisai	under the roof I’m so pleased with?	Alle kaunihin katoksen;	Под хорошей этой кровлей;	86	9
+ni'a le pa drudi .i'u	under the roof I appreciate?	Alle kaunihin katoksen;	Под хорошей этой кровлей;	86	9
 .i pei kargau le mi gacri	Shall I open the lid	Aukaisen sanaisen arkun,	Не открыть ли ларчик песен,	87	9
 be le mi se sanga sorcu	of the chest where I keep my songs?	Virsilippahan viritän,	Сундучок, словами полный,	88	9
 .i xu lacpu le ciljipno	Shall I draw out the end of the thread?	Kerittelen pään kerältä,	За конец клубок не взять ли	89	9
@@ -315,7 +315,7 @@ vorme poi ca cizra mi ku	door that is strange to me,	Veräjiltä vierahilta,	И�
 .e lo bartu vacri stuzi	and to a place out in the air,	Ilmoillen inehmon lasta,	Вы дитяти дайте волю,	310	42
 te zu'e le nu mi viska	so that I can see	Kuuta taivon katsomahan,	Чтобы видеть месяц светлый,	311	42
 le pa lunra .e le solri	the moon and the sun	Päiveä ihoamahan,	Чтоб на солнце любоваться,	312	42
-gi'e zgana la .otAVas.	and look upon Otava	Otavaista oppimahan,	На Медведицу дивиться,	313	42
+gi'e zgana le ze tarci	and look upon the Seven Stars	Otavaista oppimahan,	На Медведицу дивиться,	313	42
 .e lo carmi tarci li'u	and the shining stars.”	Tähtiä tähyämähän!"	Поглядеть на звезды неба!»	314	42
 .i le lunra na pu sidju	The moon did not help.	Kun ei kuu kerittänynnä	Но не дал свободы месяц,	315	43
 .i le solri na pu sidju	The sun did not help.	Eikä päivyt päästänynnä,	И не выпустило солнце.	316	43
@@ -342,7 +342,7 @@ vi le tricu claxu tumla	on land without trees.	Manterelle puuttomalle.	На бе
 .i pu sanli te zu'e le	He stood so that	Nousi kuuta katsomahan,	Встал, чтоб видеть светлый месяц,	337	46
 nu ca viska le pa lunra	he could see the moon	Päiveä ihoamahan,	Чтоб на солнце любоваться,	338	46
 .e le solri gi'e zgana	and the sun, and gaze at	Otavaista oppimahan,	На Медведицу дивиться,	339	46
-la .otAVas. .e le tarci	Otava and the stars.	Tähtiä tähyämähän.	Поглядеть на звезды неба.	340	46
+le ze tarci .e le tarci	the Seven Stars and the stars.	Tähtiä tähyämähän.	Поглядеть на звезды неба.	340	46
 .i la .VAInamoinen. po'u	Väinämöinen, namely	Se oli synty Wäinämöisen,	Так родился Вяйнямёйнен,	341	47
 le pa virnu vitno sanga	the brave, everlasting singer,	Rotu rohkean runojan	Племени певцов удалых	342	47
 pu ca jbena fe le ri pa	was born of his	Kapehesta kantajasta,	Знаменитый прародитель,	343	47
