@@ -12,7 +12,7 @@ import { getAllPosts, Items } from "../../../lib/api";
 import markdownToHtml from "../../../lib/markdownToHtml";
 import {
   loadProcessedCorpusFromTsv,
-  buildKorporaSectionHtml,
+  buildKorporaReader,
   getCorpusPostFields,
   langKeyFromShort,
   getPreambleMdPath,
@@ -43,7 +43,7 @@ import {
 const siteSection = "books";
 
 const tw = {
-  shell: "mx-auto pb-6 max-w-7xl px-4 sm:px-6 flex flex-row flex-wrap",
+  shell: "korpora-text-page mx-auto pb-6 max-w-7xl px-4 sm:px-6 flex flex-row flex-wrap",
 } as const;
 
 type PageParams = { lang: string; korporaSlug: string };
@@ -52,12 +52,14 @@ export default function KorporaTextPage({
   post,
   posts,
   siblingPosts,
+  reader,
   currentLanguage,
   hasMath,
 }: {
   post: TPost;
   posts: Items[];
   siblingPosts: Items[];
+  reader: ReturnType<typeof buildKorporaReader>;
   currentLanguage: string;
   hasMath?: boolean;
 }) {
@@ -153,6 +155,7 @@ export default function KorporaTextPage({
           hasToc={hasToc}
           siteSection={siteSection}
           suppressPdfLink={false}
+          reader={reader}
         />
         {hasToc ? <PageTocSidebar items={toc_list} /> : null}
       </div>
@@ -171,7 +174,7 @@ export async function getStaticProps({
   }
 
   const langKey = langKeyFromShort(params.lang);
-  const sectionHtml = buildKorporaSectionHtml(data, langKey);
+  const reader = buildKorporaReader(data, langKey);
   const meta = getCorpusPostFields(data, langKey);
   const pageTitle = resolveKorporaDisplayTitle(params.korporaSlug, meta.title);
   const authorName = resolveKorporaAuthorLine(params.korporaSlug, meta.author);
@@ -198,8 +201,6 @@ export async function getStaticProps({
     hasMath = conv.hasMath;
   }
 
-  const fullHtml = (preambleHtml ? `${preambleHtml}\n\n` : "") + sectionHtml;
-
   const coverImage =
     resolveKorporaCoverImage(params.korporaSlug) ?? meta.ogImage ?? "";
 
@@ -216,7 +217,7 @@ export async function getStaticProps({
     coverImage,
     author: { name: authorName, picture: "" },
     excerpt: descriptionLine,
-    content: fullHtml,
+    content: preambleHtml,
     toc,
     imgs: imgs as GalleryImg[],
     ...(coverImage ? { "og:image": coverImage } : {}),
@@ -263,6 +264,7 @@ export async function getStaticProps({
       post,
       posts,
       siblingPosts,
+      reader,
       currentLanguage: params.lang,
       hasMath,
     },

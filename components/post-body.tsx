@@ -9,6 +9,7 @@ import { useMemo, type ReactNode } from "react";
 import PostHeader from "../components/post-header";
 import { buildDOMFromJSONBasic } from "../lib/json2react";
 import { PostProps } from "../types/post";
+import type { buildKorporaReader } from "../lib/korpora/corpusCore";
 import AllStories from "./all-stories";
 import KorporaTableClient from "./korpora-table-client";
 
@@ -110,7 +111,10 @@ function PostBody({
   lang,
   siteSection,
   suppressPdfLink,
-}: PostProps<{ galleryShown: boolean; currentImgUrl: string | null }>) {
+  reader,
+}: PostProps<{ galleryShown: boolean; currentImgUrl: string | null }> & {
+  reader?: ReturnType<typeof buildKorporaReader>;
+}) {
   const content = useMemo(
     () => buildDOMFromJSONBasic(post.content, { state, setState }),
     [post.content, state, setState]
@@ -122,6 +126,16 @@ function PostBody({
   const showBookStyleCover =
     isBookMainPage || (isKorporaTextPage && Boolean(post.coverImage));
 
+  const header = (
+    <PostHeader
+      post={post}
+      siteSection={siteSection}
+      suppressPdfLink={suppressPdfLink}
+      printHideTitle={isBookMainPage}
+      compact={isKorporaTextPage && post["meta.type"] === "korpora"}
+    />
+  );
+
   return (
     <>
       <ArticleShell
@@ -131,16 +145,35 @@ function PostBody({
       >
         {showBookStyleCover ? <BookPdfCover post={post} /> : null}
         <div className={isBookPath ? "book-print-content" : undefined}>
-          <PostHeader
-            post={post}
-            siteSection={siteSection}
-            suppressPdfLink={suppressPdfLink}
-            printHideTitle={isBookMainPage}
-          />
-          <ContentWrapperClasses isBookPath={isBookPath} />
-          {content}
+          {reader ? (
+            <section
+              className="korpora w-full"
+              data-korpora-slug={reader.slug}
+              data-korpora-cols={reader.columns}
+              aria-label="Parallel text"
+            >
+              <div className="korpora__sticky">
+                {header}
+                <ContentWrapperClasses isBookPath={false} />
+                {post.content ? <div className="korpora__preamble">{content}</div> : null}
+                <div
+                  className="korpora__toolbar"
+                  role="group"
+                  aria-label="Translation columns"
+                  dangerouslySetInnerHTML={{ __html: reader.toolbarHtml }}
+                />
+              </div>
+              <div className="korpora__scroll" dangerouslySetInnerHTML={{ __html: reader.tableHtml }} />
+            </section>
+          ) : (
+            <>
+              {header}
+              <ContentWrapperClasses isBookPath={isBookPath} />
+              {content}
+            </>
+          )}
           {post["meta.type"] === "korpora" ? (
-            <KorporaTableClient storageSlug={post.slug.slice(1).join("/")} />
+            <KorporaTableClient key={post.slug.join("/")} storageSlug={post.slug.slice(1).join("/")} />
           ) : null}
           {posts && posts.length > 0 ? (
             <AllStories posts={posts} lang={lang} />

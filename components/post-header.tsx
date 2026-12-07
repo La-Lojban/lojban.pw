@@ -76,13 +76,24 @@ type Props = {
   suppressPdfLink?: boolean;
   /** Hide the title row in print (e.g. book index: title already on cover). */
   printHideTitle?: boolean;
+  compact?: boolean;
 };
 
-function PostHeader({ post, siteSection, suppressPdfLink, printHideTitle }: Props) {
+function PostHeader({ post, siteSection, suppressPdfLink, printHideTitle, compact }: Props) {
   const { author, title, date } = post;
   const hasPdf = post && post.slug[1] === siteSection;
   const pdfHref = `/vreji/uencu/${post.slug[0]}/${post.slug[2]}.pdf`;
 
+  if (compact) {
+    return (
+      <header className="korpora__heading mb-2 flex flex-wrap items-baseline gap-x-3">
+        <h1 className="!my-0 text-3xl font-semibold leading-tight tracking-tight text-brown-900 md:text-4xl">
+          {title}
+        </h1>
+        {author?.name ? <p className="!my-1 text-sm text-brown-700">{author.name}</p> : null}
+      </header>
+    );
+  }
   return (
     <>
       <PostHeaderTopRow

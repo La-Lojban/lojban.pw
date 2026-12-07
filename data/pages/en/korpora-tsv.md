@@ -14,6 +14,7 @@ Source TSV files live in `data/assets/korpora-tsv/` (served at `/assets/korpora-
 - [how-the-enemy-came-to-thlunrana](/assets/korpora-tsv/how-the-enemy-came-to-thlunrana.tsv)
 - [in-a-bitter-hour](/assets/korpora-tsv/in-a-bitter-hour.tsv)
 - [jokes](/assets/korpora-tsv/jokes.tsv)
+- [kalevala](/assets/korpora-tsv/kalevala.tsv)
 - [lords-prayer](/assets/korpora-tsv/lords-prayer.tsv)
 - [muplis-database](/assets/korpora-tsv/muplis-database.tsv)
 - [navy-seal-copypasta](/assets/korpora-tsv/navy-seal-copypasta.tsv)

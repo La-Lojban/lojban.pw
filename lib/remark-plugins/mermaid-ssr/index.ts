@@ -1,3 +1,4 @@
+import path from "node:path";
 import * as playwright from "playwright-core";
 import rehypeParse from "rehype-parse";
 import { optimize } from "svgo";
@@ -95,48 +96,35 @@ const remarkMermaid: Plugin<[RemarkMermaidOptions?]> = function mermaidTrans(
       return;
     }
     const browser = await playwright.chromium.launch(settings.launchOptions);
-    const context = await browser.newContext({
-      viewport: { width: 1000, height: 3000 },
-    });
-    const page = await context.newPage();
-    let errorMessages: string[] = [];
-    page.on("console", (msg) => errorMessages.push(msg.text()));
-    const config: MermaidConfig = {
-      ...settings,
-      startOnLoad: false,
-    };
-    await page.setContent(
-      `<!DOCTYPE html><html><body><div>
-      ${mermaidBlocks
-        .map(([node]) => `<pre class="mermaid">${node.value}</pre>`)
-        .join("")}
-      </div><p></p>
-      <script type="module">
-        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-        mermaid.initialize(${JSON.stringify(config)});
-        await mermaid.run()
-        document.querySelector("p").remove();
-      </script>
-      </body>
-      </html>`,{
-        timeout: 50000,
-      }
-    );
+    const errorMessages: string[] = [];
     let svgResults: string[];
     try {
-      await page.waitForSelector("p", {
-        state: "detached",
+      const page = await browser.newPage({ viewport: { width: 1000, height: 3000 } });
+      page.on("console", (msg) => {
+        if (msg.type() === "error") errorMessages.push(msg.text());
       });
-      svgResults = await page.evaluate(() => {
-        const pres = document.querySelectorAll(".mermaid");
-        return Array.from(pres).map(
-          (pre) => pre.querySelector("svg")?.outerHTML ?? ""
+      await page.setContent(
+        `<!DOCTYPE html><html><body>${mermaidBlocks
+          .map(([node]) => `<pre class="mermaid">${node.value}</pre>`)
+          .join("")}</body></html>`
+      );
+      // Use the installed package so static builds do not depend on a CDN.
+      await page.addScriptTag({ path: path.join(process.cwd(), "node_modules/mermaid/dist/mermaid.min.js") });
+      svgResults = await page.evaluate(async (config: MermaidConfig) => {
+        const { mermaid } = window as Window & { mermaid?: typeof import("mermaid").default };
+        if (!mermaid) throw new Error("Mermaid browser bundle did not load");
+        mermaid.initialize(config);
+        await mermaid.run();
+        return Array.from(document.querySelectorAll(".mermaid"), (pre) =>
+          pre.querySelector("svg")?.outerHTML ?? ""
         );
-      });
-    } catch (error: any) {
-      svgResults = [errorMessages.concat(error?.message).join(";")];
+      }, { ...settings, startOnLoad: false });
+    } catch (error) {
+      errorMessages.push(String(error));
+      svgResults = [];
+    } finally {
+      await browser.close();
     }
-    await browser.close();
 
     if (errorMessages.length > 0) {
       console.log(errorMessages);

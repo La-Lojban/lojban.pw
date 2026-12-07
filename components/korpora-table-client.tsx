@@ -2,6 +2,7 @@
  * Korpora column visibility: modern `section.korpora` + buttons, or legacy checkbox + label rows.
  */
 import { useEffect } from "react";
+import { enableKorporaSelection } from "./korpora-grid-selection";
 
 const STORAGE_KEY = "korpora.hiddenColumns.v1";
 
@@ -28,38 +29,27 @@ function writeHiddenMap(map: Record<string, string[]>) {
   }
 }
 
-function cellsForColumn(root: HTMLElement, colId: string) {
-  return Array.from(root.querySelectorAll("th[data-korpora-col], td[data-korpora-col]")).filter(
-    (el) => el.getAttribute("data-korpora-col") === colId
-  );
-}
-
-function toggleForColumn(root: HTMLElement, colId: string): HTMLButtonElement | null {
-  const found = Array.from(root.querySelectorAll("button.korpora__toggle[data-korpora-col]")).find(
-    (b) => b.getAttribute("data-korpora-col") === colId
-  );
-  return found instanceof HTMLButtonElement ? found : null;
-}
-
-function syncKorporaVisibleColsVar(root: HTMLElement) {
-  const table = root.querySelector(
-    "table.korpora__table[data-korpora-grid]"
-  ) as HTMLElement | null;
-  if (!table) return;
-  const visible = root.querySelectorAll(
-    "th[data-korpora-col]:not(.korpora__col--hidden)"
-  ).length;
-  const n = Math.max(1, visible);
-  table.style.setProperty("--korpora-visible-cols", String(n));
-}
-
-function setColumnHidden(root: HTMLElement, colId: string, hidden: boolean) {
-  for (const cell of cellsForColumn(root, colId)) {
-    cell.classList.toggle("korpora__col--hidden", hidden);
+function setColumnHidden(root: HTMLElement, button: HTMLButtonElement, hidden: boolean) {
+  const colId = button.dataset.korporaCol;
+  for (const cell of root.querySelectorAll<HTMLElement>("th[data-korpora-col], td[data-korpora-col]")) {
+    if (cell.dataset.korporaCol === colId) {
+      cell.classList.toggle("korpora__col--hidden", hidden);
+    }
   }
-  const btn = toggleForColumn(root, colId);
-  if (btn) btn.setAttribute("aria-pressed", hidden ? "true" : "false");
-  syncKorporaVisibleColsVar(root);
+  button.setAttribute("aria-pressed", String(!hidden));
+}
+
+function syncColumns(root: HTMLElement, buttons: HTMLButtonElement[]) {
+  const visible = buttons.filter((button) => button.getAttribute("aria-pressed") === "true");
+  for (const button of buttons) {
+    button.setAttribute("aria-disabled", String(visible.length === 1 && visible[0] === button));
+  }
+  const table = root.querySelector<HTMLElement>("table[data-korpora-grid]");
+  table?.style.setProperty("--korpora-visible-cols", String(visible.length));
+  const span = visible.length + 1;
+  root.querySelectorAll<HTMLTableCellElement>(".korpora__figure-cell").forEach((cell) => {
+    cell.colSpan = span;
+  });
 }
 
 function legacyCellsWithColumnClass(container: HTMLElement, colId: string) {
@@ -93,27 +83,44 @@ export default function KorporaTableClient({ storageSlug }: { storageSlug: strin
         const slug = root.dataset.korporaSlug ?? storageSlug;
         if (!slug) return;
 
-        const map = readHiddenMap();
-        for (const colId of map[slug] ?? []) {
-          setColumnHidden(root, colId, true);
+        const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>("button.korpora__toggle"));
+        const saved = readHiddenMap()[slug];
+        if (Array.isArray(saved)) {
+          const hidden = new Set(saved);
+          if (buttons.every((button) => hidden.has(button.dataset.korporaCol ?? ""))) {
+            hidden.delete(buttons[0]?.dataset.korporaCol ?? "");
+          }
+          for (const button of buttons) {
+            setColumnHidden(root, button, hidden.has(button.dataset.korporaCol ?? ""));
+          }
         }
-        syncKorporaVisibleColsVar(root);
+        syncColumns(root, buttons);
 
-        const onClick = (e: MouseEvent) => {
-          const t = e.target as HTMLElement | null;
-          const btn = t?.closest?.("button.korpora__toggle");
-          if (!(btn instanceof HTMLButtonElement) || !root.contains(btn)) return;
-          const colId = btn.dataset.korporaCol;
-          if (!colId) return;
-          const nowHidden = btn.getAttribute("aria-pressed") === "true";
-          const nextHidden = !nowHidden;
-          setColumnHidden(root, colId, nextHidden);
-          const m = readHiddenMap();
-          const set = new Set(m[slug] ?? []);
-          if (nextHidden) set.add(colId);
-          else set.delete(colId);
-          m[slug] = [...set];
-          writeHiddenMap(m);
+        const stickyHeader = root.querySelector<HTMLElement>(".korpora__sticky");
+        if (stickyHeader) {
+          const observer = new ResizeObserver(() => {
+            root.style.setProperty("--korpora-sticky-height", `${stickyHeader.offsetHeight}px`);
+          });
+          observer.observe(stickyHeader);
+          cleanups.push(() => observer.disconnect());
+        }
+
+        const selection = enableKorporaSelection(root);
+        if (selection) cleanups.push(selection.dispose);
+
+        const onClick = (event: MouseEvent) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+          const button = target.closest<HTMLButtonElement>("button");
+          if (!button || !buttons.includes(button) || button.getAttribute("aria-disabled") === "true") return;
+          setColumnHidden(root, button, button.getAttribute("aria-pressed") === "true");
+          syncColumns(root, buttons);
+          selection?.refresh();
+          const map = readHiddenMap();
+          map[slug] = buttons
+            .filter((item) => item.getAttribute("aria-pressed") === "false")
+            .map((item) => item.dataset.korporaCol ?? "");
+          writeHiddenMap(map);
         };
 
         root.addEventListener("click", onClick);

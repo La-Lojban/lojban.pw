@@ -968,74 +968,173 @@ div.mermaid > svg foreignObject > div {
 /* SSG adds data-korpora-grid; transformers skip md-typeset on these tables.    */
 /* -------------------------------------------------------------------------- */
 
+article section.korpora,
+.korpora__heading,
+.korpora__work-info {
+  font-family: "Linux Libertine", Libertine, Constantia, Georgia, serif;
+}
+
+.korpora-text-page > div {
+  @apply mt-1;
+}
+
 article section.korpora {
+  --korpora-rule: #e5ded9;
+  --korpora-header: #f8f5f3;
+  --korpora-selected: #f9e1d5;
+  --korpora-accent: #a64b34;
   @apply w-full max-w-full;
 }
 
+@media screen {
+  .korpora__sticky {
+    @apply sticky top-0 z-[4] bg-gray-100 pt-2 pb-2.5;
+    border-bottom: 1px solid var(--korpora-rule);
+    box-shadow: 0 6px 10px -8px rgb(62 39 35 / 45%);
+  }
+}
+
+@media screen and (max-width: 47.99rem) {
+  .korpora-text-page .korpora__sticky {
+    @apply -mx-4 px-4 sm:-mx-6 sm:px-6;
+  }
+}
+
+.korpora__preamble {
+  max-height: min(22dvh, 12rem);
+  overflow: auto;
+}
+
 .korpora__toolbar {
-  @apply flex flex-wrap gap-2 mb-3;
+  @apply flex flex-wrap items-center gap-1.5 font-sans;
 }
 
-.korpora__toggle {
-  @apply cursor-pointer select-none rounded border-0 px-4 py-2 font-bold leading-normal shadow-sm transition-colors duration-150;
-  @apply bg-deep-orange-200 text-brown-900;
-}
-
-.korpora__toggle:hover,
-.korpora__toggle:focus-visible {
-  @apply bg-deep-orange-600 text-white outline-none;
+.korpora__toggle,
+.korpora__copy {
+  @apply inline-flex min-h-9 items-center rounded-md border border-brown-200 bg-white px-2.5 text-sm font-medium text-brown-800;
 }
 
 .korpora__toggle[aria-pressed="true"] {
-  @apply bg-brown-100 text-brown-700;
+  @apply border-brown-300 bg-brown-100 text-brown-900;
+}
+
+.korpora__toggle:not([aria-disabled="true"]):hover,
+.korpora__copy:not(:disabled):hover {
+  @apply border-brown-600;
+}
+
+.korpora__toggle:focus-visible,
+.korpora__copy:focus-visible {
+  outline: 2px solid var(--korpora-accent);
+  outline-offset: -2px;
+}
+
+.korpora__toggle[aria-disabled="true"] {
+  cursor: default;
+}
+
+.korpora__copy {
+  @apply justify-center;
+  @apply w-9 shrink-0 p-0;
+}
+
+.korpora__copy svg {
+  @apply h-4 w-4;
+}
+
+.korpora__copy [data-copy-icon="check"],
+.korpora__copy[data-copied] [data-copy-icon="copy"] {
+  display: none;
+}
+
+.korpora__copy[data-copied] [data-copy-icon="check"] {
+  display: block;
+}
+
+.korpora__copy:disabled {
+  @apply opacity-60;
 }
 
 .korpora__scroll {
   @apply w-full overflow-x-auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 article table.korpora__table[data-korpora-grid] {
-  @apply border-collapse border-spacing-0 text-sm font-light text-gray-900;
+  --korpora-min-column: 9rem;
+  --korpora-line-width: 2.5rem;
   table-layout: fixed;
-  border-color: rgb(229 231 235);
-  @apply rounded-sm bg-white shadow-sm;
-  /* Equal shares 100%/N; min total width N×8rem so narrow viewports scroll inside .korpora__scroll */
-  width: max(100%, calc(var(--korpora-visible-cols, 1) * 8rem));
-  min-width: max(100%, calc(var(--korpora-visible-cols, 1) * 8rem));
+  border-collapse: separate;
+  border-spacing: 0;
+  border: solid var(--korpora-rule);
+  border-width: 1px 0 0 1px;
+  width: max(100%, calc(var(--korpora-visible-cols, 1) * var(--korpora-min-column) + var(--korpora-line-width)));
+  @apply bg-white text-base leading-snug text-gray-900;
 }
 
-.korpora__thead {
-  @apply border-b border-gray-200 bg-gray-50;
+.korpora__table :is(.korpora__th, .korpora__td, .korpora__verse, .korpora__figure-cell) {
+  border-right: 1px solid var(--korpora-rule);
+  border-bottom: 1px solid var(--korpora-rule);
+  @apply px-2.5 py-1.5 text-start align-middle;
 }
 
-.korpora__th {
-  @apply border border-gray-200 px-2 py-1.5 text-start align-middle font-bold italic;
+.korpora__select-column,
+.korpora__select-row {
+  @apply block w-full cursor-pointer select-none rounded-sm no-underline;
+}
+
+.korpora__th,
+.korpora__labels .korpora__verse {
+  @apply font-semibold text-brown-900;
+  background: var(--korpora-header);
+}
+
+.korpora__table[role="grid"] :is([role="gridcell"], .korpora__labels [data-korpora-col]) {
+  cursor: cell;
+}
+
+.korpora__table .korpora__selected {
+  background: var(--korpora-selected);
+}
+
+.korpora__table :is(.korpora__select-column, .korpora__select-row):focus-visible {
+  outline: none;
+}
+
+.korpora__table [data-korpora-col]:is(:focus-visible, :has(> button:focus-visible)) {
+  outline: 2px solid var(--korpora-accent);
+  outline-offset: -2px;
 }
 
 .korpora__td {
-  @apply border border-gray-200 px-2 py-1.5 text-start align-middle break-words;
+  overflow-wrap: anywhere;
 }
 
 .korpora__td--heading {
-  @apply font-bold not-italic;
+  @apply font-semibold;
 }
 
 .korpora__td--meta {
-  @apply italic text-gray-500;
+  @apply italic text-gray-600;
 }
 
 .korpora__td--rtl {
   direction: rtl;
-  text-align: start;
 }
 
-.korpora tbody tr:hover .korpora__td {
-  @apply bg-gray-100;
+.korpora__table .korpora__verse {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: var(--korpora-line-width);
+  @apply px-0 text-center font-sans text-xs font-medium tabular-nums text-brown-700;
 }
 
-.korpora__figure-cell {
-  @apply border border-gray-200 p-1.5 align-middle;
+.korpora__table tbody .korpora__verse:not(.korpora__selected) {
+  background: var(--korpora-header);
+}
+
+.korpora__row[id] {
+  scroll-margin-top: var(--korpora-sticky-height, 10rem);
 }
 
 .korpora__figure-wrap {
@@ -1043,24 +1142,32 @@ article table.korpora__table[data-korpora-grid] {
 }
 
 .korpora__figure-img {
-  @apply h-56 w-auto max-w-full;
+  @apply h-56 w-auto max-w-full object-contain;
 }
 
-.korpora__table th[data-korpora-col]:not(.korpora__col--hidden),
-.korpora__table td[data-korpora-col]:not(.korpora__col--hidden) {
-  min-width: 8rem;
-  width: calc(100% / var(--korpora-visible-cols, 1));
-  max-width: none;
-}
-
-.korpora__table th[data-korpora-nowrap],
-.korpora__table td[data-korpora-nowrap] {
+.korpora__table [data-korpora-nowrap] .korpora__text {
   white-space: nowrap;
   overflow-x: auto;
 }
 
 .korpora__col--hidden {
   display: none !important;
+}
+
+@media (max-width: 47.99rem) {
+  .korpora-text-page .korpora__scroll {
+    @apply -mx-4 w-auto sm:-mx-6;
+  }
+
+  article table.korpora__table[data-korpora-grid] {
+    --korpora-min-column: 7.25rem;
+    --korpora-line-width: 2.125rem;
+    @apply text-[0.9375rem] leading-snug;
+  }
+
+  .korpora__table :is(.korpora__th, .korpora__td) {
+    @apply px-2;
+  }
 }
 
 /* Legacy corpus pages (pre–section.korpora): checkbox + label toggles columns; hide the box only. */
@@ -1107,7 +1214,7 @@ input[type="checkbox"][id^="hide-column-"]:focus-visible + label[for^="hide-colu
   outline-offset: 2px;
 }
 
-/* Column hidden (same muted treatment as .korpora__toggle[aria-pressed="true"]) */
+/* Muted treatment for a hidden legacy column. */
 input[type="checkbox"][id^="hide-column-"]:checked + label[for^="hide-column-"] {
   background-color: #efebe9;
   color: #8d6e63;
@@ -1384,4 +1491,20 @@ tr td .inner-table td {
     border-radius: 6px;
     padding: 0 0 6mm;
   }
+}
+
+.korpora__work-info {
+  @apply mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-brown-900;
+}
+
+.korpora__work-info details {
+  @apply min-w-0;
+}
+
+.korpora__work-info details[open] {
+  flex-basis: 100%;
+}
+
+.korpora__work-info summary {
+  @apply cursor-pointer text-brown-700;
 }

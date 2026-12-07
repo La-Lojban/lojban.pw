@@ -23,6 +23,7 @@ export interface ProcessedCorpusData {
   langs: string[];
   figurePlacements: { beforeDataRow: number; src: string }[];
   rowKinds: ("heading" | "meta" | "body")[];
+  verses: string[];
   nowrapColIds: string[];
   rtlColIds: string[];
   columnsWithTables: Record<string, boolean>;
@@ -91,33 +92,33 @@ export function listKorporaTsvBasenames(): string[] {
     .sort();
 }
 
-function parseTsvRows(raw: string): {
-  langs: string[];
-  columns: Record<string, string[]>;
-  columnsWithTables: Record<string, boolean>;
-} {
+function parseTsvRows(raw: string) {
   const lines = raw.split(/\r?\n/).filter((line) => line.trim().length > 0);
   if (lines.length < 2) {
     throw new Error("Korpora TSV needs a header row and at least one data row.");
   }
   const headerCells = lines[0].split("\t").map((h) => h.trim());
-  const langs = headerCells.filter((h) => !h.startsWith("!"));
-  const n = langs.length;
-  const columns: Record<string, string[]> = {};
+  const languageColumns = headerCells
+    .map((lang, index) => ({ lang, index }))
+    .filter(({ lang }) => !lang.startsWith("!"));
+  const langs = languageColumns.map(({ lang }) => lang);
+  const verseIndex = headerCells.indexOf("!verse");
+  const columns: Record<string, string[]> = Object.fromEntries(langs.map((lang) => [lang, []]));
   const columnsWithTables: Record<string, boolean> = {};
+  const verses: string[] = [];
   for (const lang of langs) {
-    columns[lang] = [];
     if (lang.includes("||")) columnsWithTables[lang] = true;
   }
-  for (let r = 1; r < lines.length; r++) {
-    const parts = lines[r].split("\t");
-    while (parts.length < n) parts.push("");
-    const vals = parts.slice(0, n).map((c) => c ?? "");
-    langs.forEach((lang, i) => {
-      columns[lang].push(vals[i] ?? "");
-    });
+  for (const line of lines.slice(1)) {
+    const cells = line.split("\t");
+    for (const { lang, index } of languageColumns) {
+      columns[lang].push(cells[index] ?? "");
+    }
+    if (verseIndex !== -1) {
+      verses.push(cells[verseIndex] ?? "");
+    }
   }
-  return { langs, columns, columnsWithTables };
+  return { langs, columns, columnsWithTables, verses };
 }
 
 function orderLangsForPage(sheetLangs: string[], pageLangKey: string): string[] {
@@ -131,7 +132,8 @@ function processColumnsToCorpus(
   basename: string,
   langs: string[],
   columns: Record<string, string[]>,
-  columnsWithTables: Record<string, boolean>
+  columnsWithTables: Record<string, boolean>,
+  verses: ProcessedCorpusData["verses"]
 ): ProcessedCorpusData {
   const slug = sluggify(columns["glico"]?.[1] ?? basename);
   const priority = (columns["lojbo"] ?? []).slice(4).join("\n").length;
@@ -245,6 +247,7 @@ function processColumnsToCorpus(
     langs,
     figurePlacements,
     rowKinds,
+    verses,
     nowrapColIds,
     rtlColIds,
     columnsWithTables,
@@ -257,8 +260,8 @@ export function loadProcessedCorpusFromTsv(basename: string): ProcessedCorpusDat
   const tsvPath = path.join(dir, `${basename}.tsv`);
   if (!fs.existsSync(tsvPath)) return null;
   const raw = fs.readFileSync(tsvPath, "utf-8");
-  const { langs, columns, columnsWithTables } = parseTsvRows(raw);
-  return processColumnsToCorpus(basename, langs, columns, columnsWithTables);
+  const { langs, columns, columnsWithTables, verses } = parseTsvRows(raw);
+  return processColumnsToCorpus(basename, langs, columns, columnsWithTables, verses);
 }
 
 export function getPreambleMdPath(basename: string): string {
@@ -272,6 +275,7 @@ type KorporaSidecarFields = {
   author?: string;
   description?: string;
   coverImage?: string;
+  visibleColumns?: string[];
 };
 
 const sidecarCache = new Map<string, KorporaSidecarFields | null>();
@@ -301,6 +305,7 @@ function readKorporaSidecarFields(basename: string): KorporaSidecarFields {
     description:
       typeof d.description === "string" ? d.description : undefined,
     coverImage,
+    visibleColumns: Array.isArray(d.visibleColumns) ? d.visibleColumns.filter((col): col is string => typeof col === "string") : undefined,
   };
   sidecarCache.set(basename, out);
   return out;
@@ -350,105 +355,100 @@ export function readKorporaPreambleBodyMarkdown(basename: string): string {
   return content.trim();
 }
 
-export function buildKorporaSectionHtml(
+function corpusColumnLabel(lang: string): string {
+  const clean = lang.replace(/\|\|/g, "").trim();
+  if (clean === "suomi") return "Suomi";
+  if (clean === "lojbo") return "Lojban";
+  return langInfo[clean]?.native ?? clean;
+}
+
+export function buildKorporaReader(
   data: ProcessedCorpusData,
   pageLangKey: string
-): string {
-  const {
-    slug,
-    columns,
-    langs,
-    figurePlacements,
-    rowKinds,
-    nowrapColIds,
-    rtlColIds,
-    columnsWithTables,
-  } = data;
-
-  const langsOrdered = orderLangsForPage(langs, pageLangKey);
-  const colIds = langsOrdered.map((l) => cssifyName(l));
+) {
+  const { columns, langs, figurePlacements, rowKinds, verses, nowrapColIds, rtlColIds, columnsWithTables } = data;
+  const preferred = readKorporaSidecarFields(data.basename).visibleColumns?.filter((lang) => langs.includes(lang));
+  const langsOrdered = preferred?.length
+    ? [...new Set([...preferred, ...langs])]
+    : orderLangsForPage(langs, pageLangKey);
+  const hasSourceNumbers = verses.some(Boolean);
+  const visible = new Set(preferred?.length ? preferred : langsOrdered);
   const nowrapSet = new Set(nowrapColIds);
   const rtlSet = new Set(rtlColIds);
+  const columnAttrs = (lang: string) => {
+    const id = cssifyName(lang);
+    const code = lang === "suomi" ? "fi" : langInfo[lang]?.short;
+    const nowrap = nowrapSet.has(id) ? ' data-korpora-nowrap=""' : "";
+    const language = code ? ` lang="${escapeHtml(code)}"` : "";
+    return `data-korpora-col="${escapeHtml(id)}"${nowrap}${language}`;
+  };
+  const hiddenClass = (lang: string) => visible.has(lang) ? "" : " korpora__col--hidden";
 
-  const buttons = langsOrdered.map((lang) => {
-    const cssfiedLangName = cssifyName(lang);
-    const prettifiedLang = lang.replace(/\|\|/g, "").trim();
-    const btnLabel =
-      langInfo[lang]?.native ??
-      langInfo[prettifiedLang]?.native ??
-      prettifiedLang;
-    return `<button type="button" class="korpora__toggle" data-korpora-col="${cssfiedLangName}" aria-pressed="false">${escapeHtml(btnLabel)}</button>`;
-  });
-
-  const rowCount = columns[langs[0]]?.length ?? 0;
-  const nCols = langsOrdered.length;
-
-  const bodyRows: string[] = [];
-  const figureAtRow = new Map(
-    figurePlacements.map((f) => [f.beforeDataRow, f.src] as const)
+  const buttons = langsOrdered.map((lang) =>
+    `<button type="button" class="korpora__toggle" data-korpora-col="${escapeHtml(cssifyName(lang))}" aria-pressed="${visible.has(lang)}">${escapeHtml(corpusColumnLabel(lang))}</button>`
   );
 
-  for (let indexNum = 0; indexNum < rowCount; indexNum++) {
-    const figSrc = figureAtRow.get(indexNum);
+  const rowCount = columns[langs[0]]?.length ?? 0;
+  const nCols = visible.size + 1;
+  let line = 0;
+  const bodyRows: string[] = [];
+  const figureAtRow = new Map(figurePlacements.map((f) => [f.beforeDataRow, f.src]));
+  for (let index = 0; index < rowCount; index++) {
+    const figSrc = figureAtRow.get(index);
     if (figSrc) {
-      bodyRows.push(`<tr class="korpora__row korpora__row--figure">
-          <td class="korpora__figure-cell" colspan="${nCols}">
-          <div class="korpora__figure-wrap">
-          <img class="korpora__figure-img" src="${escapeHtml(figSrc)}" alt="" />
-          </div>
-          </td>
-        </tr>`);
+      bodyRows.push(`<tr role="row" class="korpora__row korpora__row--figure">
+        <td class="korpora__figure-cell" colspan="${nCols}">
+          <div class="korpora__figure-wrap"><img class="korpora__figure-img" src="${escapeHtml(figSrc)}" alt="" /></div>
+        </td>
+      </tr>`);
     }
+    const kind = rowKinds[index] ?? "body";
+    if (hasSourceNumbers && kind !== "body") continue;
+    line++;
+    const verse = escapeHtml(verses[index] || String(line));
 
-    const kind = rowKinds[indexNum] ?? "body";
-    const tds: string[] = [];
-    for (const lang of langsOrdered) {
+    const cells = langsOrdered.map((lang) => {
       const colId = cssifyName(lang);
-      let cellContent = columns[lang]?.[indexNum] ?? "";
-      if (columnsWithTables[lang] && cellContent.includes("|")) {
-        cellContent = parseTableCell(cellContent);
-      } else {
-        cellContent = escapeHtml(cellContent);
-      }
+      const text = columns[lang]?.[index] ?? "";
+      const content = columnsWithTables[lang] && text.includes("|") ? parseTableCell(text) : escapeHtml(text);
       const tdClass = [
         "korpora__td",
-        kind === "heading" ? "korpora__td--heading" : "",
-        kind === "meta" ? "korpora__td--meta" : "",
+        kind !== "body" ? `korpora__td--${kind}` : "",
         rtlSet.has(colId) ? "korpora__td--rtl" : "",
-      ]
-        .filter(Boolean)
-        .join(" ");
-      const nowrapAttr = nowrapSet.has(colId) ? ' data-korpora-nowrap=""' : "";
-      tds.push(
-        `<td class="${tdClass}"${nowrapAttr} data-korpora-col="${colId}">${cellContent}</td>`
-      );
-    }
-    bodyRows.push(`<tr class="korpora__row">${tds.join("")}</tr>`);
+      ].filter(Boolean).join(" ");
+      return `<td class="${tdClass}${hiddenClass(lang)}" ${columnAttrs(lang)}><div class="korpora__text">${content}</div></td>`;
+    });
+    cells.unshift(`<th scope="row" class="korpora__verse" data-korpora-col="verse"><button type="button" class="korpora__select-row" aria-label="Select row ${verse}">${verse}</button></th>`);
+    bodyRows.push(`<tr role="row" class="korpora__row" id="verse-${verse}">${cells.join("")}</tr>`);
   }
 
-  const ths = langsOrdered.map((lang) => {
-    const colId = cssifyName(lang);
-    const prettifiedLang = lang.replace(/\|\|/g, "").trim();
-    const nowrapAttr = nowrapSet.has(colId) ? ' data-korpora-nowrap=""' : "";
-    return `<th scope="col" class="korpora__th"${nowrapAttr} data-korpora-col="${colId}">${escapeHtml(prettifiedLang)}</th>`;
+  const labels = langsOrdered.map((lang) => {
+    const label = escapeHtml(corpusColumnLabel(lang));
+    return `<th scope="col" class="korpora__th${hiddenClass(lang)}" ${columnAttrs(lang)}><button type="button" class="korpora__select-column" aria-label="Select ${label} column">${label}</button></th>`;
   });
+  labels.unshift('<th scope="col" class="korpora__verse" data-korpora-col="verse"><button type="button" class="korpora__select-column" aria-label="Select line numbers column">Line</button></th>');
 
-  // Initial --korpora-visible-cols is baked into static HTML at SSG/build time; KorporaTableClient updates it when users toggle columns.
-  const tableHtml = `<table data-korpora-grid class="korpora__table" lang="und" style="--korpora-visible-cols: ${nCols}">
-<thead class="korpora__thead"><tr>${ths.join("")}</tr></thead>
-<tbody>
-${bodyRows.join("\n")}
-</tbody>
-</table>`;
+  // Copy and Check paths from Lucide (ISC, https://lucide.dev/license).
+  const icon = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
 
-  return `<section class="korpora w-full" data-korpora-slug="texts/${slug}" data-korpora-cols="${colIds.join(",")}" aria-label="Corpus text">
-  <div class="korpora__toolbar" role="toolbar" aria-label="Language columns">
-  ${buttons.join("\n  ")}
-  </div>
-  <div class="korpora__scroll">
-${tableHtml}
-  </div>
-</section>`;
+  return {
+    slug: `texts/${data.slug}`,
+    columns: langsOrdered.map(cssifyName).join(","),
+    toolbarHtml: `${buttons.join("\n  ")}
+      <button type="button" class="korpora__copy" aria-label="Copy selected cells" title="Copy selected cells" disabled>
+        <svg ${icon} data-copy-icon="copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        <svg ${icon} data-copy-icon="check"><path d="M20 6 9 17l-5-5"/></svg>
+      </button>
+      <span class="korpora__selection-status sr-only" role="status"></span>`,
+    tableHtml: `<table data-korpora-grid class="korpora__table" role="table" style="--korpora-visible-cols: ${visible.size}">
+      <thead class="korpora__thead">
+        <tr class="korpora__labels">${labels.join("")}</tr>
+      </thead>
+      <tbody role="rowgroup">
+      ${bodyRows.join("\n")}
+      </tbody>
+    </table>`,
+  };
 }
 
 export function getCorpusPostFields(
