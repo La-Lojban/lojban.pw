@@ -11,11 +11,17 @@ import {
   useCallback,
   type ChangeEvent,
 } from "react";
-import dynamic from "next/dynamic";
 import Link from "next/link";
-import { Popover } from "@headlessui/react";
+import {
+  Menu,
+  MenuButton,
+  MenuItem,
+  MenuItems,
+  Popover,
+} from "@headlessui/react";
 import {
   Bars3Icon,
+  GlobeAltIcon,
   ListBulletIcon,
   XMarkIcon,
 } from "@heroicons/react/24/solid";
@@ -32,12 +38,7 @@ import { closeXicon } from "../lib/buttons";
 import { getClosestHeaderId } from "../lib/toc";
 import { TPost } from "../types/post";
 import { TocElem, TocItem } from "../types/toc";
-import { AlgoliaSearchTrigger } from "./algolia-search-trigger";
-
-const AlgoliaSearchOverlay = dynamic(
-  () => import("./algolia-search-overlay").then((m) => m.default),
-  { ssr: false }
-);
+import { SiteSearch } from "./site-search";
 
 // -----------------------------------------------------------------------------
 // STYLES
@@ -46,33 +47,30 @@ const tw = {
   popoverNav: "z-50 overflow-visible shadow-md print:hidden",
   inner: "max-w-7xl mx-auto overflow-visible px-4 sm:px-6 lg:px-8",
   bar: "flex h-12 items-center justify-between overflow-visible",
-  leftCluster: "flex items-center",
+  leftCluster: "flex min-w-0 items-center",
   logoWrap: "flex-shrink-0",
   logoLink: "hover:no-underline",
   logoImg:
     "logo active:transform active:translate-y-px transition-all duration-150 hover:scale-110 hover:brightness-110",
-  desktopNav: "hidden sm:flex ml-5 items-center space-x-3",
+  desktopNav: "ml-5 hidden min-w-0 items-center gap-3 sm:flex",
   langSelectDesktop:
     "outline-none py-1 h-8 flex-shrink-0 text-gray-100 text-base leading-none pl-2 rounded shadow-md focus:outline-none flex items-center active:transform active:translate-y-px transition-all duration-150 hover:shadow-lg hover:scale-105 cursor-pointer",
-  navLinkWrap: "mt-auto hover:no-underline",
+  navLinkWrap: "mt-auto hidden min-w-0 hover:no-underline",
   navBtn:
-    "h-8 flex-shrink-0 text-gray-100 text-base leading-none px-4 rounded shadow-md focus:outline-none flex items-center relative overflow-hidden active:transform active:translate-y-px transition-all duration-150 hover:shadow-lg hover:scale-105 hover:-translate-y-0.5",
+    "h-8 flex-shrink-0 text-gray-100 text-base leading-none px-4 rounded shadow-md focus:outline-none flex w-full items-center relative overflow-hidden active:transform active:translate-y-px transition-all duration-150 hover:shadow-lg hover:scale-105 hover:-translate-y-0.5",
   navBtnIconWrap:
     "absolute flex items-center justify-center text-xl opacity-80 left-1 top-1 bottom-1",
-  navBtnLabel: "py-1 relative z-10 pl-4",
-  rightCluster: "flex items-center overflow-visible",
-  langSelectMobile:
-    "sm:hidden mr-3 h-8 inline-block my-auto py-1 px-2 bg-gray-100 border border-gray-300 hover:border-gray-400 rounded-md shadow-md text-gray-600 outline-none appearance-none",
+  navBtnLabel: "truncate py-1 relative z-10 pl-4",
+  rightCluster: "flex shrink-0 items-center overflow-visible",
   burgerBtn:
-    "select-none inline-flex items-center justify-center p-2 rounded-md text-white focus:outline-none transition-all duration-150 hover:shadow-lg hover:scale-110",
+    "select-none inline-flex items-center justify-center p-2 rounded-md text-white lg:hidden focus:outline-none transition-all duration-150 hover:shadow-lg hover:scale-110",
   burgerIcon: "block h-6 w-6",
   panel: "bg-gray-100 shadow-lg",
   panelInner: "flex flex-col gap-0 py-2",
   burgerLinksRow: "mx-2 flex flex-wrap gap-1.5 sm:mx-3",
   burgerMenuLink:
     "inline-flex max-w-full min-w-0 items-center rounded-md border border-gray-400/50 bg-white px-2 py-1 text-xs font-medium text-black shadow-sm in-topbar-toc hover:no-underline sm:px-2.5 sm:py-1.5 sm:text-sm active:translate-y-px",
-  tocHeading:
-    "mt-2 flex flex-wrap items-center gap-2 bg-gray-200 min-w-0",
+  tocHeading: "mt-2 flex flex-wrap items-center gap-2 bg-gray-200 min-w-0",
   tocNav:
     "toc mb-0 w-full bottom-0 md:top-20 h-48 md:h-screen font-medium text-sm overflow-ellipsis",
   tocScroll: "mb-0 h-full space-y-1 overflow-y-auto pb-0",
@@ -81,16 +79,28 @@ const tw = {
     "text-black in-topbar-toc hover:no-underline px-3 py-2 text-sm font-medium overflow-ellipsis",
 } as const;
 
+const desktopLinkVisibility = [
+  "sm:block",
+  "sm:block",
+  "md:block",
+  "min-[850px]:block",
+  "lg:block",
+];
+const menuLinkVisibility = [
+  "sm:hidden",
+  "sm:hidden",
+  "md:hidden",
+  "min-[850px]:hidden",
+  "lg:hidden",
+];
+
 // -----------------------------------------------------------------------------
 // MARKUP
 // -----------------------------------------------------------------------------
 function LogoLink({ currentLanguage }: { currentLanguage: string }) {
   return (
     <div className={tw.logoWrap}>
-      <Link
-        href={`/${currentLanguage}/welcome`}
-        className={tw.logoLink}
-      >
+      <Link href={`/${currentLanguage}/welcome`} className={tw.logoLink}>
         <img
           className={tw.logoImg}
           src="/assets/pixra/ralju/ralju_lanci.svg"
@@ -130,10 +140,7 @@ function LanguageSelectDesktop({
       {posts
         .filter((p) => p.language !== currentLanguage)
         .map((p) => (
-          <option
-            key={`bangu-${p.language}`}
-            value={p.fullPath as string}
-          >
+          <option key={`bangu-${p.language}`} value={p.fullPath as string}>
             {langDict[p.language as keyof typeof langDict] ?? p.language}
           </option>
         ))}
@@ -145,37 +152,48 @@ function LanguageSelectMobile({
   path,
   currentLanguage,
   posts,
-  defaultLangKey,
-  onChange,
-  langDict,
 }: {
   path: string;
   currentLanguage: string;
   posts: Items[];
-  defaultLangKey: string;
-  onChange: (e: ChangeEvent<HTMLSelectElement>) => void;
-  langDict: Record<string, string>;
 }) {
+  const options = [
+    { language: currentLanguage, fullPath: path },
+    ...posts.filter(
+      (post) => post.language !== currentLanguage && post.fullPath,
+    ),
+  ];
+
   return (
-    <select
-      className={tw.langSelectMobile}
-      onChange={onChange}
-      defaultValue={langDict[defaultLangKey] ?? defaultLangKey}
-    >
-      <option key={`bangu-${currentLanguage}`} value={path}>
-        {langDict[currentLanguage] ?? currentLanguage}
-      </option>
-      {posts
-        .filter((p) => p.language !== currentLanguage)
-        .map((p) => (
-          <option
-            key={`bangu-${p.language}`}
-            value={p.fullPath as string}
-          >
-            {langDict[p.language as keyof typeof langDict] ?? p.language}
-          </option>
-        ))}
-    </select>
+    <Menu as="div" className="relative sm:hidden">
+      <MenuButton
+        aria-label="Change language"
+        className="flex size-11 items-center justify-center rounded-md text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+      >
+        <GlobeAltIcon className="size-6" aria-hidden="true" />
+      </MenuButton>
+      <MenuItems
+        modal={false}
+        className="absolute right-0 top-full z-10 mt-1 max-h-[60dvh] w-44 overflow-y-auto overscroll-contain rounded-md bg-white p-1 text-gray-900 shadow-lg ring-1 ring-black/10 focus:outline-none"
+      >
+        {options.map(({ language, fullPath }) => {
+          const lang = String(language);
+          return (
+            <MenuItem key={lang}>
+              <Link
+                href={`/${String(fullPath ?? "").replace(/^\/+/, "")}`}
+                prefetch={false}
+                lang={lang}
+                aria-current={lang === currentLanguage ? "true" : undefined}
+                className="flex min-h-11 items-center rounded px-3 text-gray-900 hover:text-gray-900 data-[focus]:bg-brown-100 aria-[current]:font-semibold hover:no-underline"
+              >
+                {langDict[lang] ?? lang}
+              </Link>
+            </MenuItem>
+          );
+        })}
+      </MenuItems>
+    </Menu>
   );
 }
 
@@ -185,17 +203,15 @@ type EnrichedHeaderItem = (typeof header)[number] & {
 
 function DesktopNavButton({
   item,
+  displayClass,
   getColor,
 }: {
   item: EnrichedHeaderItem;
+  displayClass: string;
   getColor: (c: string) => string;
 }) {
-  const href = item.foundTitle
-    ? (item.foundTitle.url as string)
-    : item.url;
-  const label = item.foundTitle
-    ? (item.foundTitle.name as string)
-    : item.name;
+  const href = item.foundTitle ? (item.foundTitle.url as string) : item.url;
+  const label = item.foundTitle ? (item.foundTitle.name as string) : item.name;
   const rawIcon = item.foundTitle?.icon;
   const icon =
     rawIcon != null && String(rawIcon).trim() !== ""
@@ -203,14 +219,12 @@ function DesktopNavButton({
       : undefined;
 
   return (
-    <Link href={href} className={tw.navLinkWrap}>
+    <Link href={href} className={`${tw.navLinkWrap} ${displayClass}`}>
       <button
         type="button"
         className={`${tw.navBtn} ${getColor("bg-deep-orange-300")} ${getColor("hover:bg-deep-orange-200")}`}
       >
-        {icon ? (
-          <div className={tw.navBtnIconWrap}>{icon}</div>
-        ) : null}
+        {icon ? <div className={tw.navBtnIconWrap}>{icon}</div> : null}
         <span className={tw.navBtnLabel}>{label}</span>
       </button>
     </Link>
@@ -219,19 +233,17 @@ function DesktopNavButton({
 
 function BurgerMenuLink({
   item,
+  displayClass,
   getColor,
   onNavigate,
 }: {
   item: EnrichedHeaderItem;
+  displayClass: string;
   getColor: (c: string) => string;
   onNavigate: () => void;
 }) {
-  const href = item.foundTitle
-    ? (item.foundTitle.url as string)
-    : item.url;
-  const label = item.foundTitle
-    ? (item.foundTitle.name as string)
-    : item.name;
+  const href = item.foundTitle ? (item.foundTitle.url as string) : item.url;
+  const label = item.foundTitle ? (item.foundTitle.name as string) : item.name;
 
   return (
     <Link
@@ -240,7 +252,7 @@ function BurgerMenuLink({
         closeXicon();
         onNavigate();
       }}
-      className={`${tw.burgerMenuLink} ${getColor("hover:text-deep-orange-600")} ${getColor("hover:border-deep-orange-400")}`}
+      className={`${tw.burgerMenuLink} ${displayClass} ${getColor("hover:text-deep-orange-600")} ${getColor("hover:border-deep-orange-400")}`}
     >
       <span className="truncate">{label}</span>
     </Link>
@@ -262,10 +274,7 @@ function TopbarTocSection({
   return (
     <div className="mt-0 flex min-w-0 flex-col">
       <h1 className={`${tw.tocHeading} ${tw.tocLinkBase}`}>
-        <ListBulletIcon
-          className="h-6 w-6 flex-shrink-0"
-          aria-hidden
-        />
+        <ListBulletIcon className="h-6 w-6 flex-shrink-0" aria-hidden />
         <span className="min-w-0 flex-1 italic leading-snug text-gray-600">
           {tocHeadingLabel}
         </span>
@@ -309,11 +318,7 @@ function BurgerButton({
     >
       <span className="sr-only">Open main menu</span>
       {open ? (
-        <XMarkIcon
-          id="xicon"
-          className={tw.burgerIcon}
-          aria-hidden="true"
-        />
+        <XMarkIcon id="xicon" className={tw.burgerIcon} aria-hidden="true" />
       ) : (
         <Bars3Icon className={tw.burgerIcon} aria-hidden="true" />
       )}
@@ -342,12 +347,8 @@ export default function TopBar({
   post?: TPost;
 }) {
   const router = useRouter();
-  const [visibleItems, setVisibleItems] = useState(0);
-  const [showBurger, setShowBurger] = useState(true);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const handleCloseSearch = useCallback(() => setSearchOpen(false), []);
   const [useDeepOrange, setUseDeepOrange] = useState<boolean | undefined>(
-    undefined
+    undefined,
   );
 
   const listToC: TocItem[] = useMemo(
@@ -358,7 +359,7 @@ export default function TopBar({
         name: tocElem.value,
         url: `${path}#${tocElem.id}`,
       })),
-    [tocList, toc, path]
+    [tocList, toc, path],
   );
 
   const hasToC = listToC.length > 0;
@@ -385,37 +386,13 @@ export default function TopBar({
           .sort((a, b) => (a.directory === currentLanguage ? -1 : 0))[0];
         return { ...item, foundTitle };
       }),
-    [allPosts, currentLanguage]
+    [allPosts, currentLanguage],
   );
 
   const handleLanguageChange = (event: ChangeEvent<HTMLSelectElement>) => {
     const language = event.target.value;
     router.push(`/${language}`);
   };
-
-  useEffect(() => {
-    const updateVisibleItems = () => {
-      const headerWidth = document.querySelector("nav")?.offsetWidth || 0;
-      const logoWidth = 100;
-      const languageSelectorWidth = 150;
-      const burgerMenuWidth = 50;
-      const itemWidth = 120;
-
-      const availableWidth =
-        headerWidth - logoWidth - languageSelectorWidth - burgerMenuWidth;
-      const possibleVisibleItems = Math.floor(availableWidth / itemWidth);
-
-      setVisibleItems(Math.max(0, possibleVisibleItems));
-      setShowBurger(possibleVisibleItems < header_.length);
-    };
-
-    updateVisibleItems();
-    window.addEventListener("resize", updateVisibleItems);
-
-    return () => {
-      window.removeEventListener("resize", updateVisibleItems);
-    };
-  }, [header_.length]);
 
   useEffect(() => {
     const colorPreference = localStorage.getItem("headerColor");
@@ -434,28 +411,22 @@ export default function TopBar({
         ? className.replace(/deep-orange/g, "brown")
         : className;
     },
-    [useDeepOrange]
+    [useDeepOrange],
   );
 
-  const visibleNavItems = header_.slice(0, visibleItems);
-  const hiddenNavItems = header_.slice(visibleItems);
-
-  const defaultLangKey =
-    post?.slug[0] ?? router.asPath.split("/")[1] ?? "en";
+  const defaultLangKey = post?.slug[0] ?? router.asPath.split("/")[1] ?? "en";
 
   /** Omit book-only URL locales (`siteLocale: false` in `config/locales.json`) from alternates. */
   const languageSelectPosts = useMemo(() => {
     if (!posts.length) return posts;
     return posts.filter(
       (p) =>
-        p.language === currentLanguage ||
-        isSiteLanguage(String(p.language))
+        p.language === currentLanguage || isSiteLanguage(String(p.language)),
     );
   }, [posts, currentLanguage]);
 
   return (
     <>
-      <AlgoliaSearchOverlay isOpen={searchOpen} onClose={handleCloseSearch} />
       <Popover
         as="nav"
         aria-label="Primary"
@@ -479,8 +450,11 @@ export default function TopBar({
                       langDict={langDict}
                     />
 
-                    {visibleNavItems.map((item) => (
+                    {header_.map((item, index) => (
                       <DesktopNavButton
+                        displayClass={
+                          desktopLinkVisibility[index] ?? "lg:block"
+                        }
                         key={item.url}
                         item={item}
                         getColor={getColor}
@@ -494,52 +468,48 @@ export default function TopBar({
                     path={path}
                     currentLanguage={currentLanguage}
                     posts={languageSelectPosts}
-                    defaultLangKey={defaultLangKey}
-                    onChange={handleLanguageChange}
-                    langDict={langDict}
                   />
 
-                  <AlgoliaSearchTrigger
-                    onOpen={() => setSearchOpen(true)}
+                  <SiteSearch
+                    currentLanguage={currentLanguage}
                     getColor={getColor}
                   />
 
-                  {showBurger ? (
-                    <BurgerButton open={open} getColor={getColor} />
-                  ) : null}
+                  <BurgerButton open={open} getColor={getColor} />
                 </div>
               </div>
             </div>
 
-            {showBurger ? (
-              <Popover.Panel className={tw.panel}>
-                {({ close }) => (
-                  <div className={tw.panelInner}>
-                    {hiddenNavItems.length > 0 ? (
-                      <div className={tw.burgerLinksRow}>
-                        {hiddenNavItems.map((item) => (
-                          <BurgerMenuLink
-                            key={item.url}
-                            item={item}
-                            getColor={getColor}
-                            onNavigate={close}
-                          />
-                        ))}
-                      </div>
-                    ) : null}
+            <Popover.Panel className={`${tw.panel} lg:hidden`}>
+              {({ close }) => (
+                <div className={tw.panelInner}>
+                  {header_.length > 0 ? (
+                    <div className={tw.burgerLinksRow}>
+                      {header_.map((item, index) => (
+                        <BurgerMenuLink
+                          displayClass={
+                            menuLinkVisibility[index] ?? "lg:hidden"
+                          }
+                          key={item.url}
+                          item={item}
+                          getColor={getColor}
+                          onNavigate={close}
+                        />
+                      ))}
+                    </div>
+                  ) : null}
 
-                    {hasToC ? (
-                      <TopbarTocSection
-                        listToC={listToC}
-                        getColor={getColor}
-                        onNavigate={close}
-                        currentLanguage={currentLanguage}
-                      />
-                    ) : null}
-                  </div>
-                )}
-              </Popover.Panel>
-            ) : null}
+                  {hasToC ? (
+                    <TopbarTocSection
+                      listToC={listToC}
+                      getColor={getColor}
+                      onNavigate={close}
+                      currentLanguage={currentLanguage}
+                    />
+                  ) : null}
+                </div>
+              )}
+            </Popover.Panel>
           </>
         )}
       </Popover>

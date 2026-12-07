@@ -190,6 +190,14 @@
 /* Chrome — header, footer, logo, nav affordances                               */
 /* -------------------------------------------------------------------------- */
 
+html {
+  scrollbar-gutter: stable;
+}
+
+html:has(.site-search[open]) {
+  overflow: hidden;
+}
+
 .toc-core {
   @apply scrollbar-thin scrollbar-track-gray-200 scrollbar-thumb-gray-400 hover:scrollbar-thumb-deep-orange-500;
 }

@@ -43,3 +43,5 @@ data/pages/texts
 data/assets/**/*-hero.webp
 
 .lighthouseci/
+/public/search-index.json
+/public/search-data/
