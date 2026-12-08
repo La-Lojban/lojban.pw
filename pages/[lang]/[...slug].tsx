@@ -18,7 +18,7 @@ import {
   ChevronDoubleLeftIcon,
 } from "@heroicons/react/24/solid";
 import { PdfDocumentIcon } from "../../components/pdf-document-icon";
-import { getPostBySlug, getAllPosts, Items } from "../../lib/api";
+import { getHeaderPosts, getStaticPostCatalog, getPostBySlug, Items } from "../../lib/api";
 import markdownToHtml from "../../lib/markdownToHtml";
 import { TPost } from "../../types/post";
 import { TocItem } from "../../types/toc";
@@ -30,7 +30,6 @@ import {
   articleJsonLd,
   breadcrumbItemsFromSlug,
   breadcrumbJsonLd,
-  defaultHreflangXDefault,
   organizationJsonLd,
   webSiteJsonLd,
 } from "../../lib/seo";
@@ -102,7 +101,7 @@ function BookChapterPaginationNav({
           </Link>
         ) : null}
         {prevPage !== null ? (
-          <Link href={prevPage} className={tw.iconLinkOrange}>
+          <Link prefetch={false} href={prevPage} className={tw.iconLinkOrange}>
             <ArrowLeftIcon className={tw.bookIcon} aria-hidden />
           </Link>
         ) : (
@@ -110,7 +109,7 @@ function BookChapterPaginationNav({
         )}
         <span className={tw.pageNum}>{currentPageNumber}</span>
         {nextPage !== null ? (
-          <Link href={nextPage} className={tw.iconLinkOrange}>
+          <Link prefetch={false} href={nextPage} className={tw.iconLinkOrange}>
             <ArrowRightIcon className={tw.bookIcon} aria-hidden />
           </Link>
         ) : (
@@ -209,11 +208,6 @@ function SlugPage({
     }));
   }, [langPosts]);
 
-  const hreflangXDefault = useMemo(
-    () => defaultHreflangXDefault(langPosts),
-    [langPosts]
-  );
-
   const jsonLd = useMemo(() => {
     const canonical = absoluteUrl(
       site_url,
@@ -244,7 +238,6 @@ function SlugPage({
       meta={{
         ...retainStringValues(resolvedPost, ["content", "fullPath"]),
         title,
-        "og:url": "/" + resolvedPost.slug.join("/"),
         "og:type": "article",
       }}
       toc={resolvedPost?.toc}
@@ -260,7 +253,6 @@ function SlugPage({
       nextPage={nextPage}
       currentPageNumber={currentPageNumber}
       alternates={alternates}
-      hreflangXDefault={hreflangXDefault}
       jsonLd={jsonLd}
       loadKatex={hasMath}
     >
@@ -292,7 +284,6 @@ function SlugPage({
 
         <PostBody
           post={{ ...resolvedPost, title: title_core }}
-          state={state}
           setState={setState}
           hasToc={hasToc}
           siteSection={siteSection}
@@ -316,6 +307,30 @@ export type Params = {
   };
 };
 
+const chapterTocCache = new Map<string, Promise<Awaited<ReturnType<typeof markdownToHtml>>["toc"]>>();
+
+async function readChapterToc(slug: string) {
+  const chapter = await getPostBySlug(slug.split("/"), ["content", "fullPath"]);
+  const { toc } = await markdownToHtml({
+    content: (chapter.content as string) || "",
+    fullPath: chapter.fullPath as string,
+  });
+  return toc;
+}
+
+function getChapterToc(slug: string) {
+  if (process.env.NODE_ENV !== "production") return readChapterToc(slug);
+  let toc = chapterTocCache.get(slug);
+  if (!toc) {
+    toc = readChapterToc(slug).catch((error) => {
+      chapterTocCache.delete(slug);
+      throw error;
+    });
+    chapterTocCache.set(slug, toc);
+  }
+  return toc;
+}
+
 export async function getStaticProps({ params }: Params) {
   const post = await getPostBySlug([params.lang].concat(params.slug), [
     "title",
@@ -323,6 +338,8 @@ export async function getStaticProps({ params }: Params) {
     "firstHeader",
     "meta.title",
     "description",
+    "meta.description",
+    "robots",
     "meta.keywords",
     "meta.author",
     "meta.type",
@@ -341,13 +358,7 @@ export async function getStaticProps({ params }: Params) {
   const shortSlug = params.slug.join("/");
   const currentLanguage = params.lang;
 
-  const fields = ["slug", "hidden", "title", "directory", "coverImage", "icon"];
-  let allPosts = await getAllPosts({
-    fields,
-    showHidden: true,
-    folder: "",
-    ignoreTitles: true,
-  });
+  const allPosts = await getStaticPostCatalog();
   // const slugForPosts = slug.slice(-1)[0]
   const posts = allPosts.reduce(
     (acc, { slug }) => {
@@ -369,48 +380,36 @@ export async function getStaticProps({ params }: Params) {
     }[]
   );
 
-  allPosts = allPosts.filter(
-    (post) => !fields.includes("title") || typeof post.title !== "undefined"
-  );
-  const { text, toc, imgs, hasMath } = await markdownToHtml({
+  const { text, toc, imgs, hasMath, summary } = await markdownToHtml({
     content: (post.content as string) || "",
     fullPath: post.fullPath as string,
   });
 
-  const siblingPosts = allPosts.filter((i) => i.slug[0] === params.lang);
+  const siblingPosts = getHeaderPosts(allPosts, params.lang);
 
-  // Build merged ToC for full book when this is a book chapter
+  const isBookChapter = post.slug[1] === "books" && post.slug.length >= 4;
   let mergedTocList: TocItem[] | null = null;
-  const isBookChapter =
-    post.slug[1] === "books" && post.slug.length >= 4;
   if (isBookChapter) {
-    const relatedSlugs = (post.relatedSlugs as string[]) || [];
     const currentSlug = post.slug.join("/");
-    const allChapterSlugs = [currentSlug, ...relatedSlugs].sort((a, b) => {
+    const bookSlugs = [currentSlug, ...(post.relatedSlugs ?? [])].sort((a, b) => {
       const numA = parseInt(a.split("/").pop()?.replace(/^!/, "") ?? "0", 10);
       const numB = parseInt(b.split("/").pop()?.replace(/^!/, "") ?? "0", 10);
       return numA - numB;
     });
-    const merged: TocItem[] = [];
-    for (const chapterSlug of allChapterSlugs) {
-      const chapterPost = await getPostBySlug(chapterSlug.split("/"), [
-        "content",
-        "fullPath",
-      ]);
-      const { toc: chapterToc } = await markdownToHtml({
-        content: (chapterPost.content as string) || "",
-        fullPath: chapterPost.fullPath as string,
-      });
-      const basePath = "/" + chapterSlug;
-      for (const i of chapterToc ?? []) {
-        merged.push({
-          depth: parseInt(String((i as any).depth), 10),
-          name: (i as any).value,
-          url: `${basePath}#${(i as any).id}`,
+    if (process.env.NODE_ENV === "production") {
+      chapterTocCache.set(currentSlug, Promise.resolve(toc));
+    }
+    mergedTocList = [];
+    for (const slug of bookSlugs) {
+      const chapterToc = slug === currentSlug ? toc : await getChapterToc(slug);
+      for (const heading of chapterToc) {
+        mergedTocList.push({
+          depth: parseInt(heading.depth, 10),
+          name: heading.value,
+          url: `/${slug}/#${heading.id}`,
         });
       }
     }
-    mergedTocList = merged;
   }
 
   // Find prev and next pages
@@ -447,13 +446,15 @@ export async function getStaticProps({ params }: Params) {
     }
   } catch (error) {}
 
+  const { fullPath: _sourcePath, relatedSlugs: _relatedSlugs, ...pagePost } = post;
   return {
     props: {
       posts,
       siblingPosts,
       currentLanguage: currentLanguage ?? "en",
       post: {
-        ...post,
+        ...pagePost,
+        ...(summary && !post.description ? { description: summary } : {}),
         content: text,
         toc,
         imgs,
@@ -468,12 +469,7 @@ export async function getStaticProps({ params }: Params) {
 }
 
 export async function getStaticPaths() {
-  const posts = await getAllPosts({
-    fields: ["slug", "hidden"],
-    showHidden: true,
-    folder: "",
-    ignoreTitles: false,
-  });
+  const posts = await getStaticPostCatalog();
 
   const korporaBasenames = new Set(listKorporaBasenames());
 

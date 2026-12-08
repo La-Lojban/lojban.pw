@@ -11,26 +11,26 @@
 @layer base {
   @font-face {
     font-family: "Linux Libertine";
-    src: url("/assets/fonts/LinLibertine_RBI.otf");
+    src: url("/assets/fonts/LinLibertine_RBI.woff2") format("woff2");
     font-style: italic;
     font-weight: 600;
     font-display: swap;
   }
   @font-face {
     font-family: "Linux Libertine";
-    src: url("/assets/fonts/LinLibertine_RI.otf");
+    src: url("/assets/fonts/LinLibertine_RI.woff2") format("woff2");
     font-style: italic;
     font-display: swap;
   }
   @font-face {
     font-family: "Linux Libertine";
-    src: url("/assets/fonts/LinLibertine_RB.otf");
+    src: url("/assets/fonts/LinLibertine_RB.woff2") format("woff2");
     font-weight: 600;
     font-display: swap;
   }
   @font-face {
     font-family: "Linux Libertine";
-    src: url("/assets/fonts/LinLibertine_R.otf");
+    src: url("/assets/fonts/LinLibertine_R.woff2") format("woff2");
     font-display: swap;
   }
 

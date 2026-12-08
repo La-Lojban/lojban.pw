@@ -139,7 +139,10 @@ function indexFile(relativePath, source) {
   else slug.pop();
   const url = "/" + slug.map(encodeURIComponent).join("/") + "/";
   if (!development) {
-    indexPage(url, parse(source));
+    const document = parse(source);
+    const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute("href");
+    if (canonical && new URL(canonical).pathname !== url) return;
+    indexPage(url, document);
     return;
   }
 

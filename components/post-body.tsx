@@ -4,14 +4,16 @@
  *   MARKUP — presentational pieces
  *   SCRIPT — data + composition
  */
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useMemo, type ReactNode } from "react";
 import PostHeader from "../components/post-header";
 import { buildDOMFromJSONBasic } from "../lib/json2react";
 import { PostProps } from "../types/post";
-import type { buildKorporaReader } from "../lib/korpora/corpusCore";
+import { renderKorporaReader, type KorporaReader } from "../lib/korpora/readerHtml";
 import AllStories from "./all-stories";
-import KorporaTableClient from "./korpora-table-client";
+
+const KorporaTableClient = dynamic(() => import("./korpora-table-client"), { ssr: false });
 
 // -----------------------------------------------------------------------------
 // STYLES
@@ -104,7 +106,6 @@ function BookPdfCover({ post }: { post: PostProps<unknown>["post"] }) {
 // -----------------------------------------------------------------------------
 function PostBody({
   post,
-  state,
   setState,
   hasToc,
   posts,
@@ -113,12 +114,13 @@ function PostBody({
   suppressPdfLink,
   reader,
 }: PostProps<{ galleryShown: boolean; currentImgUrl: string | null }> & {
-  reader?: ReturnType<typeof buildKorporaReader>;
+  reader?: KorporaReader;
 }) {
   const content = useMemo(
-    () => buildDOMFromJSONBasic(post.content, { state, setState }),
-    [post.content, state, setState]
+    () => buildDOMFromJSONBasic(post.content, { setState }),
+    [post.content, setState]
   );
+  const renderedReader = useMemo(() => reader && renderKorporaReader(reader), [reader]);
   const isBookPath = post.slug[1] === "books";
   const isBookMainPage = isBookPath && post.slug.length === 3;
   const isKorporaTextPage =
@@ -145,11 +147,11 @@ function PostBody({
       >
         {showBookStyleCover ? <BookPdfCover post={post} /> : null}
         <div className={isBookPath ? "book-print-content" : undefined}>
-          {reader ? (
+          {reader && renderedReader ? (
             <section
               className="korpora w-full"
               data-korpora-slug={reader.slug}
-              data-korpora-cols={reader.columns}
+              data-korpora-cols={renderedReader.columns}
               aria-label="Parallel text"
             >
               <div className="korpora__sticky">
@@ -160,10 +162,10 @@ function PostBody({
                   className="korpora__toolbar"
                   role="group"
                   aria-label="Translation columns"
-                  dangerouslySetInnerHTML={{ __html: reader.toolbarHtml }}
+                  dangerouslySetInnerHTML={{ __html: renderedReader.toolbarHtml }}
                 />
               </div>
-              <div className="korpora__scroll" dangerouslySetInnerHTML={{ __html: reader.tableHtml }} />
+              <div className="korpora__scroll" dangerouslySetInnerHTML={{ __html: renderedReader.tableHtml }} />
             </section>
           ) : (
             <>

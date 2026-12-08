@@ -87,7 +87,7 @@ const tw = {
 function PreviewTitle({ title, href }: { title: string; href: string }) {
   return (
     <h3 className={tw.title}>
-      <Link href={href} className={`${tw.link} ${tw.linkOnCover}`}>
+      <Link href={href} prefetch={false} className={`${tw.link} ${tw.linkOnCover}`}>
         {title}
       </Link>
     </h3>

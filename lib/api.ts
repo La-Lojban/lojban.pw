@@ -2,6 +2,7 @@ import fs from "fs";
 import { join, resolve, relative, extname, dirname } from "path";
 import matter from "gray-matter";
 import { promises as fsp } from "fs";
+import { header } from "../config/config";
 import {
   listKorporaBasenames,
   loadProcessedCorpus,
@@ -108,19 +109,16 @@ export async function getPostBySlug(
     data["og:image"] = cov;
   }
 
-  const folderPath = dirname(fullPath);
-  allSlugs = allSlugs || (await getFiles(folderPath));
-
-  const relatedSlugs = allSlugs
-    .map((s) => s.replace(/\.md$/, "").split("/"))
-    .filter(
-      (s) =>
-        s[1] === "books" &&
-        s.length >= 4 &&
-        s.slice(0, -1).join("/") === slug.slice(0, -1).join("/") &&
-        s.join("/") !== slug.join("/")
-    )
-    .map((s) => s.join("/"));
+  let relatedSlugs: string[] = [];
+  if (isBookChapter && fields.includes("relatedSlugs")) {
+    const siblings = allSlugs ?? await getFiles(dirname(fullPath));
+    const bookPath = slug.slice(0, -1).join("/");
+    relatedSlugs = siblings
+      .map((file) => file.slice(0, -3))
+      .filter((candidate) =>
+        candidate !== realSlug && candidate.slice(0, candidate.lastIndexOf("/")) === bookPath
+      );
+  }
 
   const firstHeaderMatch =
     slug[1] === "books" ? content.match(/^#+\s+(.+)$/m) : null;
@@ -271,4 +269,33 @@ export async function getAllPosts(
     .sort((post1, post2) =>
       (post1["meta.priority"] ?? 0) > (post2["meta.priority"] ?? 0) ? -1 : 1
     );
+}
+
+/** Only serialize the pages linked from the header. */
+export function getHeaderPosts(posts: Items[], language: string): Items[] {
+  const links = new Set([
+    `${language}/welcome`,
+    ...header.map(({ url }) => `${language}${url}`),
+  ]);
+  return posts.flatMap(({ slug, title, icon }) =>
+    typeof title === "string" && links.has(slug.join("/"))
+      ? [{ slug, title, ...(icon === undefined ? {} : { icon }) }]
+      : []
+  );
+}
+
+let staticPostCatalog: ReturnType<typeof getAllPosts> | undefined;
+
+export function getStaticPostCatalog() {
+  const read = () => getAllPosts({
+    fields: ["slug", "title", "icon"],
+    showHidden: true,
+    folder: "",
+    ignoreTitles: true,
+  });
+  if (process.env.NODE_ENV !== "production") return read();
+  return staticPostCatalog ??= read().catch((error) => {
+    staticPostCatalog = undefined;
+    throw error;
+  });
 }

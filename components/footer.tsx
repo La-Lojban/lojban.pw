@@ -4,7 +4,7 @@
  *   MARKUP — presentational pieces
  *   SCRIPT — data + composition
  */
-import { memo } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { footer, type FooterBrandId } from "../config/config";
 import { BrandIcon } from "./brand-icon";
@@ -44,15 +44,60 @@ function FooterNetworkLink({
   );
 }
 
+type ChatMessage = { author: string; chunk: string };
+
 function LiveChatLink() {
+  const link = useRef<HTMLAnchorElement>(null);
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    const target = link.current;
+    if (!target) return;
+
+    let disposed = false;
+    let socket: import("socket.io-client").Socket | undefined;
+    const showMessage = (item: ChatMessage) => {
+      if (typeof item?.author !== "string" || typeof item.chunk !== "string") return;
+      const text = item.chunk.replace(/<br\s*\/?>/gi, " ").trimEnd();
+      setMessage(`${item.author}: ${text}`);
+    };
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      void import("socket.io-client")
+        .then(({ io }) => {
+          if (disposed) return;
+          socket = io("wss://jbotcan.org:9091", {
+            transports: ["polling", "websocket"],
+          });
+          socket.on("sentFrom", (event: { data: ChatMessage }) => showMessage(event?.data));
+          socket.on("history", (history: ChatMessage[]) => {
+            if (Array.isArray(history) && history.length) showMessage(history[history.length - 1]);
+          });
+        })
+        .catch(console.warn);
+    });
+    observer.observe(target);
+
+    return () => {
+      disposed = true;
+      observer.disconnect();
+      socket?.removeAllListeners();
+      socket?.disconnect();
+    };
+  }, []);
+
   return (
-    <li>
+    <li className="min-w-0">
       <a
+        ref={link}
         id="velsku_sebenji"
         href="https://discord.gg/4KhzRzpmVr"
         target="_blank"
+        rel="noopener noreferrer"
+        className="block truncate"
       >
-        Live chat
+        {message ? <span className="velsku_pamei">{message}</span> : "Live chat"}
       </a>
     </li>
   );

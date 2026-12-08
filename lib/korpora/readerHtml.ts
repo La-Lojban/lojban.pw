@@ -1,0 +1,76 @@
+type ReaderColumn = {
+  id: string;
+  label: string;
+  attributes: string;
+  visible: boolean;
+  rtl: boolean;
+};
+
+type ReaderRow =
+  | { figure: string }
+  | { verse: string; kind: "heading" | "meta" | "body"; cells: string[] };
+
+export type KorporaReader = {
+  slug: string;
+  columns: ReaderColumn[];
+  rows: ReaderRow[];
+};
+
+/** Render the same table from compact page data during export and client navigation. */
+export function renderKorporaReader({ columns, rows }: KorporaReader) {
+  const numVisible = columns.filter(({ visible }) => visible).length;
+  const buttons = columns.map(({ id, label, visible }) =>
+    `<button type="button" class="korpora__toggle" data-korpora-col="${id}" aria-pressed="${visible}">${label}</button>`
+  );
+
+  const labels = columns.map(({ attributes, label, visible }) => {
+    const className = visible ? "korpora__th" : "korpora__th korpora__col--hidden";
+    return `<th scope="col" class="${className}" ${attributes}><button type="button" class="korpora__select-column" aria-label="Select ${label} column">${label}</button></th>`;
+  });
+  labels.unshift('<th scope="col" class="korpora__verse" data-korpora-col="verse"><button type="button" class="korpora__select-column" aria-label="Select line numbers column">Line</button></th>');
+
+  const cellColumns = columns.map(({ attributes, visible, rtl }) => ({
+    attributes,
+    rtlClass: rtl ? " korpora__td--rtl" : "",
+    hiddenClass: visible ? "" : " korpora__col--hidden",
+  }));
+
+  const bodyRows = rows.map((row) => {
+    if ("figure" in row) {
+      return `<tr role="row" class="korpora__row korpora__row--figure">
+        <td class="korpora__figure-cell" colspan="${numVisible + 1}">
+          <div class="korpora__figure-wrap"><img class="korpora__figure-img" src="${row.figure}" alt="" loading="lazy" decoding="async" /></div>
+        </td>
+      </tr>`;
+    }
+
+    const { verse, kind, cells } = row;
+    const kindClass = kind === "body" ? "" : ` korpora__td--${kind}`;
+    const content = cells.map((cell, index) => {
+      const { attributes, rtlClass, hiddenClass } = cellColumns[index];
+      return `<td class="korpora__td${kindClass}${rtlClass}${hiddenClass}" ${attributes}><div class="korpora__text">${cell}</div></td>`;
+    });
+    const rowLabel = `<th scope="row" class="korpora__verse" data-korpora-col="verse"><button type="button" class="korpora__select-row" aria-label="Select row ${verse}">${verse}</button></th>`;
+    return `<tr role="row" class="korpora__row" id="verse-${verse}">${rowLabel}${content.join("")}</tr>`;
+  });
+
+  // Copy and Check paths from Lucide (ISC, https://lucide.dev/license).
+  const icon = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
+  return {
+    columns: columns.map(({ id }) => id).join(","),
+    toolbarHtml: `${buttons.join("\n  ")}
+      <button type="button" class="korpora__copy" aria-label="Copy selected cells" title="Copy selected cells" disabled>
+        <svg ${icon} data-copy-icon="copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        <svg ${icon} data-copy-icon="check"><path d="M20 6 9 17l-5-5"/></svg>
+      </button>
+      <span class="korpora__selection-status sr-only" role="status"></span>`,
+    tableHtml: `<table data-korpora-grid class="korpora__table" role="table" style="--korpora-visible-cols: ${numVisible}">
+      <thead class="korpora__thead">
+        <tr class="korpora__labels">${labels.join("")}</tr>
+      </thead>
+      <tbody role="rowgroup">
+      ${bodyRows.join("\n")}
+      </tbody>
+    </table>`,
+  };
+}

@@ -1,14 +1,15 @@
-// Caching disabled: legacy installs may still load this file until unregistered from the app.
-// No fetch handler — requests are not intercepted. Activate clears any old Cache API entries.
-self.addEventListener("install", () => {
-  self.skipWaiting();
-});
+// Retire the legacy Workbox worker and its caches without touching other registrations.
+self.addEventListener("install", () => self.skipWaiting());
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches
-      .keys()
-      .then((names) => Promise.all(names.map((n) => caches.delete(n))))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    const scope = self.registration.scope;
+    await Promise.all(
+      names.filter((name) => name.startsWith("workbox-precache-") && name.endsWith(scope))
+        .map((name) => caches.delete(name)),
+    );
+    await self.clients.claim();
+    await self.registration.unregister();
+  })());
 });

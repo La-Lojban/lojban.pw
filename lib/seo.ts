@@ -1,5 +1,3 @@
-import { site_url } from "../config/config";
-
 /** First URL path segment when it looks like a site locale (`en`, `orv`, `tok`, …). */
 export function htmlLangFromPath(path: string): string {
   const pathOnly = path.split(/[?#]/)[0] ?? "";
@@ -124,15 +122,4 @@ export function breadcrumbItemsFromSlug(
     });
   }
   return items;
-}
-
-export function defaultHreflangXDefault(
-  alternates: { language: string; fullPath: string }[],
-  siteUrl: string = site_url
-): string | undefined {
-  const en = alternates.find((a) => a.language === "en");
-  if (en) return absoluteUrl(siteUrl, `/${en.fullPath}/`);
-  const first = alternates[0];
-  if (first) return absoluteUrl(siteUrl, `/${first.fullPath}/`);
-  return undefined;
 }

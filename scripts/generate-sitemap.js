@@ -12,13 +12,14 @@
  *     - `/<lang>/welcome/`, `/<lang>/list/`, `/<lang>/texts/` indices —
  *       backed by per-locale `getStaticPaths` output, not always 1:1 with
  *       `data/pages/<lang>/` files when a locale ships via fallbacks.
- *   Scanning `out/` captures exactly what was shipped, so the sitemap and
- *   the deployed site can't drift.
+ *   Scanning the export keeps the sitemap limited to indexable pages with
+ *   self-referencing canonicals.
  *
  * Must run AFTER `next build` (see `package.json` → "build").
  */
 const fs = require("fs");
 const path = require("path");
+const { parse } = require("node-html-parser");
 const { paths } = require("../lib/paths");
 
 const SITE_URL = "https://lojban.pw";
@@ -76,7 +77,7 @@ function pathFromIndexHtml(rel) {
   // `index.html` → `/`, `en/texts/foo/index.html` → `/en/texts/foo/`.
   const dir = rel.replace(/(^|\/)index\.html$/, "");
   if (!dir) return "/";
-  return `/${dir}/`;
+  return `/${dir.split("/").map(encodeURIComponent).join("/")}/`;
 }
 
 function main() {
@@ -87,7 +88,17 @@ function main() {
   }
 
   const indexFiles = collectIndexHtml(outDir);
-  const urls = indexFiles.map((f) => `${SITE_URL}${pathFromIndexHtml(f)}`);
+  const urls = indexFiles.flatMap((file) => {
+    const html = fs.readFileSync(path.join(outDir, file), "utf8");
+    const head = parse(html.slice(0, html.indexOf("</head>")));
+    const canonical = head.querySelector('link[rel="canonical"]')?.getAttribute("href");
+    const robots = head.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "";
+    if (!canonical || /\b(?:noindex|none)\b/i.test(robots) ||
+        head.querySelector('meta[http-equiv="refresh"]')) return [];
+
+    const url = new URL(pathFromIndexHtml(file), SITE_URL);
+    return new URL(canonical, SITE_URL).href === url.href ? [url.href] : [];
+  });
   const sorted = [...new Set(urls)].sort();
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

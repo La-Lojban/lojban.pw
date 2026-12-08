@@ -30,11 +30,9 @@ function writeHiddenMap(map: Record<string, string[]>) {
 }
 
 function setColumnHidden(root: HTMLElement, button: HTMLButtonElement, hidden: boolean) {
-  const colId = button.dataset.korporaCol;
-  for (const cell of root.querySelectorAll<HTMLElement>("th[data-korpora-col], td[data-korpora-col]")) {
-    if (cell.dataset.korporaCol === colId) {
-      cell.classList.toggle("korpora__col--hidden", hidden);
-    }
+  const colId = CSS.escape(button.dataset.korporaCol ?? "");
+  for (const cell of root.querySelectorAll(`[data-korpora-grid] :is(th, td)[data-korpora-col="${colId}"]`)) {
+    cell.classList.toggle("korpora__col--hidden", hidden);
   }
   button.setAttribute("aria-pressed", String(!hidden));
 }

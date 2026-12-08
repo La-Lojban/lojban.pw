@@ -8,13 +8,12 @@ import { useMemo } from "react";
 import AllStories from "../../components/all-stories";
 import Intro from "../../components/intro";
 import Layout from "../../components/layout";
-import { Items, getAllPosts } from "../../lib/api";
+import { Items, getAllPosts, getHeaderPosts } from "../../lib/api";
 import { TPost } from "../../types/post";
 import { header, site_description, site_title, site_url } from "../../config/config";
 import markdownToHtml from "../../lib/markdownToHtml";
 import {
   absoluteUrl,
-  defaultHreflangXDefault,
   organizationJsonLd,
   webSiteJsonLd,
 } from "../../lib/seo";
@@ -98,11 +97,6 @@ function TextsPage({
     [langPosts]
   );
 
-  const hreflangXDefault = useMemo(
-    () => defaultHreflangXDefault(langPosts),
-    [langPosts]
-  );
-
   const jsonLd = useMemo(
     () => [
       webSiteJsonLd({
@@ -122,14 +116,12 @@ function TextsPage({
       meta={{
         ...retainStringValues(indexPost, ["content", "fullPath"]),
         title: indexPost.title,
-        "og:url": "/" + indexPost.slug.join("/"),
       }}
       allPosts={siblingPosts}
       currentLanguage={params.lang}
       title={indexPost.title}
       posts={posts}
       alternates={alternates}
-      hreflangXDefault={hreflangXDefault}
       jsonLd={jsonLd}
       useArticleShell={false}
       loadKatex={hasMath}
@@ -163,6 +155,8 @@ export const getStaticProps = async ({ params }: Params) => {
       "content",
       "meta.title",
       "description",
+      "meta.description",
+      "robots",
       "meta.keywords",
       "meta.author",
       "meta.type",
@@ -180,7 +174,7 @@ export const getStaticProps = async ({ params }: Params) => {
     )[0],
     ...thisLangPosts.filter((i) => i.slug.length === 2)[0],
   };
-  const { text, hasMath } = await markdownToHtml({
+  const { text, hasMath, summary } = await markdownToHtml({
     content: (indexPost.content as string) || "",
     fullPath: indexPost.fullPath as string,
   });
@@ -202,12 +196,16 @@ export const getStaticProps = async ({ params }: Params) => {
       return { fullPath: slug.join("/"), language: slug[0] };
     });
 
-  const siblingPosts = allPosts.filter((i) => i.slug[0] === params.lang);
+  const siblingPosts = getHeaderPosts(allPosts, params.lang);
   return {
     props: {
       siblingPosts,
       allPosts: thisLangPosts.filter((i) => i.slug.length > 2),
-      indexPost: { ...indexPost, content: text },
+      indexPost: {
+        ...indexPost,
+        ...(summary && !indexPost.description ? { description: summary } : {}),
+        content: text,
+      },
       posts,
       params,
       hasMath,

@@ -42,12 +42,6 @@ export default class MyDocument extends Document<DocProps> {
       <Html lang={lang}>
         <Head>
           <link rel="manifest" href="/manifest.json" />
-          <meta name="theme-color" content="#000000" />
-          <meta name="apple-mobile-web-app-capable" content="yes" />
-          <meta
-            name="apple-mobile-web-app-status-bar-style"
-            content="black-translucent"
-          />
         </Head>
         <body className="bg-gray-100 print:bg-white">
           <Main />

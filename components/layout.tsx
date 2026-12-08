@@ -19,7 +19,7 @@ import Meta from "./meta";
 import NavigationWidget from "./navigation";
 import PostTitle from "./post-title";
 import { debounce } from "../lib/utils";
-import { getClosestHeaderId } from "../lib/toc";
+import { debouncedGetClosestHeaderId, getClosestHeaderId } from "../lib/toc";
 import { Items } from "../lib/api";
 import { TPost } from "../types/post";
 import { TocElem, TocItem } from "../types/toc";
@@ -61,7 +61,6 @@ function LayoutChrome({
   nextPage,
   currentPageNumber,
   alternates,
-  hreflangXDefault,
   jsonLd,
   useArticleShell,
   loadKatex,
@@ -85,7 +84,6 @@ function LayoutChrome({
   nextPage?: string | null;
   currentPageNumber?: number;
   alternates?: { hreflang: string; href: string }[];
-  hreflangXDefault?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[] | null;
   useArticleShell: boolean;
   loadKatex?: boolean;
@@ -98,7 +96,6 @@ function LayoutChrome({
         canonicalPath={canonicalPath}
         currentLanguage={currentLanguage}
         alternates={alternates}
-        hreflangXDefault={hreflangXDefault}
         jsonLd={jsonLd}
         loadKatex={loadKatex}
       />
@@ -149,6 +146,7 @@ type Props = {
   toc?: TocElem[];
   tocList?: TocItem[];
   path?: string;
+  canonicalPath?: string;
   allPosts?: Items[];
   currentLanguage?: string;
   title?: string;
@@ -160,7 +158,6 @@ type Props = {
   nextPage?: string | null;
   currentPageNumber?: number;
   alternates?: { hreflang: string; href: string }[];
-  hreflangXDefault?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[] | null;
   /** When true (default), wrap main content in an &lt;article&gt; for single-page posts. */
   useArticleShell?: boolean;
@@ -174,6 +171,7 @@ function Layout({
   toc = [],
   tocList,
   path: _path = "",
+  canonicalPath,
   allPosts = [],
   currentLanguage = "en",
   title,
@@ -185,7 +183,6 @@ function Layout({
   nextPage,
   currentPageNumber,
   alternates,
-  hreflangXDefault,
   jsonLd,
   useArticleShell = true,
   loadKatex,
@@ -211,24 +208,40 @@ function Layout({
   useEffect(() => {
     const mainEl = mainRef.current;
     if (!mainEl) return;
-    mainEl.addEventListener("scroll", checkScrollTop);
+    mainEl.addEventListener("scroll", checkScrollTop, { passive: true });
     return () => mainEl.removeEventListener("scroll", checkScrollTop);
   }, [checkScrollTop]);
 
+  const hasToc = Boolean(tocList?.length || toc.length);
   useEffect(() => {
+    const main = mainRef.current;
+    if (!main || !hasToc) return;
+
+    main.addEventListener("scroll", debouncedGetClosestHeaderId, { passive: true });
+    window.addEventListener("resize", debouncedGetClosestHeaderId);
+    return () => {
+      main.removeEventListener("scroll", debouncedGetClosestHeaderId);
+      window.removeEventListener("resize", debouncedGetClosestHeaderId);
+    };
+  }, [hasToc]);
+
+  useEffect(() => {
+    let tocUpdate: ReturnType<typeof setTimeout>;
     const handleRouteChange = (url: string) => {
       if (mainRef.current && !url.includes("#")) {
         mainRef.current.scrollTop = 0;
       }
-      setTimeout(getClosestHeaderId, 150);
+      clearTimeout(tocUpdate);
+      if (hasToc) tocUpdate = setTimeout(() => getClosestHeaderId({ syncHistory: false }), 150);
     };
 
     router.events.on("routeChangeComplete", handleRouteChange);
 
     return () => {
+      clearTimeout(tocUpdate);
       router.events.off("routeChangeComplete", handleRouteChange);
     };
-  }, [router.events]);
+  }, [router.events, hasToc]);
 
   useEffect(() => {
     document.documentElement.lang = htmlLangFromPath(router.asPath);
@@ -237,13 +250,12 @@ function Layout({
   if (router.isFallback) return <PostTitle>Loading…</PostTitle>;
 
   const headerPath = router.asPath.replace(/#.*/, "");
-  const canonicalPath = normalizeCanonicalPath(headerPath);
 
   return (
     <LayoutChrome
       meta={meta}
       title={title}
-      canonicalPath={canonicalPath}
+      canonicalPath={normalizeCanonicalPath(canonicalPath ?? headerPath)}
       headerPath={headerPath}
       toc={toc}
       tocList={tocList}
@@ -259,7 +271,6 @@ function Layout({
       nextPage={nextPage}
       currentPageNumber={currentPageNumber}
       alternates={alternates}
-      hreflangXDefault={hreflangXDefault}
       jsonLd={jsonLd}
       useArticleShell={useArticleShell}
       loadKatex={loadKatex}

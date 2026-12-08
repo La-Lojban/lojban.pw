@@ -4,13 +4,6 @@ function normalizePath(path: string): string {
   return path.replace(/\/$/, "") || "/";
 }
 
-/** Scroll containers for in-page ToC (sidebar + mobile topbar). Used to ignore scroll events from manual ToC browsing. */
-const tocScrollContainerSelector = "#toc-core, #toc-topbar";
-
-export function isTocScrollContainerTarget(target: EventTarget | null): boolean {
-  return target instanceof Element && !!target.closest(tocScrollContainerSelector);
-}
-
 export type GetClosestHeaderIdOptions = {
   /** When false, only updates ToC highlight (no `history.replaceState`). Use while the user is scrolling so the URL/hash does not trigger scroll reconciliation. */
   syncHistory?: boolean;
@@ -18,19 +11,16 @@ export type GetClosestHeaderIdOptions = {
 
 export function getClosestHeaderId(options?: GetClosestHeaderIdOptions) {
   const syncHistory = options?.syncHistory !== false;
-  const headers = Array.from(
-    document.querySelectorAll("h1, h2, h3")
-  ) as HTMLElement[];
-
-  const scrollContainer = document.getElementById(
-    "main-content"
-  ) as HTMLElement | null;
-  const useArticleViewport = !!scrollContainer;
+  const scrollContainer = document.getElementById("main-content");
+  const headers = (scrollContainer ?? document).querySelectorAll<HTMLElement>(
+    "h1[id], h2[id], h3[id]"
+  );
+  if (!headers.length) return;
 
   let closestHeader: HTMLElement | null = null;
   let distance = Number.MAX_VALUE;
 
-  if (useArticleViewport && scrollContainer) {
+  if (scrollContainer) {
     const containerRect = scrollContainer.getBoundingClientRect();
     for (const header of headers) {
       const headerRect = header.getBoundingClientRect();
@@ -55,6 +45,11 @@ export function getClosestHeaderId(options?: GetClosestHeaderIdOptions) {
     }
   }
 
+  const hashedId = "#" + closestHeader?.id;
+  if (syncHistory && window.location.hash !== hashedId) {
+    history.replaceState(history.state, "", hashedId);
+  }
+  const currentPath = normalizePath(window.location.pathname);
   for (const toScan of [
     { itemClass: "a.in-toc", core: "toc-core" },
     { itemClass: "a.in-topbar-toc", core: "toc-topbar" },
@@ -63,11 +58,6 @@ export function getClosestHeaderId(options?: GetClosestHeaderIdOptions) {
       document.querySelectorAll(toScan.itemClass)
     ) as HTMLAnchorElement[];
 
-    const hashedId = "#" + (closestHeader?.id ?? "");
-    if (closestHeader && syncHistory) {
-      history.replaceState(null, "", hashedId);
-    }
-    const currentPath = normalizePath(window.location.pathname);
     tocHeaders.forEach((a) => {
       const rawLinkPath =
         a.pathname || new URL(a.href, window.location.origin).pathname;

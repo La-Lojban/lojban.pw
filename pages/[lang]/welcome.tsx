@@ -13,7 +13,7 @@ import {
   PageTocSidebar,
   type PageTocItem,
 } from "../../components/page-toc-sidebar";
-import { getPostBySlug, getAllPosts, Items } from "../../lib/api";
+import { getHeaderPosts, getPostBySlug, getAllPosts, Items } from "../../lib/api";
 import markdownToHtml from "../../lib/markdownToHtml";
 import { TPost } from "../../types/post";
 import { site_description, site_title, site_url } from "../../config/config";
@@ -23,7 +23,6 @@ import {
   articleJsonLd,
   breadcrumbItemsFromSlug,
   breadcrumbJsonLd,
-  defaultHreflangXDefault,
   organizationJsonLd,
   webSiteJsonLd,
 } from "../../lib/seo";
@@ -88,11 +87,6 @@ function WelcomePage({
     [langPosts]
   );
 
-  const hreflangXDefault = useMemo(
-    () => defaultHreflangXDefault(langPosts),
-    [langPosts]
-  );
-
   const jsonLd = useMemo(() => {
     const canonical = absoluteUrl(site_url, `/${post.slug.join("/")}/`)!;
     const headline = title_core ?? site_title;
@@ -120,7 +114,6 @@ function WelcomePage({
       meta={{
         ...retainStringValues(post, ["content", "fullPath"]),
         title,
-        "og:url": "/" + post.slug.join("/"),
       }}
       toc={post?.toc}
       path={router.asPath.replace(/#.*/, "")}
@@ -129,7 +122,6 @@ function WelcomePage({
       title={title}
       posts={posts}
       alternates={alternates}
-      hreflangXDefault={hreflangXDefault}
       jsonLd={jsonLd}
       loadKatex={hasMath}
     >
@@ -162,6 +154,8 @@ export async function getStaticProps({ params }: Params) {
     "hidden",
     "meta.title",
     "description",
+    "meta.description",
+    "robots",
     "meta.keywords",
     "meta.author",
     "meta.type",
@@ -212,7 +206,7 @@ export async function getStaticProps({ params }: Params) {
     },
     [] as { fullPath: string; language: string }[]
   );
-  const { text, toc, imgs, hasMath } = await markdownToHtml({
+  const { text, toc, imgs, hasMath, summary } = await markdownToHtml({
     content: (post.content as string) || "",
     fullPath: post.fullPath as string,
   });
@@ -225,7 +219,7 @@ export async function getStaticProps({ params }: Params) {
       i.slug.length > 2
   );
 
-  const siblingPosts = allPosts.filter((i) => i.slug[0] === params.lang);
+  const siblingPosts = getHeaderPosts(allPosts, params.lang);
   return {
     props: {
       params,
@@ -235,6 +229,7 @@ export async function getStaticProps({ params }: Params) {
       currentLanguage: currentLanguage ?? "en",
       post: {
         ...post,
+        ...(summary && !post.description ? { description: summary } : {}),
         content: text,
         toc,
         imgs,

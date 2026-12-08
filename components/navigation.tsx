@@ -43,7 +43,7 @@ const tw = {
 // -----------------------------------------------------------------------------
 function NavFirstSiblingLink({ slugPath }: { slugPath: string }) {
   return (
-    <Link href={"/" + slugPath} className={tw.firstLink}>
+    <Link prefetch={false} href={"/" + slugPath} className={tw.firstLink}>
       <ChevronDoubleLeftIcon className={tw.iconMd} aria-hidden />
     </Link>
   );
@@ -51,7 +51,7 @@ function NavFirstSiblingLink({ slugPath }: { slugPath: string }) {
 
 function NavPrevLink({ href }: { href: string }) {
   return (
-    <Link href={href} className={tw.pageLink}>
+    <Link prefetch={false} href={href} className={tw.pageLink}>
       <ArrowLeftIcon className={tw.iconMd} aria-hidden />
     </Link>
   );
@@ -59,7 +59,7 @@ function NavPrevLink({ href }: { href: string }) {
 
 function NavNextLink({ href }: { href: string }) {
   return (
-    <Link href={href} className={tw.pageLinkNext}>
+    <Link prefetch={false} href={href} className={tw.pageLinkNext}>
       <ArrowRightIcon className={tw.iconMd} aria-hidden />
     </Link>
   );

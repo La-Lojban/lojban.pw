@@ -83,8 +83,8 @@ export const transformers: {selector: string; fn?: any; wrapper?:string; idCount
 			button.setAttribute("aria-label", "Play pronunciation");
 			button.innerHTML = "";
 			button.setAttribute(
-				"onclick",
-				`(function (){var s=new Audio('/assets/sance/lerfu/${slug}.ogg');s.play()})()`
+				"data-audio-src",
+				`/assets/sance/lerfu/${slug}.ogg`
 			);
 
 			element.insertAdjacentHTML("afterend", button.outerHTML);

@@ -2,14 +2,14 @@
  * Korpora texts: one shared template; body comes from CSV or TSV in `data/assets/korpora-tsv/`
  * and optional `data/assets/korpora-tsv/<slug>.md` preamble.
  */
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import ErrorPage from "next/error";
 import { useRouter } from "next/router";
 import PostBody from "../../../components/post-body";
 import Layout from "../../../components/layout";
 import type { LanguageOption } from "../../../components/header";
 import { PageTocSidebar } from "../../../components/page-toc-sidebar";
-import { getAllPosts, Items } from "../../../lib/api";
+import { getHeaderPosts, getStaticPostCatalog, Items } from "../../../lib/api";
 import markdownToHtml from "../../../lib/markdownToHtml";
 import {
   loadProcessedCorpus,
@@ -35,9 +35,7 @@ import { retainStringValues } from "../../../lib/utils";
 import {
   absoluteUrl,
   articleJsonLd,
-  breadcrumbItemsFromSlug,
   breadcrumbJsonLd,
-  defaultHreflangXDefault,
   organizationJsonLd,
   webSiteJsonLd,
 } from "../../../lib/seo";
@@ -52,19 +50,21 @@ type PageParams = { lang: string; korporaSlug: string };
 
 export default function KorporaTextPage({
   post,
-  posts,
   languageOptions,
   siblingPosts,
   reader,
   currentLanguage,
+  canonicalPath,
+  indexBreadcrumb,
   hasMath,
 }: {
   post: TPost;
-  posts: Items[];
   languageOptions: LanguageOption[];
   siblingPosts: Items[];
   reader: ReturnType<typeof buildKorporaReader>;
   currentLanguage: string;
+  canonicalPath: string;
+  indexBreadcrumb: { name: string; url: string };
   hasMath?: boolean;
 }) {
   const router = useRouter();
@@ -82,37 +82,23 @@ export default function KorporaTextPage({
   );
   const hasToc = toc_list.length > 5;
 
-  const [state, setState] = useState<{
-    galleryShown: boolean;
-    currentImgUrl: string | null;
-  }>({ galleryShown: false, currentImgUrl: null });
-
   const title_core = post["meta.title"] ?? post.title;
   const title = useMemo(
     () => `${title_core} | ${site_title}`,
     [title_core]
   );
 
-  const langPosts = posts as unknown as { fullPath: string; language: string }[];
-
-  const alternates = useMemo(
-    () =>
-      langPosts.map((p) => ({
-        hreflang: p.language,
-        href: absoluteUrl(site_url, `/${p.fullPath}/`)!,
-      })),
-    [langPosts]
-  );
-
-  const hreflangXDefault = useMemo(
-    () => defaultHreflangXDefault(langPosts),
-    [langPosts]
-  );
+  const translations = languageOptions.some(({ language }) => language === currentLanguage)
+    ? languageOptions
+    : [];
+  const alternates = translations.map(({ language, fullPath }) => ({
+    hreflang: language,
+    href: absoluteUrl(site_url, `/${fullPath}/`)!,
+  }));
 
   const jsonLd = useMemo(() => {
-    const canonical = absoluteUrl(site_url, `/${post.slug.join("/")}/`)!;
-    const crumbs = breadcrumbItemsFromSlug(post.slug, site_url, title_core);
-    const bc = breadcrumbJsonLd(crumbs);
+    const canonical = absoluteUrl(site_url, canonicalPath)!;
+    const bc = breadcrumbJsonLd([indexBreadcrumb, { name: title_core, url: canonical }]);
     return [
       webSiteJsonLd({
         name: site_title,
@@ -128,35 +114,31 @@ export default function KorporaTextPage({
       }),
       ...(bc ? [bc] : []),
     ];
-  }, [post, title_core]);
+  }, [canonicalPath, indexBreadcrumb, post, title_core]);
 
   return (
     <Layout
       meta={{
         ...retainStringValues(post, ["content", "fullPath"]),
         title,
-        "og:url": "/" + post.slug.join("/"),
         "og:type": "article",
       }}
       toc={post?.toc}
       path={pathBase}
       allPosts={siblingPosts}
       currentLanguage={currentLanguage}
-      posts={posts}
+      canonicalPath={canonicalPath}
       languageOptions={languageOptions}
       post={post}
       siteSection={siteSection}
       title={title}
       alternates={alternates}
-      hreflangXDefault={hreflangXDefault}
       jsonLd={jsonLd}
       loadKatex={hasMath}
     >
       <div className={tw.shell}>
         <PostBody
           post={{ ...post, title: title_core }}
-          state={state}
-          setState={setState}
           hasToc={hasToc}
           siteSection={siteSection}
           suppressPdfLink={false}
@@ -228,54 +210,35 @@ export async function getStaticProps({
     ...(coverImage ? { "og:image": coverImage } : {}),
   };
 
-  const fields = ["slug", "hidden", "title", "directory", "coverImage", "icon"];
-  let allPosts = await getAllPosts({
-    fields,
-    showHidden: true,
-    folder: "",
-    ignoreTitles: true,
-  });
+  const allPosts = await getStaticPostCatalog();
 
-  const fullSlug = `${params.lang}/texts/${params.korporaSlug}`;
   const shortSlug = `texts/${params.korporaSlug}`;
   const languageOptions = getCorpusTranslationLanguages(data).map((language) => ({
     language,
     fullPath: `${language}/${shortSlug}`,
   }));
-  const currentLanguage = params.lang;
-  const posts = allPosts.reduce(
-    (acc, { slug }) => {
-      const fullPath = slug.join("/");
-      const shortPath = slug.slice(1).join("/");
-      const language = slug[0];
-      if (fullSlug === shortPath) {
-        acc.push({ fullPath, language });
-      } else if (shortSlug === fullPath) {
-        acc.push({ fullPath, language: "en" });
-      } else if (shortSlug === shortPath && currentLanguage !== language) {
-        acc.push({ fullPath, language });
-      }
-      return acc;
-    },
-    [{ fullPath: fullSlug, language: params.lang }] as {
-      fullPath: string;
-      language: string;
-    }[]
-  );
-
-  allPosts = allPosts.filter(
-    (p) => !fields.includes("title") || typeof p.title !== "undefined"
-  );
-  const siblingPosts = allPosts.filter((i) => i.slug[0] === params.lang);
+  const languages = languageOptions.map(({ language }) => language);
+  const preferred = languages.includes(params.lang)
+    ? params.lang
+    : languages.includes("en") ? "en" : languages[0] ?? "en";
+  const textIndexes = allPosts.filter(({ slug }) => slug.length === 2 && slug[1] === "texts");
+  const index = textIndexes.find(({ slug }) => slug[0] === params.lang)
+    ?? textIndexes.find(({ slug }) => slug[0] === "en");
+  const indexBreadcrumb = {
+    name: typeof index?.title === "string" ? index.title : "Texts",
+    url: absoluteUrl(site_url, `/${index?.slug.join("/") ?? "en/texts"}/`)!,
+  };
+  const siblingPosts = getHeaderPosts(allPosts, params.lang);
 
   return {
     props: {
       post,
-      posts,
       languageOptions,
       siblingPosts,
       reader,
       currentLanguage: params.lang,
+      canonicalPath: `/${preferred}/${shortSlug}/`,
+      indexBreadcrumb,
       hasMath,
     },
   };

@@ -99,16 +99,15 @@ export const transformers: {
   {
     selector: ".guibutton",
     fn: (element: HTMLElement) => {
-      function encodeValsiForWeb(v: string) {
-        return encodeURIComponent(v).replace(/'/g, "\\'").trim();
-      }
-      const slug = encodeValsiForWeb(element.childNodes[0].innerText);
+      const slug = encodeURIComponent(element.childNodes[0].innerText.trim());
       const button = document.createElement("button");
       button.className = "tutci print:hidden";
+      button.setAttribute("type", "button");
+      button.setAttribute("aria-label", "Play pronunciation");
       button.innerHTML = "▶";
       button.setAttribute(
-        "onclick",
-        `(function (){var s=new Audio('https://la-lojban.github.io/sutysisku/sance/lerfu/${slug}.ogg');s.play()})()`
+        "data-audio-src",
+        `https://la-lojban.github.io/sutysisku/sance/lerfu/${slug}.ogg`
       );
 
       element.insertAdjacentHTML("afterend", button.outerHTML);

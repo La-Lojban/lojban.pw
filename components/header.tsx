@@ -54,9 +54,9 @@ const tw = {
   desktopNav: "ml-5 hidden min-w-0 items-center gap-3 sm:flex",
   langSelectDesktop:
     "outline-none py-1 h-8 flex-shrink-0 text-gray-100 text-base leading-none pl-2 rounded shadow-md focus:outline-none flex items-center active:transform active:translate-y-px transition-all duration-150 hover:shadow-lg hover:scale-105 cursor-pointer",
-  navLinkWrap: "mt-auto hidden min-w-0 hover:no-underline",
+  navLinkWrap: "mt-auto hidden min-w-0 hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white",
   navBtn:
-    "h-8 flex-shrink-0 text-gray-100 text-base leading-none px-4 rounded shadow-md focus:outline-none flex w-full items-center relative overflow-hidden active:transform active:translate-y-px transition-all duration-150 hover:shadow-lg hover:scale-105 hover:-translate-y-0.5",
+    "h-8 text-gray-100 text-base leading-none px-4 rounded shadow-md items-center relative overflow-hidden active:transform active:translate-y-px transition-all duration-150 hover:shadow-lg hover:scale-105 hover:-translate-y-0.5",
   navBtnIconWrap:
     "absolute flex items-center justify-center text-xl opacity-80 left-1 top-1 bottom-1",
   navBtnLabel: "truncate py-1 relative z-10 pl-4",
@@ -79,11 +79,11 @@ const tw = {
 } as const;
 
 const desktopLinkVisibility = [
-  "sm:block",
-  "sm:block",
-  "md:block",
-  "min-[850px]:block",
-  "lg:block",
+  "sm:flex",
+  "sm:flex",
+  "md:flex",
+  "min-[850px]:flex",
+  "lg:flex",
 ];
 const menuLinkVisibility = [
   "sm:hidden",
@@ -96,10 +96,10 @@ const menuLinkVisibility = [
 // -----------------------------------------------------------------------------
 // MARKUP
 // -----------------------------------------------------------------------------
-function LogoLink({ currentLanguage }: { currentLanguage: string }) {
+function LogoLink({ href }: { href: string }) {
   return (
     <div className={tw.logoWrap}>
-      <Link href={`/${currentLanguage}/welcome`} className={tw.logoLink}>
+      <Link href={href} prefetch={false} className={tw.logoLink}>
         <img
           className={tw.logoImg}
           src="/assets/pixra/ralju/ralju_lanci.svg"
@@ -189,7 +189,7 @@ function DesktopNavButton({
   displayClass: string;
   getColor: (c: string) => string;
 }) {
-  const href = item.foundTitle ? (item.foundTitle.url as string) : item.url;
+  const href = item.foundTitle ? (item.foundTitle.url as string) : `/en${item.url}`;
   const label = item.foundTitle ? (item.foundTitle.name as string) : item.name;
   const rawIcon = item.foundTitle?.icon;
   const icon =
@@ -198,14 +198,13 @@ function DesktopNavButton({
       : undefined;
 
   return (
-    <Link href={href} className={`${tw.navLinkWrap} ${displayClass}`}>
-      <button
-        type="button"
-        className={`${tw.navBtn} ${getColor("bg-deep-orange-300")} ${getColor("hover:bg-deep-orange-200")}`}
-      >
-        {icon ? <div className={tw.navBtnIconWrap}>{icon}</div> : null}
-        <span className={tw.navBtnLabel}>{label}</span>
-      </button>
+    <Link
+      href={href}
+      prefetch={false}
+      className={`${tw.navLinkWrap} ${tw.navBtn} ${displayClass} ${getColor("bg-deep-orange-300")} ${getColor("hover:bg-deep-orange-200")}`}
+    >
+      {icon ? <span className={tw.navBtnIconWrap} aria-hidden="true">{icon}</span> : null}
+      <span className={tw.navBtnLabel}>{label}</span>
     </Link>
   );
 }
@@ -221,7 +220,7 @@ function BurgerMenuLink({
   getColor: (c: string) => string;
   onNavigate: () => void;
 }) {
-  const href = item.foundTitle ? (item.foundTitle.url as string) : item.url;
+  const href = item.foundTitle ? (item.foundTitle.url as string) : `/en${item.url}`;
   const label = item.foundTitle ? (item.foundTitle.name as string) : item.name;
 
   return (
@@ -265,6 +264,7 @@ function TopbarTocSection({
             <Link
               href={item.url}
               key={item.url}
+              prefetch={false}
               onClick={() => {
                 closeXicon();
                 onNavigate();
@@ -340,23 +340,9 @@ export default function TopBar({
   const header_: EnrichedHeaderItem[] = useMemo(
     () =>
       header.map((item) => {
-        const foundTitle = allPosts
-          .reduce((acc, p) => {
-            const slug = "/" + p.slug.join("/");
-            const localizedUrl = `/${currentLanguage}` + item.url;
-            if ([item.url, localizedUrl].includes(slug)) {
-              acc.push({
-                slug: p.slug,
-                url: localizedUrl,
-                icon: p.icon ?? "",
-                name: p.title,
-                directory: p.slug[0],
-                coverImage: p.coverImage,
-              });
-            }
-            return acc;
-          }, [] as Items[])
-          .sort((a, b) => (a.directory === currentLanguage ? -1 : 0))[0];
+        const url = `/${currentLanguage}${item.url}`;
+        const post = allPosts.find(({ slug }) => `/${slug.join("/")}` === url);
+        const foundTitle = post ? { ...post, url, name: post.title } : undefined;
         return { ...item, foundTitle };
       }),
     [allPosts, currentLanguage],
@@ -386,6 +372,11 @@ export default function TopBar({
     [useDeepOrange],
   );
 
+  const homeSlug = `${currentLanguage}/welcome`;
+  const homePath = allPosts.some(({ slug }) => slug.join("/") === homeSlug)
+    ? `/${homeSlug}/`
+    : "/en/welcome/";
+
   const options = languageOptions ?? [
     { language: currentLanguage, fullPath: path },
     ...posts.flatMap(({ language, fullPath }) =>
@@ -408,7 +399,7 @@ export default function TopBar({
             <div className={tw.inner}>
               <div className={tw.bar}>
                 <div className={tw.leftCluster}>
-                  <LogoLink currentLanguage={currentLanguage} />
+                  <LogoLink href={homePath} />
 
                   <div className={tw.desktopNav}>
                     {options.length > 0 && (
@@ -423,7 +414,7 @@ export default function TopBar({
                     {header_.map((item, index) => (
                       <DesktopNavButton
                         displayClass={
-                          desktopLinkVisibility[index] ?? "lg:block"
+                          desktopLinkVisibility[index] ?? "lg:flex"
                         }
                         key={item.url}
                         item={item}

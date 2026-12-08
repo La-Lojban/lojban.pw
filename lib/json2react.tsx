@@ -61,7 +61,7 @@ function attribsToProps(attribs: Record<string, string>) {
 
 export function buildDOMFromJSONBasic(
   html: string,
-  { state, setState }: Partial<PostProps<any>>
+  { setState }: Partial<PostProps<any>>
 ): ReactElement {
   return parse(html, {
     replace: (domNode) => {
@@ -106,23 +106,16 @@ export function buildDOMFromJSONBasic(
           domToReactChildren(tag, domNode.children as unknown[] | undefined)
         );
         return el;
-      } else if (domNode instanceof Element && domNode.attribs?.onclick) {
-        const { onclick, ...props } = attribsToProps(domNode.attribs) as {
-          onclick?: string;
-          [key: string]: unknown;
-        };
-        const tag = domNode.name;
-        const el = React.createElement(
-          tag,
+      } else if (domNode instanceof Element && domNode.name === "button" && domNode.attribs["data-audio-src"]) {
+        const src = domNode.attribs["data-audio-src"];
+        return React.createElement(
+          "button",
           {
-            ...props,
-            onClick: () => {
-              eval(domNode.attribs.onclick);
-            },
+            ...attribsToProps(domNode.attribs),
+            onClick: () => { void new Audio(src).play().catch(console.warn); },
           },
-          domToReactChildren(tag, domNode.children as unknown[] | undefined)
+          domToReactChildren("button", domNode.children),
         );
-        return el;
       } else if (
         domNode instanceof Element &&
         domNode.attribs &&

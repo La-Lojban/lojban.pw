@@ -226,8 +226,13 @@ export default async function markdownToHtml({
   });
   mdPhase("img decoding/loading attrs");
 
+  const firstParagraph = root.querySelector("p")?.textContent.replace(/\s+/g, " ").trim();
+  const summary = firstParagraph && firstParagraph.length > 160
+    ? firstParagraph.slice(0, 157).replace(/\s+\S*$/, "") + "…"
+    : firstParagraph;
+
   const html = root.outerHTML;
   const hasMath = html.includes("katex");
 
-  return { toc, text: html, imgs, hasMath };
+  return { toc, text: html, imgs, hasMath, summary };
 }

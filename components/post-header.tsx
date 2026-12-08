@@ -86,7 +86,7 @@ function PostHeader({ post, siteSection, suppressPdfLink, printHideTitle, compac
 
   if (compact) {
     return (
-      <header className="korpora__heading mb-2 flex flex-wrap items-baseline gap-x-3">
+      <header className="korpora__heading mb-2 md:flex md:flex-wrap md:items-baseline md:gap-x-3">
         <h1 className="!my-0 text-3xl font-semibold leading-tight tracking-tight text-brown-900 md:text-4xl">
           {title}
         </h1>

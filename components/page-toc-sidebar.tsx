@@ -32,6 +32,7 @@ export function PageTocSidebar({ items }: { items: PageTocItem[] }) {
           <Link
             href={item.url}
             key={item.url}
+            prefetch={false}
             className={`${tw.link} lme-ml-${(item.depth - 2) * 2}`}
           >
             {item.name}

@@ -7,14 +7,13 @@
 import { useMemo } from "react";
 import AllStories from "../../components/all-stories";
 import Layout from "../../components/layout";
-import { Items, getAllPosts } from "../../lib/api";
+import { Items, getAllPosts, getHeaderPosts } from "../../lib/api";
 import { TPost } from "../../types/post";
 import { GetStaticPropsContext } from "next";
 import markdownToHtml from "../../lib/markdownToHtml";
 import { site_description, site_title, site_url } from "../../config/config";
 import {
   absoluteUrl,
-  defaultHreflangXDefault,
   organizationJsonLd,
   webSiteJsonLd,
 } from "../../lib/seo";
@@ -59,7 +58,7 @@ function ListIndexContent({
 // SCRIPT
 // -----------------------------------------------------------------------------
 type Props = {
-  siblingPosts: TPost[];
+  siblingPosts: Items[];
   contentPosts: TPost[];
   indexPost: TPost;
   posts: Items[];
@@ -86,11 +85,6 @@ function ListPage({
     [langPosts]
   );
 
-  const hreflangXDefault = useMemo(
-    () => defaultHreflangXDefault(langPosts),
-    [langPosts]
-  );
-
   const jsonLd = useMemo(
     () => [
       webSiteJsonLd({
@@ -107,14 +101,12 @@ function ListPage({
     <Layout
       meta={{
         title: indexPost.title,
-        "og:url": "/" + indexPost.slug.join("/"),
       }}
-      allPosts={siblingPosts as unknown as Items[]}
+      allPosts={siblingPosts}
       currentLanguage={params.lang}
       title={indexPost.title}
       posts={posts}
       alternates={alternates}
-      hreflangXDefault={hreflangXDefault}
       jsonLd={jsonLd}
       useArticleShell={false}
       loadKatex={hasMath}
@@ -152,6 +144,8 @@ export const getStaticProps = async ({
       "content",
       "meta.title",
       "description",
+      "meta.description",
+      "robots",
       "meta.keywords",
       "meta.author",
       "meta.type",
@@ -171,7 +165,7 @@ export const getStaticProps = async ({
     )[0],
   };
 
-  const { text, hasMath } = await markdownToHtml({
+  const { text, hasMath, summary } = await markdownToHtml({
     content: (indexPost.content as string) || "",
     fullPath: indexPost.fullPath as string,
   });
@@ -186,7 +180,7 @@ export const getStaticProps = async ({
       (i) =>
         !i.hidden &&
         i.slug[0] !== params.lang &&
-        i.slug[1] === "texts" &&
+        i.slug[1] === "list" &&
         i.slug.length === 2
     )
     .map(({ slug }) => {
@@ -196,13 +190,17 @@ export const getStaticProps = async ({
   const contentPosts = allPosts.filter(
     (i) => !i.hidden && !(i.slug[1] === "list" && i.slug.length === 2)
   );
-  const siblingPosts = allPosts.filter((i) => i.slug[0] === params.lang);
+  const siblingPosts = getHeaderPosts(allPosts, params.lang);
   return {
     props: {
       posts,
       contentPosts,
       siblingPosts,
-      indexPost: { ...indexPost, content: text },
+      indexPost: {
+        ...indexPost,
+        ...(summary && !indexPost.description ? { description: summary } : {}),
+        content: text,
+      },
       params,
       hasMath,
     },

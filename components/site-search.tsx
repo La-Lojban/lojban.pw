@@ -94,27 +94,11 @@ export function SiteSearch({
   }, [getWorker]);
 
   useEffect(() => {
-    let cancelScheduledLoad: (() => void) | undefined;
-    const schedule = () => {
-      if (typeof window.requestIdleCallback === "function") {
-        const idle = window.requestIdleCallback(preload, { timeout: 1500 });
-        cancelScheduledLoad = () => window.cancelIdleCallback(idle);
-      } else {
-        const timer = window.setTimeout(preload, 250);
-        cancelScheduledLoad = () => window.clearTimeout(timer);
-      }
-    };
-
-    if (document.readyState === "complete") schedule();
-    else window.addEventListener("load", schedule, { once: true });
-
     return () => {
-      window.removeEventListener("load", schedule);
-      cancelScheduledLoad?.();
       worker.current?.terminate();
       worker.current = null;
     };
-  }, [preload]);
+  }, []);
 
   useEffect(() => {
     if (!open || !searchQuery) return;
