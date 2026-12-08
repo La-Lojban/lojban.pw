@@ -107,9 +107,9 @@
 1,106,,12,"Yksin päivät valkeavat,",,Дни идут поодиночке,runo_only,ordinal_candidate,.i pa donri co'a temci,One day begins to pass.,?-^-?-^-,MATCH
 1,107,,12,"Yksin syntyi Wäinämöinen,",,"Был один и Вяйнямёйнен,",runo_only,ordinal_candidate,.i la .VAInamoinen. po'o,Väinämöinen alone,?-^---^-,MATCH
 1,108,,12,Ilmestyi iki-runoja,,Вековечный песнопевец,runo_only,ordinal_candidate,jbena gi'e vitno sanga,was born and sang forever.,^-^-^-^-,MATCH
-1,109,,12,"Kapehesta kantajasta,",,"Девой выношен прекрасной,",runo_only,ordinal_candidate,.i la .ILmatars. se jbena,Ilmatar was the one who gave birth,?-^---^-,MATCH
+1,109,,12,"Kapehesta kantajasta,",,"Девой выношен прекрасной,",runo_only,ordinal_candidate,.i la .ILmatar. se jbena,Ilmatar was the one who gave birth,?-^---^-,MATCH
 1,110,110,12,Ilmattaresta emosta.,,Он от Ильматар родился.,runo_only,ordinal_candidate,fe la .VAInamoinen. pu zu,to Väinämöinen long ago.,?-^---^-,MATCH
-1,111,,13,"Olipa impi ilman tyttö,",,"Дочь воздушного пространства,",runo_only,ordinal_candidate,.i la .ILmatars. pu nixli,Ilmatar was a maiden,?-^---^-,MATCH
+1,111,,13,"Olipa impi ilman tyttö,",,"Дочь воздушного пространства,",runo_only,ordinal_candidate,.i la .ILmatar. pu nixli,Ilmatar was a maiden,?-^---^-,MATCH
 1,112,,13,"Kave Luonnotar korea,",,"Стройное дитя творенья,",runo_only,ordinal_candidate,gi'e ze'u melvartixnu,and long remained the beautiful daughter of the air.,?-^---^-,MATCH
 1,113,,13,"Piti viikoista pyhyyttä,",,"Долго девой оставалась,",runo_only,ordinal_candidate,gi'e ze'u stali curve,She long remained untouched,?-^-^-^-,MATCH
 1,114,,13,"Iän kaiken impeyttä,",,Долгий век жила в девицах,runo_only,ordinal_candidate,gi'e nu'o carmi prami,"and was never with a lover,",?-^-^-^-,MATCH
@@ -130,7 +130,7 @@
 1,129,,15,"Meren kuohuille kohotti,",,"Замутилось море пеной,",runo_only,ordinal_candidate,.i se ri'a bo fomdirce,"As a result, foam came",?-^-?-^-,MATCH
 1,130,130,15,Lainehille laikahutti.,,Поднялись высоко волны.,runo_only,ordinal_candidate,fa le xamsi .i bonzenba,"from the sea, and the waves rose.",?-^-?-^-,MATCH
 1,131,,16,"Tuuli neittä tuuitteli,",,"Ветром деву закачало,",runo_only,ordinal_candidate,.i le brife pu slicatke,The wind rocked,?-^-?-^-,MATCH
-1,132,,16,"Aalto impeä ajeli,",,"Било волнами девицу,",runo_only,ordinal_candidate,fe la .ILmatars. .i je fe,"Ilmatar, and",?-^---^-,MATCH
+1,132,,16,"Aalto impeä ajeli,",,"Било волнами девицу,",runo_only,ordinal_candidate,fe la .ILmatar. .i je fe,"Ilmatar, and",?-^---^-,MATCH
 1,133,,16,"Ympäri selän sinisen,",,"Закачало в синем море,",runo_only,ordinal_candidate,ri ca bevri fa le boxna,the waves carried her,?-^-?-^-,MATCH
 1,134,,16,Lakkipäien lainehien;,,На волнах с вершиной белой.,runo_only,ordinal_candidate,fu le blanu je fomboxna,"over the blue, foaming waves.",?-^-?-^-,MATCH
 1,135,,16,"Tuuli tuuli kohtuiseksi,",,"Ветер плод надул девице,",runo_only,ordinal_candidate,.i le brife co'i rorci,The wind begot,?-^-?-^-,MATCH
@@ -342,7 +342,7 @@
 1,341,,47,"Se oli synty Wäinämöisen,",,"Так родился Вяйнямёйнен,",runo_only,ordinal_candidate,.i la .VAInamoinen. po'u,"Väinämöinen, namely",?-^---^-,MATCH
 1,342,,47,Rotu rohkean runojan,,Племени певцов удалых,runo_only,ordinal_candidate,le pa virnu vitno sanga,"the brave, everlasting singer,",?-^-^-^-,MATCH
 1,343,,47,"Kapehesta kantajasta,",,"Знаменитый прародитель,",runo_only,ordinal_candidate,co'i jbena .i se jbena,was born. The one who gave birth was,?-^-?-^-,MATCH
-1,344,,47,Ilmattaresta emosta.,,Девой Ильматар рожденный.,runo_only,ordinal_candidate,fa la .ILmatars. noi mamta,"Ilmatar, his mother.",?-^---^-,MATCH
+1,344,,47,Ilmattaresta emosta.,,Девой Ильматар рожденный.,runo_only,ordinal_candidate,fa la .ILmatar. noi mamta,"Ilmatar, his mother.",?-^---^-,MATCH
 2,1,,1,Nousi siitä Wäinämöinen,"Then did Väinämöinen, rising,","Вот поднялся Вяйнямёйнен,",ordinal_candidate,ordinal_candidate,,,,
 2,2,,1,"Jalan kahen kankahalle,",Set his feet upon the surface,"Стал ногами на прибрежье,",ordinal_candidate,ordinal_candidate,,,,
 2,3,,1,"Saarehen selällisehen,","Of a sea-encircled island,","На омытый морем остров,",ordinal_candidate,ordinal_candidate,,,,

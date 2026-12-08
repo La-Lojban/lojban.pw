@@ -1,15 +1,15 @@
 sentence_id	verses	attribution	english	lojban
 kalevala-1.62-63.1	1.62–63	narrator	Muurikki was a black cow.	la .murIkin. cu xekri bakni
 kalevala-1.64.1	1.64	narrator	Kimmo was a dappled cow.	la .KImon. cu sorska bakni
-kalevala-1.107-110.1	1.107–110	narrator	Väinämöinen was born to Ilmatar.	la .VAInamoinen. jbena la .ILmatars.
-kalevala-1.111.1	1.111	narrator	Ilmatar was a maiden.	la .ILmatars. pu nixli
-kalevala-1.131-132.1	1.131–132	narrator	The wind rocked Ilmatar.	le brife cu slicatke la .ILmatars.
-kalevala-1.132-134.1	1.132–134	narrator	The waves carried Ilmatar.	le boxna cu bevri la .ILmatars.
+kalevala-1.107-110.1	1.107–110	narrator	Väinämöinen was born to Ilmatar.	la .VAInamoinen. jbena la .ILmatar.
+kalevala-1.111.1	1.111	narrator	Ilmatar was a maiden.	la .ILmatar. pu nixli
+kalevala-1.131-132.1	1.131–132	narrator	The wind rocked Ilmatar.	le brife cu slicatke la .ILmatar.
+kalevala-1.132-134.1	1.132–134	narrator	The waves carried Ilmatar.	le boxna cu bevri la .ILmatar.
 kalevala-1.178-180.1	1.178–180	narrator	The duck flew.	le datka cu vofli
 kalevala-1.181.1	1.181	narrator	The duck looked for a nest site.	le datka cu sisku le ka cpizda
 kalevala-1.185-188.1	1.185–188	narrator	The duck found no poor site where she could build a nest.	le datka cu penmi no xlali stuzi be le nu le datka ba zbasu le cpizda
-kalevala-1.203.1	1.203	narrator	The duck saw Ilmatar’s knee.	le datka cu viska le cidni be la .ILmatars.
-kalevala-1.208.1	1.208	narrator	The duck settled on the knee.	le datka cu zutse le cidni be la .ILmatars.
+kalevala-1.203.1	1.203	narrator	The duck saw Ilmatar’s knee.	le datka cu viska le cidni be la .ILmatar.
+kalevala-1.208.1	1.208	narrator	The duck settled on the knee.	le datka cu zutse le cidni be la .ILmatar.
 kalevala-1.209.1	1.209	narrator	The duck built a nest.	le datka cu zbasu le cpizda
 kalevala-1.211-212.1	1.211–212	narrator	The six eggs were gold.	le xa sovda cu solji
 kalevala-1.212.1	1.212	narrator	The seventh egg was iron.	le ze moi sovda cu tirse
@@ -17,4 +17,4 @@ kalevala-1.233-234.1	1.233–234	narrator	The lower part of the egg became land.
 kalevala-1.235-236.1	1.235–236	narrator	The upper part of the egg became the sky.	le gapru pagbu be le sovda cu binxo le tsani
 kalevala-1.237-238.1	1.237–238	narrator	The yellow upper piece became the sun.	le pelxu gapru pagbu be le sovda cu binxo le solri
 kalevala-1.239-240.1	1.239–240	narrator	The white upper piece became the moon.	le blabi gapru pagbu be le sovda cu binxo le lunra
-kalevala-1.341-344.1	1.341–344	narrator	Ilmatar was Väinämöinen’s mother.	la .ILmatars. mamta la .VAInamoinen.
+kalevala-1.341-344.1	1.341–344	narrator	Ilmatar was Väinämöinen’s mother.	la .ILmatar. mamta la .VAInamoinen.
