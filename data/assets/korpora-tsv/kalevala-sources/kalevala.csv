@@ -178,9 +178,9 @@
 1,177,,23,"Kului aikoa vähäisen,",,"Мало времени проходит,",runo_only,ordinal_candidate,li'u .i le tortei co'i,A short while,?-^-^-^-,MATCH
 1,178,,23,"Pirahteli pikkaraisen,",,Протекло едва мгновенье,runo_only,ordinal_candidate,temci .i ba zi fa le pa,passed. Soon afterward a,^-^-?-^-,MATCH
 1,179,,23,"Tuli sotka suora lintu,",,"Вот летит красотка утка,",runo_only,ordinal_candidate,melbi datka co'i klama,beautiful duck arrived.,^-^-?-^-,MATCH
-1,180,180,23,"Lenteä lekuttelevi,",,"Воздух крыльями колышет,",runo_only,ordinal_candidate,.i pu ca'o vofli gi'e,The duck kept flying and,?-^-^-^-,MATCH
-1,181,,23,"Etsien pesän sioa ,",,"Для гнезда местечка ищет,",runo_only,ordinal_candidate,sisku lo ka cpizda kei .i,looked for a nest site.,^-^-^-^-,MATCH
-1,182,,23,Asunmaata arvaellen.,,Ищет места для жилища.,runo_only,ordinal_candidate,pensi .i pu klama le pa,considered where to settle. She went,^-^-^-^-,MATCH
+1,180,180,23,"Lenteä lekuttelevi,",,"Воздух крыльями колышет,",runo_only,ordinal_candidate,.i ra ca'o vofli gi'e,The duck kept flying and,?-^-^-^-,MATCH
+1,181,,23,"Etsien pesän sioa ,",,"Для гнезда местечка ищет,",runo_only,ordinal_candidate,sisku lo ka cpizda .i ra,looked for a nest site. She,^-^-^-^-,MATCH
+1,182,,23,Asunmaata arvaellen.,,Ищет места для жилища.,runo_only,ordinal_candidate,pensi .i ra klama le pa,considered where to settle. She went,^-^-^-^-,MATCH
 1,183,,24,"Lenti iät, lenti lännet,",,"Мчится к западу, к востоку,",runo_only,ordinal_candidate,stuna .e le stici .e bo,"east and west,",^-^-^-^-,MATCH
 1,184,,24,"Lenti luotehet, etelät.",,"Мчится к югу и на север,",runo_only,ordinal_candidate,le berstici .e le snanu,northwest and south.,?-^-?-^-,MATCH
 1,185,,24,"Ei löyä tiloa tuota,",,"Но найти не может места,",runo_only,ordinal_candidate,.i .ue penmi fa le datka,The duck could not find,?-^-?-^-,MATCH
@@ -195,7 +195,7 @@
 1,194,,25,"Aalto vie asuinsiani.""",,Унесут жилище волны».,runo_only,ordinal_candidate,ko'a co'i catke fa le,the wind will push it,?-^-^-^-,MATCH
 1,195,,26,"Niin silloin veen emonen,",,"Мать воды то слово слышит,",runo_only,ordinal_candidate,brife gi'a bevri fa le,or the waves will carry it,^-^-^-^-,MATCH
 1,196,,26,"Veen emonen, ilman impi,",,"Ильматар, творенья дева,",runo_only,ordinal_candidate,boxna li'u .i fa le pa,away.” Then the,^-^-?-^-,MATCH
-1,197,,26,"Nosti polvea merestä,",,"Подняла из волн колено,",runo_only,ordinal_candidate,djacymamta je varnixli,"mother of the waters, the maiden of the air,",--^-?-^-,MATCH
+1,197,,26,"Nosti polvea merestä,",,"Подняла из волн колено,",runo_only,ordinal_candidate,ke jacmamta je varnixli,"mother of the waters, the maiden of the air,",?-^-?-^-,MATCH
 1,198,,26,Lapaluuta lainehesta,,"Подняла плечо из моря,",runo_only,ordinal_candidate,ba zi lafti le pa cidni,"soon raised her knee,",?-^-?-^-,MATCH
 1,199,,26,"Sotkalle pesän siaksi,",,"Чтоб гнездо слепила утка,",runo_only,ordinal_candidate,jo'u le janbongu to'o,"together with her shoulder bone, from",?-^-^-^-,MATCH
 1,200,200,26,Asunmaaksi armahaksi.,,Приготовила жилище.,runo_only,ordinal_candidate,le pa xamsi te zu'e le,"the sea, so that",?-^-?-^-,MATCH
@@ -257,7 +257,7 @@
 1,256,,34,Kymmenentenä kesänä,,"На десятое уж лето,",runo_only,ordinal_candidate,le pa no moi crisa co'a,"in the tenth summer, she began",?-^-^-^-,MATCH
 1,257,,34,"Nosti päätänsä merestä,",,Подняла главу из моря,runo_only,ordinal_candidate,lafti le vi stedu to'o,to lift her head out of,^-^-^-^-,MATCH
 1,258,,34,"Kohottavi kokkoansa,",,"И чело из вод обширных,",runo_only,ordinal_candidate,le vi xamsi gi'e lafti,the sea and lifted,?-^-?-^-,MATCH
-1,259,,34,"Alkoi luoa luomiansa,",,"Начала творить творенья,",runo_only,ordinal_candidate,fe le mebri .i pu co'a,her brow. Then she began,?-^-?-^-,MATCH
+1,259,,34,"Alkoi luoa luomiansa,",,"Начала творить творенья,",runo_only,ordinal_candidate,fe le mebri .i je co'a,her brow. Then she began,?-^-?-^-,MATCH
 1,260,260,34,Saautella saamiansa,,Создавать созданья стала,runo_only,ordinal_candidate,zbasu gi'e troci le nu,making things and tried to,^-^-^-^-,MATCH
 1,261,,34,"Selvällä meren selällä,",,"На хребте прозрачном моря,",runo_only,ordinal_candidate,zbasu vi le ganra sefta,create on the broad surface,^-^-^-^-,MATCH
 1,262,,34,Ulapalla aukealla.,,На равнинах вод открытых.,runo_only,ordinal_candidate,be le ganra klina xamsi,"of the wide, clear sea.",?-^-^-^-,MATCH
