@@ -56,10 +56,10 @@
 1,55,,6,"Risukoista riipomia,",,"Их с кусточков отломил я,",runo_only,ordinal_candidate,gi'e lacpu fi le demspa,pulled them from brushwood,?-^-?-^-,MATCH
 1,56,,6,"Vesoista vetelemiä,",,"Их набрал себе на ветках,",runo_only,ordinal_candidate,gi'e lacpu fi le citspa,and drew them from young shoots.,?-^-?-^-,MATCH
 1,57,,6,"Päästä heinän hieromia,",,"Их собрал себе я в травах,",runo_only,ordinal_candidate,.i le xrula be le srasu,From a grass blossom,?-^-?-^-,MATCH
-1,58,,6,"Raitiolta ratkomia,",,"Их я поднял на дороге,",runo_only,ordinal_candidate,cu terlacpu .i lajlacpu,I pulled them. From the lane I pulled words,?-^-?-^-,MATCH
+1,58,,6,"Raitiolta ratkomia,",,"Их я поднял на дороге,",runo_only,ordinal_candidate,cu te lacpu .i lajlacpu,I pulled them. From the lane I pulled words,?-^-?-^-,MATCH
 1,59,,6,"Paimenessa käyessäni,",,"Пастухом бродя по тропкам,",runo_only,ordinal_candidate,ca le nu mi citno kurji,"when I was a young herder,",?-^-^-^-,MATCH
 1,60,60,6,"Lasna karjan laitumilla,",,"И на пастбищах мальчишкой,",runo_only,ordinal_candidate,vi le solji je bictitla,"on the golden, honey-sweet",?-^-?-^-,MATCH
-1,61,,6,"Metisillä mättähillä,",,"Где луга богаты медом,",runo_only,ordinal_candidate,cmana fe lei bakni .i fa,"hills, looking after the cattle.",^-^-^-^-,MATCH
+1,61,,6,"Metisillä mättähillä,",,"Где луга богаты медом,",runo_only,ordinal_candidate,cmana fe lei bakni .i je,"hills, looking after the cattle. And",^-^-^-^-,MATCH
 1,62,,6,"Kultaisilla kunnahilla,",,"Где поляны золотые,",runo_only,ordinal_candidate,la .murIkin. lidne gi'e,Muurikki led the way and,?-^-^-^-,MATCH
 1,63,,6,"Mustan Muurikin jälessä,",,Вслед за Мурикки-коровой,runo_only,ordinal_candidate,xekri bakni .i la .KImon.,was a black cow. Kimmo,^-^-?-^-,MATCH
 1,64,,6,Kimmon kirjavan keralla.,,И за пестрой идя Киммо.,runo_only,ordinal_candidate,sorska bakni gi'e kansa,was a dappled cow and kept me company.,^-^-?-^-,MATCH
@@ -142,7 +142,7 @@
 1,141,,17,"Eikä synny syntyminen,",,"А родов не наступало,",runo_only,ordinal_candidate,.i no cifnu ba'o jbena,No child came to birth.,?-^-?-^-,MATCH
 1,142,,17,Luovu luomatoin sikiö.,,Не зачатый — не рождался.,runo_only,ordinal_candidate,.i no tarbi ba'o cliva,No unborn child came forth.,?-^-?-^-,MATCH
 1,143,,18,"Vieri impi veen emona,",,"Мать воды, она металась",runo_only,ordinal_candidate,.i pu ca'o limkla le pa,The mother of the waters swam,?-^-^-^-,MATCH
-1,144,,18,"Uipi iät, uipi lännet,",,"То к востоку, то на запад,",runo_only,ordinal_candidate,stuna .e le stici ku .e,"east and west,",^-^-^-^-,MATCH
+1,144,,18,"Uipi iät, uipi lännet,",,"То к востоку, то на запад,",runo_only,ordinal_candidate,stuna .e le stici .e bo,"east and west,",^-^-^-^-,MATCH
 1,145,,18,"Uipi luotehet, etelät,",,"То на юг, а то на север",runo_only,ordinal_candidate,le berstici .e le snanu,"northwest and south,",?-^-?-^-,MATCH
 1,146,,18,"Uipi kaikki ilman rannat,",,"И ко всем небесным странам,",runo_only,ordinal_candidate,.i ca limna vi ro tankoi,and swam along every shore.,?-^-?-^-,MATCH
 1,147,,18,"Tuskissa tulisen synnyn,",,"Тяжко мучимая болью,",runo_only,ordinal_candidate,gi'e pu ze'u jbecortu,"For a long time she suffered the pains of birth,",?-^-?-^-,MATCH
@@ -183,8 +183,8 @@
 1,182,,23,Asunmaata arvaellen.,,Ищет места для жилища.,runo_only,ordinal_candidate,pensi .i pu klama le pa,considered where to settle. She went,^-^-^-^-,MATCH
 1,183,,24,"Lenti iät, lenti lännet,",,"Мчится к западу, к востоку,",runo_only,ordinal_candidate,stuna .e le stici .e bo,"east and west,",^-^-^-^-,MATCH
 1,184,,24,"Lenti luotehet, etelät.",,"Мчится к югу и на север,",runo_only,ordinal_candidate,le berstici .e le snanu,northwest and south.,?-^-?-^-,MATCH
-1,185,,24,"Ei löyä tiloa tuota,",,"Но найти не может места,",runo_only,ordinal_candidate,.i le datka na pu facki,The duck could not find,?-^-?-^-,MATCH
-1,186,,24,"Paikkoa pahintakana,",,"Ни малейшего местечка,",runo_only,ordinal_candidate,le du'u makau xlastuzi,even a poor place,?-^-?-^-,MATCH
+1,185,,24,"Ei löyä tiloa tuota,",,"Но найти не может места,",runo_only,ordinal_candidate,.i pu penmi fa le datka,The duck could not find,?-^-?-^-,MATCH
+1,186,,24,"Paikkoa pahintakana,",,"Ни малейшего местечка,",runo_only,ordinal_candidate,fe no ba'e xlali stuzi,even a poor place,?-^-^-^-,MATCH
 1,187,,24,"Kuhun laatisi pesänsä,",,Где бы свить гнездо сумела,runo_only,ordinal_candidate,be le nu ba zbasu le pa,where it might make a,?-^-^-^-,MATCH
 1,188,,24,Ottaisi olo-siansa.,,И жилище приготовить.,runo_only,ordinal_candidate,cpizda .e le pa zdadi'u,nest and a dwelling.,^-^-?-^-,MATCH
 1,189,,25,"Liitelevi, laatelevi,",,"Полетала, осмотрелась,",runo_only,ordinal_candidate,.i le datka ca'o vofli,"The duck kept fluttering,",?-^-?-^-,MATCH
