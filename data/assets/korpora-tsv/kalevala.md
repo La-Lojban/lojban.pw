@@ -13,6 +13,7 @@ coverImage: /assets/pixra/texts/kalevala/cover.jpg
     <p>Learner English follows the Lojban wording. The full corpus includes W. F. Kirby’s English and Leonid P. Belsky’s Russian where the verse alignment permits. The separate source-line file contains both translations in full.</p>
     <ul>
       <li><a href="/assets/korpora-tsv/kalevala-sources/kalevala.csv">Full corpus CSV (50 runos)</a></li>
+      <li><a href="/assets/korpora-tsv/kalevala-sources/runo-01-facts.tsv">Runo 1 support facts (TSV)</a></li>
       <li><a href="/assets/korpora-tsv/kalevala-sources/translation-lines.csv">English and Russian source lines</a></li>
       <li><a href="/assets/korpora-tsv/kalevala-sources/sources.csv">Edition and extraction details</a></li>
     </ul>

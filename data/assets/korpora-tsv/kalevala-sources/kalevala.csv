@@ -130,8 +130,8 @@
 1,129,,15,"Meren kuohuille kohotti,",,"Замутилось море пеной,",runo_only,ordinal_candidate,.i se ri'a bo fomdirce,"As a result, foam came",?-^-?-^-,MATCH
 1,130,130,15,Lainehille laikahutti.,,Поднялись высоко волны.,runo_only,ordinal_candidate,fa le xamsi .i bonzenba,"from the sea, and the waves rose.",?-^-?-^-,MATCH
 1,131,,16,"Tuuli neittä tuuitteli,",,"Ветром деву закачало,",runo_only,ordinal_candidate,.i le brife pu slicatke,The wind rocked,?-^-?-^-,MATCH
-1,132,,16,"Aalto impeä ajeli,",,"Било волнами девицу,",runo_only,ordinal_candidate,la .ilmAtars. .i le boxna,Ilmatar. The waves,?-^-?-^-,MATCH
-1,133,,16,"Ympäri selän sinisen,",,"Закачало в синем море,",runo_only,ordinal_candidate,ca'o bevri la .ilmAtars.,kept carrying Ilmatar,?-^-?-^-,MATCH
+1,132,,16,"Aalto impeä ajeli,",,"Било волнами девицу,",runo_only,ordinal_candidate,fe la .ILmatars. .i je fe,"Ilmatar, and",?-^---^-,MATCH
+1,133,,16,"Ympäri selän sinisen,",,"Закачало в синем море,",runo_only,ordinal_candidate,ri ca bevri fa le boxna,the waves carried her,?-^-?-^-,MATCH
 1,134,,16,Lakkipäien lainehien;,,На волнах с вершиной белой.,runo_only,ordinal_candidate,fu le blanu je fomboxna,"over the blue, foaming waves.",?-^-?-^-,MATCH
 1,135,,16,"Tuuli tuuli kohtuiseksi,",,"Ветер плод надул девице,",runo_only,ordinal_candidate,.i le brife co'i rorci,The wind begot,?-^-?-^-,MATCH
 1,136,,16,Meri paksuksi panevi.,,Полноту дало ей море.,runo_only,ordinal_candidate,le pa tarbi .i pu banro,the unborn child. The maiden,?-^-?-^-,MATCH
@@ -183,8 +183,8 @@
 1,182,,23,Asunmaata arvaellen.,,Ищет места для жилища.,runo_only,ordinal_candidate,pensi .i pu klama le pa,considered where to settle. She went,^-^-^-^-,MATCH
 1,183,,24,"Lenti iät, lenti lännet,",,"Мчится к западу, к востоку,",runo_only,ordinal_candidate,stuna .e le stici .e bo,"east and west,",^-^-^-^-,MATCH
 1,184,,24,"Lenti luotehet, etelät.",,"Мчится к югу и на север,",runo_only,ordinal_candidate,le berstici .e le snanu,northwest and south.,?-^-?-^-,MATCH
-1,185,,24,"Ei löyä tiloa tuota,",,"Но найти не может места,",runo_only,ordinal_candidate,.i pu penmi fa le datka,The duck could not find,?-^-?-^-,MATCH
-1,186,,24,"Paikkoa pahintakana,",,"Ни малейшего местечка,",runo_only,ordinal_candidate,fe no ba'e xlali stuzi,even a poor place,?-^-^-^-,MATCH
+1,185,,24,"Ei löyä tiloa tuota,",,"Но найти не может места,",runo_only,ordinal_candidate,.i .ue penmi fa le datka,The duck could not find,?-^-?-^-,MATCH
+1,186,,24,"Paikkoa pahintakana,",,"Ни малейшего местечка,",runo_only,ordinal_candidate,no mu'a nai xlali stuzi,even a poor place,?-^-^-^-,MATCH
 1,187,,24,"Kuhun laatisi pesänsä,",,Где бы свить гнездо сумела,runo_only,ordinal_candidate,be le nu ba zbasu le pa,where it might make a,?-^-^-^-,MATCH
 1,188,,24,Ottaisi olo-siansa.,,И жилище приготовить.,runo_only,ordinal_candidate,cpizda .e le pa zdadi'u,nest and a dwelling.,^-^-?-^-,MATCH
 1,189,,25,"Liitelevi, laatelevi,",,"Полетала, осмотрелась,",runo_only,ordinal_candidate,.i le datka ca'o vofli,"The duck kept fluttering,",?-^-?-^-,MATCH
@@ -341,8 +341,8 @@
 1,340,340,46,Tähtiä tähyämähän.,,Поглядеть на звезды неба.,runo_only,ordinal_candidate,le ze tarci .e le carmi,the Seven Stars and the bright ones.,?-^-?-^-,MATCH
 1,341,,47,"Se oli synty Wäinämöisen,",,"Так родился Вяйнямёйнен,",runo_only,ordinal_candidate,.i la .VAInamoinen. po'u,"Väinämöinen, namely",?-^---^-,MATCH
 1,342,,47,Rotu rohkean runojan,,Племени певцов удалых,runo_only,ordinal_candidate,le pa virnu vitno sanga,"the brave, everlasting singer,",?-^-^-^-,MATCH
-1,343,,47,"Kapehesta kantajasta,",,"Знаменитый прародитель,",runo_only,ordinal_candidate,co'i jbena fe le ri pa,was born of his,?-^-?-^-,MATCH
-1,344,,47,Ilmattaresta emosta.,,Девой Ильматар рожденный.,runo_only,ordinal_candidate,mamta po'u la .ilmAtars.,"mother, Ilmatar.",^-^-?-^-,MATCH
+1,343,,47,"Kapehesta kantajasta,",,"Знаменитый прародитель,",runo_only,ordinal_candidate,co'i jbena .i se jbena,was born. The one who gave birth was,?-^-?-^-,MATCH
+1,344,,47,Ilmattaresta emosta.,,Девой Ильматар рожденный.,runo_only,ordinal_candidate,fa la .ILmatars. noi mamta,"Ilmatar, his mother.",?-^---^-,MATCH
 2,1,,1,Nousi siitä Wäinämöinen,"Then did Väinämöinen, rising,","Вот поднялся Вяйнямёйнен,",ordinal_candidate,ordinal_candidate,,,,
 2,2,,1,"Jalan kahen kankahalle,",Set his feet upon the surface,"Стал ногами на прибрежье,",ordinal_candidate,ordinal_candidate,,,,
 2,3,,1,"Saarehen selällisehen,","Of a sea-encircled island,","На омытый морем остров,",ordinal_candidate,ordinal_candidate,,,,
