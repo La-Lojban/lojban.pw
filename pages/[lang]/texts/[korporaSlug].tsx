@@ -7,6 +7,7 @@ import ErrorPage from "next/error";
 import { useRouter } from "next/router";
 import PostBody from "../../../components/post-body";
 import Layout from "../../../components/layout";
+import type { LanguageOption } from "../../../components/header";
 import { PageTocSidebar } from "../../../components/page-toc-sidebar";
 import { getAllPosts, Items } from "../../../lib/api";
 import markdownToHtml from "../../../lib/markdownToHtml";
@@ -14,6 +15,7 @@ import {
   loadProcessedCorpus,
   buildKorporaReader,
   getCorpusPostFields,
+  getCorpusTranslationLanguages,
   langKeyFromShort,
   getPreambleMdPath,
   listKorporaBasenames,
@@ -51,6 +53,7 @@ type PageParams = { lang: string; korporaSlug: string };
 export default function KorporaTextPage({
   post,
   posts,
+  languageOptions,
   siblingPosts,
   reader,
   currentLanguage,
@@ -58,6 +61,7 @@ export default function KorporaTextPage({
 }: {
   post: TPost;
   posts: Items[];
+  languageOptions: LanguageOption[];
   siblingPosts: Items[];
   reader: ReturnType<typeof buildKorporaReader>;
   currentLanguage: string;
@@ -139,6 +143,7 @@ export default function KorporaTextPage({
       allPosts={siblingPosts}
       currentLanguage={currentLanguage}
       posts={posts}
+      languageOptions={languageOptions}
       post={post}
       siteSection={siteSection}
       title={title}
@@ -233,6 +238,10 @@ export async function getStaticProps({
 
   const fullSlug = `${params.lang}/texts/${params.korporaSlug}`;
   const shortSlug = `texts/${params.korporaSlug}`;
+  const languageOptions = getCorpusTranslationLanguages(data).map((language) => ({
+    language,
+    fullPath: `${language}/${shortSlug}`,
+  }));
   const currentLanguage = params.lang;
   const posts = allPosts.reduce(
     (acc, { slug }) => {
@@ -263,6 +272,7 @@ export async function getStaticProps({
     props: {
       post,
       posts,
+      languageOptions,
       siblingPosts,
       reader,
       currentLanguage: params.lang,

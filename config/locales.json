@@ -15,6 +15,7 @@
         "lojbo": {
             "native": "lojbo",
             "short": "jbo",
+            "corpusAliases": ["Lojban"],
             "currentPageContents": "tcila le papri",
             "directorySegments": {
                 "books": "cukta",

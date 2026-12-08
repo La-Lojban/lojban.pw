@@ -10,7 +10,12 @@ import { sluggify } from "../html-prettifier/slugger";
 import locales from "../../config/locales.json";
 import { getKorporaTsvPath, getPublicAssetsPath } from "../paths";
 
-type LangRecord = Record<string, { native?: string; short?: string; direction?: string }>;
+type LangRecord = Record<string, {
+  native: string;
+  short: string;
+  direction?: string;
+  corpusAliases?: string[];
+}>;
 const langInfo = (locales as { languages: LangRecord }).languages;
 /** Sheet column keys (`glico`, `lojbo`, …) — same set the old generator used for front matter. */
 export const korporaLanguageKeys = Object.keys(langInfo);
@@ -81,6 +86,25 @@ export function langKeyFromShort(short: string): string {
 
 export function shortFromLangKey(langKey: string): string {
   return langInfo[langKey]?.short ?? langKey;
+}
+
+export function getCorpusTranslationLanguages(data: ProcessedCorpusData): string[] {
+  const columnNames = data.langs
+    .filter((column) =>
+      data.columns[column].some(
+        (cell, index) => data.rowKinds[index] === "body" && cell.trim()
+      )
+    )
+    .map((column) => column.replace(/\|\|/g, "").trim().toLowerCase());
+
+  return Object.entries(langInfo)
+    .filter(([key, { native, corpusAliases = [] }]) => {
+      const labels = [native, ...corpusAliases].map((label) => label.toLowerCase());
+      return columnNames.some(
+        (name) => name === key || name.startsWith(`${key} `) || labels.includes(name)
+      );
+    })
+    .map(([, { short }]) => short);
 }
 
 const corpusExtensions = [".csv", ".tsv"];

@@ -36,7 +36,6 @@ import {
 import { Items } from "../lib/api";
 import { closeXicon } from "../lib/buttons";
 import { getClosestHeaderId } from "../lib/toc";
-import { TPost } from "../types/post";
 import { TocElem, TocItem } from "../types/toc";
 import { SiteSearch } from "./site-search";
 
@@ -111,59 +110,45 @@ function LogoLink({ currentLanguage }: { currentLanguage: string }) {
   );
 }
 
+export type LanguageOption = { language: string; fullPath: string };
+
 function LanguageSelectDesktop({
-  path,
   currentLanguage,
-  posts,
-  defaultLangKey,
+  options,
   getColor,
   onChange,
-  langDict,
 }: {
-  path: string;
   currentLanguage: string;
-  posts: Items[];
-  defaultLangKey: string;
+  options: LanguageOption[];
   getColor: (c: string) => string;
   onChange: (e: ChangeEvent<HTMLSelectElement>) => void;
-  langDict: Record<string, string>;
 }) {
+  const current = options.find((option) => option.language === currentLanguage);
+
   return (
     <select
+      aria-label="Change language"
       className={`${tw.langSelectDesktop} ${getColor("bg-deep-orange-300")} ${getColor("hover:bg-deep-orange-200")}`}
       onChange={onChange}
-      defaultValue={langDict[defaultLangKey] ?? defaultLangKey}
+      value={current?.fullPath ?? ""}
     >
-      <option key={`bangu-${currentLanguage}`} value={path}>
-        {langDict[currentLanguage] ?? currentLanguage}
-      </option>
-      {posts
-        .filter((p) => p.language !== currentLanguage)
-        .map((p) => (
-          <option key={`bangu-${p.language}`} value={p.fullPath as string}>
-            {langDict[p.language as keyof typeof langDict] ?? p.language}
-          </option>
-        ))}
+      {!current && <option value="" disabled hidden>Choose language</option>}
+      {options.map(({ language, fullPath }) => (
+        <option key={language} value={fullPath} lang={language}>
+          {langDict[language] ?? language}
+        </option>
+      ))}
     </select>
   );
 }
 
 function LanguageSelectMobile({
-  path,
   currentLanguage,
-  posts,
+  options,
 }: {
-  path: string;
   currentLanguage: string;
-  posts: Items[];
+  options: LanguageOption[];
 }) {
-  const options = [
-    { language: currentLanguage, fullPath: path },
-    ...posts.filter(
-      (post) => post.language !== currentLanguage && post.fullPath,
-    ),
-  ];
-
   return (
     <Menu as="div" className="relative sm:hidden">
       <MenuButton aria-label="Change language" className={tw.iconButton}>
@@ -173,22 +158,19 @@ function LanguageSelectMobile({
         modal={false}
         className="absolute right-0 top-full z-10 mt-1 max-h-[60dvh] w-44 overflow-y-auto overscroll-contain rounded-md bg-white p-1 text-gray-900 shadow-lg ring-1 ring-black/10 focus:outline-none"
       >
-        {options.map(({ language, fullPath }) => {
-          const lang = String(language);
-          return (
-            <MenuItem key={lang}>
-              <Link
-                href={`/${String(fullPath ?? "").replace(/^\/+/, "")}`}
-                prefetch={false}
-                lang={lang}
-                aria-current={lang === currentLanguage ? "true" : undefined}
-                className="flex min-h-11 items-center rounded px-3 text-gray-900 hover:text-gray-900 data-[focus]:bg-brown-100 aria-[current]:font-semibold hover:no-underline"
-              >
-                {langDict[lang] ?? lang}
-              </Link>
-            </MenuItem>
-          );
-        })}
+        {options.map(({ language, fullPath }) => (
+          <MenuItem key={language}>
+            <Link
+              href={`/${fullPath.replace(/^\/+/, "")}`}
+              prefetch={false}
+              lang={language}
+              aria-current={language === currentLanguage ? "true" : undefined}
+              className="flex min-h-11 items-center rounded px-3 text-gray-900 hover:text-gray-900 data-[focus]:bg-brown-100 aria-[current]:font-semibold hover:no-underline"
+            >
+              {langDict[language] ?? language}
+            </Link>
+          </MenuItem>
+        ))}
       </MenuItems>
     </Menu>
   );
@@ -327,7 +309,7 @@ export default function TopBar({
   allPosts = [],
   currentLanguage = "en",
   posts = [],
-  post,
+  languageOptions,
 }: {
   toc?: TocElem[];
   tocList?: TocItem[];
@@ -335,7 +317,7 @@ export default function TopBar({
   allPosts?: Items[];
   currentLanguage?: string;
   posts?: Items[];
-  post?: TPost;
+  languageOptions?: LanguageOption[];
 }) {
   const router = useRouter();
   const [useDeepOrange, setUseDeepOrange] = useState<boolean | undefined>(
@@ -381,8 +363,7 @@ export default function TopBar({
   );
 
   const handleLanguageChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    const language = event.target.value;
-    router.push(`/${language}`);
+    router.push(`/${event.target.value.replace(/^\/+/, "")}`);
   };
 
   useEffect(() => {
@@ -405,16 +386,15 @@ export default function TopBar({
     [useDeepOrange],
   );
 
-  const defaultLangKey = post?.slug[0] ?? router.asPath.split("/")[1] ?? "en";
-
-  /** Omit book-only URL locales (`siteLocale: false` in `config/locales.json`) from alternates. */
-  const languageSelectPosts = useMemo(() => {
-    if (!posts.length) return posts;
-    return posts.filter(
-      (p) =>
-        p.language === currentLanguage || isSiteLanguage(String(p.language)),
-    );
-  }, [posts, currentLanguage]);
+  const options = languageOptions ?? [
+    { language: currentLanguage, fullPath: path },
+    ...posts.flatMap(({ language, fullPath }) =>
+      typeof language === "string" && language !== currentLanguage &&
+      isSiteLanguage(language) && typeof fullPath === "string" && fullPath
+        ? [{ language, fullPath }]
+        : []
+    ),
+  ];
 
   return (
     <>
@@ -431,15 +411,14 @@ export default function TopBar({
                   <LogoLink currentLanguage={currentLanguage} />
 
                   <div className={tw.desktopNav}>
-                    <LanguageSelectDesktop
-                      path={path}
-                      currentLanguage={currentLanguage}
-                      posts={languageSelectPosts}
-                      defaultLangKey={defaultLangKey}
-                      getColor={getColor}
-                      onChange={handleLanguageChange}
-                      langDict={langDict}
-                    />
+                    {options.length > 0 && (
+                      <LanguageSelectDesktop
+                        currentLanguage={currentLanguage}
+                        options={options}
+                        getColor={getColor}
+                        onChange={handleLanguageChange}
+                      />
+                    )}
 
                     {header_.map((item, index) => (
                       <DesktopNavButton
@@ -455,11 +434,12 @@ export default function TopBar({
                 </div>
 
                 <div className={tw.rightCluster}>
-                  <LanguageSelectMobile
-                    path={path}
-                    currentLanguage={currentLanguage}
-                    posts={languageSelectPosts}
-                  />
+                  {options.length > 0 && (
+                    <LanguageSelectMobile
+                      currentLanguage={currentLanguage}
+                      options={options}
+                    />
+                  )}
 
                   <SiteSearch
                     currentLanguage={currentLanguage}

@@ -14,7 +14,7 @@ import {
 } from "react";
 import { useRouter } from "next/router";
 import Footer from "./footer";
-import TopBar from "./header";
+import TopBar, { type LanguageOption } from "./header";
 import Meta from "./meta";
 import NavigationWidget from "./navigation";
 import PostTitle from "./post-title";
@@ -52,6 +52,7 @@ function LayoutChrome({
   allPosts,
   currentLanguage,
   posts,
+  languageOptions,
   post,
   mainRef,
   isVisible,
@@ -75,6 +76,7 @@ function LayoutChrome({
   allPosts: Items[];
   currentLanguage: string;
   posts?: Items[];
+  languageOptions?: LanguageOption[];
   post?: TPost;
   mainRef: React.RefObject<HTMLElement | null>;
   isVisible: boolean;
@@ -112,7 +114,7 @@ function LayoutChrome({
             allPosts={allPosts}
             currentLanguage={currentLanguage}
             posts={posts}
-            post={post}
+            languageOptions={languageOptions}
           />
         </header>
         <main ref={mainRef} id="main-content" className={tw.article}>
@@ -151,6 +153,7 @@ type Props = {
   currentLanguage?: string;
   title?: string;
   posts?: Items[];
+  languageOptions?: LanguageOption[];
   post?: TPost;
   siteSection?: string;
   prevPage?: string | null;
@@ -175,6 +178,7 @@ function Layout({
   currentLanguage = "en",
   title,
   posts,
+  languageOptions,
   post,
   siteSection: _siteSection,
   prevPage,
@@ -246,6 +250,7 @@ function Layout({
       allPosts={allPosts}
       currentLanguage={currentLanguage}
       posts={posts}
+      languageOptions={languageOptions}
       post={post}
       mainRef={mainRef}
       isVisible={isVisible}
