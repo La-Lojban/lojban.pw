@@ -6,11 +6,11 @@
 1,5,,1,"Sukuvirttä suoltamahan,",,"Чтоб пропеть мне предков песню,",runo_only,ordinal_candidate,dzena valsi gi'e ca'o,"words of the ancestors, and going on",^-^-?-^-,MATCH
 1,6,,1,Lajivirttä laulamahan;,,Рода нашего напевы.,runo_only,ordinal_candidate,sanga le pa lanzu sagzgi,singing the song of the family.,^-^-^-^-,MATCH
 1,7,,1,"Sanat suussani sulavat,",,"На устах слова уж тают,",runo_only,ordinal_candidate,.i le valsi ca se bacru,The words are being uttered,?-^-?-^-,MATCH
-1,8,,1,"Puhe'et putoelevat,",,"Разливаются речами,",runo_only,ordinal_candidate,vi le moklu tai lo runme,"in my mouth, as if they were melting.",?-^-?-^-,MATCH
-1,9,,1,"Kielelleni kerkiävät,",,"На язык они стремятся,",runo_only,ordinal_candidate,.i pu sutkla le pa tance,They hurry onto my tongue,?-^-?-^-,MATCH
-1,10,10,1,Hampahilleni hajoovat.,,Раскрывают мои зубы.,runo_only,ordinal_candidate,.i pu porpi vi le denci,and break apart at my teeth.,?-^-?-^-,MATCH
+1,8,,1,"Puhe'et putoelevat,",,"Разливаются речами,",runo_only,ordinal_candidate,vi le moklu tai lo runme,"in my mouth, as if they were melting,",?-^-?-^-,MATCH
+1,9,,1,"Kielelleni kerkiävät,",,"На язык они стремятся,",runo_only,ordinal_candidate,gi'e sutkla le pa tance,"hurry onto my tongue,",?-^-?-^-,MATCH
+1,10,10,1,Hampahilleni hajoovat.,,Раскрывают мои зубы.,runo_only,ordinal_candidate,gi'e porpi vi le denci,and break apart at my teeth.,?-^-?-^-,MATCH
 1,11,,2,"Veli kulta, veikkoseni,",,"Золотой мой друг и братец,",runo_only,ordinal_candidate,.i doi le mi dirba tunba,"O my dear brother,",?-^-^-^-,MATCH
-1,12,,2,Kaunis kasvinkumppalini!,,Дорогой товарищ детства!,runo_only,ordinal_candidate,no'u le mi banro pendo,my friend who grew up with me!,?-^-^-^-,MATCH
+1,12,,2,Kaunis kasvinkumppalini!,,Дорогой товарищ детства!,runo_only,ordinal_candidate,no'u le pu banro pendo,my childhood friend!,?-^-^-^-,MATCH
 1,13,,2,"Lähe nyt kanssa laulamahan,",,"Мы споем с тобою вместе,",runo_only,ordinal_candidate,ko zi klama kansa mu'i,"Come soon and join me, moved by the wish",?-^-^-^-,MATCH
 1,14,,2,Saa kera sanelemahan.,,Мы с тобой промолвим слово.,runo_only,ordinal_candidate,lo nu sanga gi'e bacru,to sing and to speak.,?-^-?-^-,MATCH
 1,15,,2,"Yhtehen yhyttyämme,",,"Наконец мы увидались,",runo_only,ordinal_candidate,.i mi'o pu zi simpenmi,You and I have just met,?-^-?-^-,MATCH
@@ -181,7 +181,7 @@
 1,180,180,23,"Lenteä lekuttelevi,",,"Воздух крыльями колышет,",runo_only,ordinal_candidate,.i pu ca'o vofli gi'e,The duck kept flying and,?-^-^-^-,MATCH
 1,181,,23,"Etsien pesän sioa ,",,"Для гнезда местечка ищет,",runo_only,ordinal_candidate,sisku lo ka cpizda kei .i,looked for a nest site.,^-^-^-^-,MATCH
 1,182,,23,Asunmaata arvaellen.,,Ищет места для жилища.,runo_only,ordinal_candidate,pensi .i pu klama le pa,considered where to settle. She went,^-^-^-^-,MATCH
-1,183,,24,"Lenti iät, lenti lännet,",,"Мчится к западу, к востоку,",runo_only,ordinal_candidate,stuna .e le stici ku .e,"east and west,",^-^-^-^-,MATCH
+1,183,,24,"Lenti iät, lenti lännet,",,"Мчится к западу, к востоку,",runo_only,ordinal_candidate,stuna .e le stici .e bo,"east and west,",^-^-^-^-,MATCH
 1,184,,24,"Lenti luotehet, etelät.",,"Мчится к югу и на север,",runo_only,ordinal_candidate,le berstici .e le snanu,northwest and south.,?-^-?-^-,MATCH
 1,185,,24,"Ei löyä tiloa tuota,",,"Но найти не может места,",runo_only,ordinal_candidate,.i le datka na pu facki,The duck could not find,?-^-?-^-,MATCH
 1,186,,24,"Paikkoa pahintakana,",,"Ни малейшего местечка,",runo_only,ordinal_candidate,le du'u makau xlastuzi,even a poor place,?-^-?-^-,MATCH
