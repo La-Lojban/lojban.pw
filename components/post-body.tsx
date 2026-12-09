@@ -10,6 +10,7 @@ import { useMemo, type ReactNode } from "react";
 import PostHeader from "../components/post-header";
 import { buildDOMFromJSONBasic } from "../lib/json2react";
 import { PostProps } from "../types/post";
+import { defaultOrthography, type Orthography } from "../lib/korpora/orthography";
 import { renderKorporaReader, type KorporaReader } from "../lib/korpora/readerHtml";
 import AllStories from "./all-stories";
 
@@ -113,14 +114,16 @@ function PostBody({
   siteSection,
   suppressPdfLink,
   reader,
+  orthography = defaultOrthography,
 }: PostProps<{ galleryShown: boolean; currentImgUrl: string | null }> & {
   reader?: KorporaReader;
+  orthography?: Orthography;
 }) {
   const content = useMemo(
     () => buildDOMFromJSONBasic(post.content, { setState }),
     [post.content, setState]
   );
-  const renderedReader = useMemo(() => reader && renderKorporaReader(reader), [reader]);
+  const renderedReader = useMemo(() => reader && renderKorporaReader(reader, orthography), [reader, orthography]);
   const isBookPath = post.slug[1] === "books";
   const isBookMainPage = isBookPath && post.slug.length === 3;
   const isKorporaTextPage =
@@ -175,7 +178,7 @@ function PostBody({
             </>
           )}
           {post["meta.type"] === "korpora" ? (
-            <KorporaTableClient key={post.slug.join("/")} storageSlug={post.slug.slice(1).join("/")} />
+            <KorporaTableClient key={`${post.slug.join("/")}/${orthography}`} storageSlug={post.slug.slice(1).join("/")} />
           ) : null}
           {posts && posts.length > 0 ? (
             <AllStories posts={posts} lang={lang} />

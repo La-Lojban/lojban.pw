@@ -7,7 +7,10 @@ let latestRequestId;
 
 function normalize(text) {
   return text
+    .normalize("NFD")
+    .replace(/([aeiouy])\u0301/gi, "$1")
     .normalize("NFC")
+    .replace(/·/g, ".")
     .toLowerCase()
     .replace(/\u2019/g, "'");
 }

@@ -5,6 +5,7 @@
  *   SCRIPT — data + composition
  */
 import { useMemo } from "react";
+import { useOrthography } from "../../lib/korpora/useOrthography";
 import AllStories from "../../components/all-stories";
 import Intro from "../../components/intro";
 import Layout from "../../components/layout";
@@ -86,6 +87,8 @@ function TextsPage({
   params,
   hasMath,
 }: Props) {
+  const orthography = useOrthography();
+
   const langPosts = posts as unknown as { fullPath: string; language: string }[];
 
   const alternates = useMemo(
@@ -113,6 +116,7 @@ function TextsPage({
 
   return (
     <Layout
+      orthography={orthography}
       meta={{
         ...retainStringValues(indexPost, ["content", "fullPath"]),
         title: indexPost.title,

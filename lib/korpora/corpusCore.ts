@@ -6,7 +6,7 @@ import fs from "fs";
 import path from "path";
 import { csvParseRows } from "d3-dsv";
 import matter from "gray-matter";
-import type { KorporaReader } from "./readerHtml";
+import { escapeHtml, type KorporaReader } from "./readerHtml";
 import { sluggify } from "../html-prettifier/slugger";
 import locales from "../../config/locales.json";
 import { getKorporaTsvPath, getPublicAssetsPath } from "../paths";
@@ -44,39 +44,11 @@ export function cssifyName(text: string): string {
   );
 }
 
-function escapeHtml(text: string): string {
-  const map: Record<string, string> = {
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;",
-  };
-  return text.replace(/[&<>"']/g, (m) => map[m]);
-}
-
 function prettifyGraymatter(str: string): string {
   return str
     .replace(/[\r\n]/g, " ")
     .replace(/ {2,}/g, " ")
     .replace(/:/g, "");
-}
-
-function parseTableCell(cellContent: string | null | undefined): string {
-  if (!cellContent) return "";
-  const rows = cellContent.split("||");
-  let tableHtml =
-    '<table class="inner-table w-full border-collapse border border-gray-300">';
-  rows.forEach((row) => {
-    const cells = row.split("|");
-    tableHtml += "<tr>";
-    cells.forEach((cell) => {
-      tableHtml += `<td class="border border-gray-300 px-2 py-1">${escapeHtml(cell.trim())}</td>`;
-    });
-    tableHtml += "</tr>";
-  });
-  tableHtml += "</table>";
-  return tableHtml;
 }
 
 /** URL param `lang` is the locale short code (`en`, `eo`, …). Map to sheet column key (`glico`, …). */
@@ -436,7 +408,11 @@ export function buildKorporaReader(
   const rtlSet = new Set(rtlColIds);
   const readerColumns = langsOrdered.map((lang) => {
     const id = cssifyName(lang);
-    const code = lang === "suomi" ? "fi" : langInfo[lang]?.short;
+    const source = lang.replace(/\|\|/g, "").trim().toLowerCase();
+    const isLojban = /^(?:sampu\s+)?(?:lojbo|lojban)(?:\s|$)/.test(source)
+      || (data.basename === "formal-gismu" && source === "word")
+      || (data.basename === "dictionary-with-examples" && source === "valsi");
+    const code = langInfo[lang]?.short ?? (isLojban ? "jbo" : lang === "suomi" ? "fi" : undefined);
     const nowrap = nowrapSet.has(id) ? ' data-korpora-nowrap=""' : "";
     const language = code ? ` lang="${escapeHtml(code)}"` : "";
     return {
@@ -444,6 +420,7 @@ export function buildKorporaReader(
       label: escapeHtml(sidecar.columns?.get(lang) ?? corpusColumnLabel(lang)),
       attributes: `data-korpora-col="${id}"${nowrap}${language}`,
       visible: visible.has(lang),
+      isLojban,
       rtl: rtlSet.has(id),
     };
   });
@@ -465,7 +442,9 @@ export function buildKorporaReader(
       kind,
       cells: langsOrdered.map((lang) => {
         const text = columns[lang]?.[index] ?? "";
-        return columnsWithTables[lang] && text.includes("|") ? parseTableCell(text) : escapeHtml(text);
+        return columnsWithTables[lang] && text.includes("|")
+          ? text.split("||").map((row) => row.split("|").map((cell) => cell.trim()))
+          : text;
       }),
     });
   }

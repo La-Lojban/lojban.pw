@@ -1153,6 +1153,29 @@ article table.korpora__table[data-korpora-grid] {
   @apply h-56 w-auto max-w-full object-contain;
 }
 
+@font-face {
+  font-family: "Drakono";
+  src: url("/assets/fonts/unicode-drakono.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Serif Tibetan";
+  src: url("/assets/fonts/NotoSerifTibetan-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+.korpora__text[data-orthography="zbalermorna"] {
+  font-family: "Drakono", sans-serif;
+  font-size: 110%;
+  line-height: 1.45;
+}
+
+.korpora__text[data-orthography="tibetan"] {
+  font-family: "Noto Serif Tibetan", sans-serif;
+  line-height: 1.65;
+}
+
 .korpora__text {
   white-space: pre-line;
 }
@@ -1179,6 +1202,17 @@ article table.korpora__table[data-korpora-grid] {
 
   .korpora__table :is(.korpora__th, .korpora__td) {
     @apply px-2;
+  }
+}
+
+@media screen and (max-width: 47.99rem) {
+  .korpora-text-page .korpora__scroll {
+    container-type: inline-size;
+  }
+
+  .korpora-text-page .korpora__scroll > table.korpora__table[data-korpora-grid] {
+    /* Leave room for the pinned line numbers and the table's left border. */
+    --korpora-min-column: calc((100cqw - var(--korpora-line-width) - 1px) / 2);
   }
 }
 

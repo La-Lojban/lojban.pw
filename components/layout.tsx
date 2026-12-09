@@ -21,6 +21,7 @@ import PostTitle from "./post-title";
 import { debounce } from "../lib/utils";
 import { debouncedGetClosestHeaderId, getClosestHeaderId } from "../lib/toc";
 import { Items } from "../lib/api";
+import type { OrthographyPreference } from "../lib/korpora/useOrthography";
 import { TPost } from "../types/post";
 import { TocElem, TocItem } from "../types/toc";
 import { htmlLangFromPath, normalizeCanonicalPath } from "../lib/seo";
@@ -53,6 +54,7 @@ function LayoutChrome({
   currentLanguage,
   posts,
   languageOptions,
+  orthography,
   post,
   mainRef,
   isVisible,
@@ -76,6 +78,7 @@ function LayoutChrome({
   currentLanguage: string;
   posts?: Items[];
   languageOptions?: LanguageOption[];
+  orthography?: OrthographyPreference;
   post?: TPost;
   mainRef: React.RefObject<HTMLElement | null>;
   isVisible: boolean;
@@ -112,6 +115,7 @@ function LayoutChrome({
             currentLanguage={currentLanguage}
             posts={posts}
             languageOptions={languageOptions}
+            orthography={orthography}
           />
         </header>
         <main ref={mainRef} id="main-content" className={tw.article}>
@@ -152,6 +156,7 @@ type Props = {
   title?: string;
   posts?: Items[];
   languageOptions?: LanguageOption[];
+  orthography?: OrthographyPreference;
   post?: TPost;
   siteSection?: string;
   prevPage?: string | null;
@@ -177,6 +182,7 @@ function Layout({
   title,
   posts,
   languageOptions,
+  orthography,
   post,
   siteSection: _siteSection,
   prevPage,
@@ -263,6 +269,7 @@ function Layout({
       currentLanguage={currentLanguage}
       posts={posts}
       languageOptions={languageOptions}
+      orthography={orthography}
       post={post}
       mainRef={mainRef}
       isVisible={isVisible}

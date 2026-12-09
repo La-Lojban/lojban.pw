@@ -3,6 +3,7 @@
  * and optional `data/assets/korpora-tsv/<slug>.md` preamble.
  */
 import { useMemo } from "react";
+import { useOrthography } from "../../../lib/korpora/useOrthography";
 import ErrorPage from "next/error";
 import { useRouter } from "next/router";
 import PostBody from "../../../components/post-body";
@@ -67,6 +68,7 @@ export default function KorporaTextPage({
   indexBreadcrumb: { name: string; url: string };
   hasMath?: boolean;
 }) {
+  const orthography = useOrthography();
   const router = useRouter();
   if (!router.isFallback && !post?.slug) return <ErrorPage statusCode={404} />;
 
@@ -118,6 +120,7 @@ export default function KorporaTextPage({
 
   return (
     <Layout
+      orthography={orthography}
       meta={{
         ...retainStringValues(post, ["content", "fullPath"]),
         title,
@@ -143,6 +146,7 @@ export default function KorporaTextPage({
           siteSection={siteSection}
           suppressPdfLink={false}
           reader={reader}
+          orthography={orthography.value}
         />
         {hasToc ? <PageTocSidebar items={toc_list} /> : null}
       </div>

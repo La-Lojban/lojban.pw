@@ -21,6 +21,7 @@ import {
 } from "@headlessui/react";
 import {
   Bars3Icon,
+  CheckIcon,
   GlobeAltIcon,
   ListBulletIcon,
   XMarkIcon,
@@ -28,6 +29,8 @@ import {
 import { useRouter } from "next/router";
 
 import { header } from "../config/config";
+import { orthographies, type Orthography } from "../lib/korpora/orthography";
+import type { OrthographyPreference } from "../lib/korpora/useOrthography";
 import {
   currentPageContentsLabel,
   isSiteLanguage,
@@ -165,10 +168,51 @@ function LanguageSelectMobile({
               prefetch={false}
               lang={language}
               aria-current={language === currentLanguage ? "true" : undefined}
-              className="flex min-h-11 items-center rounded px-3 text-gray-900 hover:text-gray-900 data-[focus]:bg-brown-100 aria-[current]:font-semibold hover:no-underline"
+              className="flex min-h-11 items-center justify-between gap-2 rounded px-3 text-gray-900 hover:text-gray-900 data-[focus]:bg-brown-100 aria-[current]:font-semibold hover:no-underline"
             >
               {langDict[language] ?? language}
+              {language === currentLanguage ? (
+                <CheckIcon className="size-4 shrink-0" aria-hidden="true" />
+              ) : null}
             </Link>
+          </MenuItem>
+        ))}
+      </MenuItems>
+    </Menu>
+  );
+}
+
+function OrthographyMenu({ value, onChange }: OrthographyPreference) {
+  return (
+    <Menu as="div" className="relative">
+      <MenuButton
+        aria-label="Lojban orthography"
+        title={orthographies[value]}
+        className={tw.iconButton}
+      >
+        <img
+          src="/assets/icons/drakono-c.svg"
+          width={24}
+          height={24}
+          alt=""
+          aria-hidden="true"
+        />
+      </MenuButton>
+      <MenuItems
+        modal={false}
+        className="absolute left-0 top-full z-10 mt-1 w-44 rounded-md bg-white p-1 text-gray-900 shadow-lg ring-1 ring-black/10 focus:outline-none sm:left-auto sm:right-0"
+      >
+        {(Object.keys(orthographies) as Orthography[]).map((option) => (
+          <MenuItem key={option}>
+            <button
+              type="button"
+              onClick={() => onChange(option)}
+              aria-current={option === value ? "true" : undefined}
+              className="flex min-h-11 w-full items-center justify-between gap-2 rounded px-3 text-left data-[focus]:bg-brown-100 aria-[current]:font-semibold"
+            >
+              {orthographies[option]}
+              {option === value ? <CheckIcon className="size-4" aria-hidden="true" /> : null}
+            </button>
           </MenuItem>
         ))}
       </MenuItems>
@@ -310,6 +354,7 @@ export default function TopBar({
   currentLanguage = "en",
   posts = [],
   languageOptions,
+  orthography,
 }: {
   toc?: TocElem[];
   tocList?: TocItem[];
@@ -318,6 +363,7 @@ export default function TopBar({
   currentLanguage?: string;
   posts?: Items[];
   languageOptions?: LanguageOption[];
+  orthography?: OrthographyPreference;
 }) {
   const router = useRouter();
   const [useDeepOrange, setUseDeepOrange] = useState<boolean | undefined>(
@@ -425,6 +471,7 @@ export default function TopBar({
                 </div>
 
                 <div className={tw.rightCluster}>
+                  {orthography ? <OrthographyMenu {...orthography} /> : null}
                   {options.length > 0 && (
                     <LanguageSelectMobile
                       currentLanguage={currentLanguage}

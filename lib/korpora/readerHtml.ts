@@ -1,14 +1,29 @@
+import { convertOrthography, defaultOrthography, type Orthography } from "./orthography";
+
+const htmlEntities: Record<string, string> = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#039;",
+};
+
+export function escapeHtml(text: string): string {
+  return text.replace(/[&<>"']/g, (character) => htmlEntities[character]);
+}
+
 type ReaderColumn = {
   id: string;
   label: string;
   attributes: string;
   visible: boolean;
   rtl: boolean;
+  isLojban: boolean;
 };
 
 type ReaderRow =
   | { figure: string }
-  | { verse: string; kind: "heading" | "meta" | "body"; cells: string[] };
+  | { verse: string; kind: "heading" | "meta" | "body"; cells: (string | string[][])[] };
 
 export type KorporaReader = {
   slug: string;
@@ -17,7 +32,10 @@ export type KorporaReader = {
 };
 
 /** Render the same table from compact page data during export and client navigation. */
-export function renderKorporaReader({ columns, rows }: KorporaReader) {
+export function renderKorporaReader(
+  { columns, rows }: KorporaReader,
+  orthography: Orthography = defaultOrthography,
+) {
   const numVisible = columns.filter(({ visible }) => visible).length;
   const buttons = columns.map(({ id, label, visible }) =>
     `<button type="button" class="korpora__toggle" data-korpora-col="${id}" aria-pressed="${visible}">${label}</button>`
@@ -29,7 +47,8 @@ export function renderKorporaReader({ columns, rows }: KorporaReader) {
   });
   labels.unshift('<th scope="col" class="korpora__verse" data-korpora-col="verse"><button type="button" class="korpora__select-column" aria-label="Select line numbers column">Line</button></th>');
 
-  const cellColumns = columns.map(({ attributes, visible, rtl }) => ({
+  const cellColumns = columns.map(({ attributes, visible, rtl, isLojban }) => ({
+    isLojban,
     attributes,
     rtlClass: rtl ? " korpora__td--rtl" : "",
     hiddenClass: visible ? "" : " korpora__col--hidden",
@@ -47,8 +66,17 @@ export function renderKorporaReader({ columns, rows }: KorporaReader) {
     const { verse, kind, cells } = row;
     const kindClass = kind === "body" ? "" : ` korpora__td--${kind}`;
     const content = cells.map((cell, index) => {
-      const { attributes, rtlClass, hiddenClass } = cellColumns[index];
-      return `<td class="korpora__td${kindClass}${rtlClass}${hiddenClass}" ${attributes}><div class="korpora__text">${cell}</div></td>`;
+      const { attributes, rtlClass, hiddenClass, isLojban } = cellColumns[index];
+      const script = isLojban ? ` data-orthography="${orthography}"` : "";
+      const text = (source: string) =>
+        escapeHtml(isLojban ? convertOrthography(source, orthography) : source);
+      const html = typeof cell === "string"
+        ? text(cell)
+        : '<table class="inner-table w-full border-collapse border border-gray-300">'
+          + cell.map((row) => "<tr>" + row.map((value) =>
+            `<td class="border border-gray-300 px-2 py-1">${text(value)}</td>`
+          ).join("") + "</tr>").join("") + "</table>";
+      return `<td class="korpora__td${kindClass}${rtlClass}${hiddenClass}" ${attributes}><div class="korpora__text"${script}>${html}</div></td>`;
     });
     const rowLabel = `<th scope="row" class="korpora__verse" data-korpora-col="verse"><button type="button" class="korpora__select-row" aria-label="Select row ${verse}">${verse}</button></th>`;
     return `<tr role="row" class="korpora__row" id="verse-${verse}">${rowLabel}${content.join("")}</tr>`;
