@@ -5,6 +5,7 @@ import parse, {
   domToReact,
 } from "html-react-parser";
 import { TfQuiz } from "../components/tf-quiz";
+import { AutoHeightIframe } from "../components/auto-height-iframe";
 import { PostProps } from "../types/post";
 
 /** HTML void elements must not receive children in React (see first img + fetchpriority). */
@@ -65,6 +66,13 @@ export function buildDOMFromJSONBasic(
 ): ReactElement {
   return parse(html, {
     replace: (domNode) => {
+      if (
+        isDomElement(domNode) &&
+        domNode.name === "iframe" &&
+        domNode.attribs?.["data-auto-height"] === "true"
+      ) {
+        return <AutoHeightIframe {...attribsToProps(domNode.attribs)} /> as ReactElement;
+      }
       if (
         isDomElement(domNode) &&
         domNode.name === "section" &&

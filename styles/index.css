@@ -1554,3 +1554,19 @@ tr td .inner-table td {
 .korpora__work-info summary {
   @apply cursor-pointer text-brown-700;
 }
+
+/* Let the research table use the article shell's horizontal gutters. */
+.semantic-comparison-frame {
+  display: block;
+  box-sizing: border-box;
+  width: calc(100% + 2rem);
+  max-width: none;
+  margin-left: -1rem;
+}
+
+@media (min-width: 640px) {
+  .semantic-comparison-frame {
+    width: calc(100% + 3rem);
+    margin-left: -1.5rem;
+  }
+}
