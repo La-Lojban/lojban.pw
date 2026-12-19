@@ -1,5 +1,6 @@
 ---
 description: Nikolai Gumilyov’s 1907 poem about Lake Chad in Lojban, English and the original Russian.
+coverImage: /assets/pixra/texts/the-giraffe/cover.jpg
 visibleColumns: [lojbo, glico, rusko]
 columns:
   lojbo: Lojban
@@ -16,5 +17,6 @@ columns:
       <li><a href="https://gumilev.ru/verses/375">Russian original (1907)</a></li>
       <li><a href="/assets/korpora-tsv/the-giraffe.tsv">Download TSV</a></li>
     </ul>
+    <p>Illustration: <a href="https://www.publicdomainpictures.net/en/view-image.php?image=339143&amp;picture=giraffe-silhouette-at-sunset">Giraffe Silhouette at Sunset</a> by Karen Arnold (CC0).</p>
   </details>
 </div>
