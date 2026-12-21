@@ -45,3 +45,4 @@ data/assets/**/*-hero.webp
 .lighthouseci/
 /public/search-index.json
 /public/search-data/
+scripts/learner-gismu.py

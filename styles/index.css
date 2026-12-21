@@ -1570,3 +1570,60 @@ tr td .inner-table td {
     margin-left: -1.5rem;
   }
 }
+
+/* The word list takes a share of the page height below the scrolling text. */
+@media screen {
+  .h-screen:has(> #korpora-gloss-slot:not(:empty)) {
+    height: 100dvh;
+  }
+
+  .korpora--reading .korpora__sticky {
+    max-height: 26dvh;
+    overflow-y: auto;
+  }
+
+  .korpora-gloss {
+    @apply relative z-[51] border-t border-stone-300 bg-white text-base text-stone-800;
+    height: min(40dvh, 22rem);
+    box-shadow: 0 -4px 14px rgb(62 39 35 / 10%);
+  }
+
+  .korpora-gloss__scroll {
+    @apply min-h-0 overflow-y-auto overscroll-contain;
+    scrollbar-gutter: stable;
+  }
+
+  .korpora-gloss__scroll::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  .korpora-gloss__scroll::-webkit-scrollbar-thumb {
+    background: #a64b34;
+    border: 2px solid white;
+    border-radius: 10px;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    .korpora-gloss__scroll {
+      scrollbar-color: #a64b34 #f8f5f3;
+    }
+  }
+
+  .korpora-gloss ol {
+    @apply m-0 list-none p-0;
+  }
+
+  .korpora-gloss ol > li {
+    @apply m-0 grid gap-3 border-b border-stone-100 py-2 leading-snug;
+    grid-template-columns: minmax(5rem, 18%) 1fr;
+    overflow-wrap: anywhere;
+  }
+
+  .korpora-gloss li strong {
+    color: #a64b34;
+  }
+}
+
+@media print {
+  .korpora-gloss { display: none; }
+}

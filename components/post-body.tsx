@@ -178,7 +178,12 @@ function PostBody({
             </>
           )}
           {post["meta.type"] === "korpora" ? (
-            <KorporaTableClient key={`${post.slug.join("/")}/${orthography}`} storageSlug={post.slug.slice(1).join("/")} />
+            <KorporaTableClient
+              key={`${post.slug.join("/")}/${orthography}`}
+              reader={reader}
+              orthography={orthography}
+              storageSlug={post.slug.slice(1).join("/")}
+            />
           ) : null}
           {posts && posts.length > 0 ? (
             <AllStories posts={posts} lang={lang} />

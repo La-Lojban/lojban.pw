@@ -13,7 +13,15 @@ function tsvCell(text: string) {
   return /["\t\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
-export function enableKorporaSelection(root: HTMLElement) {
+export type ReadingSelection = {
+  cell: HTMLTableCellElement;
+  extend?: () => void;
+};
+
+export function enableKorporaSelection(
+  root: HTMLElement,
+  onCell: (selection?: ReadingSelection) => void,
+) {
   const table = root.querySelector<HTMLTableElement>("table[data-korpora-grid]");
   const copyButton = root.querySelector<HTMLButtonElement>(".korpora__copy");
   const liveRegion = root.querySelector<HTMLElement>(".korpora__selection-status");
@@ -78,6 +86,10 @@ export function enableKorporaSelection(root: HTMLElement) {
     };
   }
 
+  function isLojban(point: Point) {
+    return !!rows[point.row]?.[point.column]?.querySelector("[data-orthography]");
+  }
+
   function paint() {
     const range = bounds();
     const next = new Set<HTMLTableCellElement>();
@@ -111,7 +123,28 @@ export function enableKorporaSelection(root: HTMLElement) {
       : `${next.size} ${next.size === 1 ? "cell" : "cells"} selected.`;
   }
 
+  function explainSelection() {
+    if (activeKind !== "cells" || selected.size !== 1 || !end || !isLojban(end)) {
+      onCell();
+      return;
+    }
+    // Touch readers can tap through successive cells. Keep two-tap range
+    // selection available explicitly without making every second tap a range.
+    const tap = pendingTap;
+    pendingTap = undefined;
+    status.textContent = "Word meanings available below the table.";
+    onCell({
+      cell: rows[end.row][end.column],
+      extend: tap && (() => {
+        pendingTap = tap;
+        onCell();
+        status.textContent = "Tap the last cell to extend the selection.";
+      }),
+    });
+  }
+
   function clear() {
+    onCell();
     anchor = end = undefined;
     activeKind = "cells";
     pendingTap = undefined;
@@ -131,6 +164,7 @@ export function enableKorporaSelection(root: HTMLElement) {
       end = target;
     }
     paint();
+    if (!dragging) explainSelection();
   }
 
   function clipboardText() {
@@ -171,7 +205,10 @@ export function enableKorporaSelection(root: HTMLElement) {
   }, options);
 
   window.addEventListener("pointerup", (event) => {
-    if (dragging?.id === event.pointerId) dragging = undefined;
+    if (dragging?.id === event.pointerId) {
+      dragging = undefined;
+      explainSelection();
+    }
     if (touchStart?.id !== event.pointerId) return;
     const { start, x, y, kind } = touchStart;
     touchStart = undefined;
@@ -183,7 +220,10 @@ export function enableKorporaSelection(root: HTMLElement) {
   }, options);
 
   window.addEventListener("pointercancel", (event) => {
-    if (dragging?.id === event.pointerId) dragging = undefined;
+    if (dragging?.id === event.pointerId) {
+      dragging = undefined;
+      clear();
+    }
     if (touchStart?.id === event.pointerId) touchStart = undefined;
   }, options);
 
@@ -218,6 +258,11 @@ export function enableKorporaSelection(root: HTMLElement) {
     if (event.key === " " && event.shiftKey && point.row > 0) {
       event.preventDefault();
       select(point, point, "rows");
+      return;
+    }
+    if (event.key === "Enter" && selectionKind(point) === "cells") {
+      event.preventDefault();
+      select(point, point, "cells");
       return;
     }
     if (event.key === " " && event.target instanceof HTMLButtonElement) return;

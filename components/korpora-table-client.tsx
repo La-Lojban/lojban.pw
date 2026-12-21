@@ -1,8 +1,13 @@
 /**
  * Korpora column visibility: modern `section.korpora` + buttons, or legacy checkbox + label rows.
  */
-import { useEffect } from "react";
-import { enableKorporaSelection } from "./korpora-grid-selection";
+import { useEffect, useState } from "react";
+import { enableKorporaSelection, type ReadingSelection } from "./korpora-grid-selection";
+import type { KorporaReader } from "../lib/korpora/readerHtml";
+import type { Orthography } from "../lib/korpora/orthography";
+import dynamic from "next/dynamic";
+
+const KorporaGloss = dynamic(() => import("./korpora-gloss"));
 
 const STORAGE_KEY = "korpora.hiddenColumns.v1";
 
@@ -70,7 +75,12 @@ function colIdFromLegacyCheckbox(input: HTMLInputElement): string | null {
   return input.id.slice("hide-column-".length);
 }
 
-export default function KorporaTableClient({ storageSlug }: { storageSlug: string }) {
+export default function KorporaTableClient({ storageSlug, reader, orthography }: {
+  storageSlug: string;
+  reader?: KorporaReader;
+  orthography: Orthography;
+}) {
+  const [reading, setReading] = useState<ReadingSelection>();
   useEffect(() => {
     const modernRoots = document.querySelectorAll("section.korpora");
     const cleanups: Array<() => void> = [];
@@ -103,7 +113,7 @@ export default function KorporaTableClient({ storageSlug }: { storageSlug: strin
           cleanups.push(() => observer.disconnect());
         }
 
-        const selection = enableKorporaSelection(root);
+        const selection = enableKorporaSelection(root, setReading);
         if (selection) cleanups.push(selection.dispose);
 
         const onClick = (event: MouseEvent) => {
@@ -159,5 +169,26 @@ export default function KorporaTableClient({ storageSlug }: { storageSlug: strin
     return () => legacyContainer.removeEventListener("change", onChange);
   }, [storageSlug]);
 
-  return null;
+  const cell = reading?.cell;
+  if (!reader || !cell || !(cell.parentElement instanceof HTMLTableRowElement)) return null;
+  // rowIndex includes the column headings and the same figure rows as the reader.
+  const row = reader.rows[cell.parentElement.rowIndex - 1];
+  if (!row || "figure" in row) return null;
+  const source = row.cells[cell.cellIndex - 1];
+  const text = typeof source === "string" ? source : source.flat().join(" ");
+  if (!text.trim()) return null;
+
+  return (
+    <KorporaGloss
+      slug={reader.slug}
+      cell={cell}
+      text={text}
+      orthography={orthography}
+      onExtend={reading.extend}
+      onClose={() => {
+        setReading(undefined);
+        cell.focus({ preventScroll: true });
+      }}
+    />
+  );
 }

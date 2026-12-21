@@ -41,6 +41,22 @@ pnpm korpora:cnino   # Optional: fetch spreadsheet TSVs into archive/ (see scrip
 
 CI builds inside the Playwright Docker image (see [Dockerfile](Dockerfile)); the workflow bind-mounts the repo at `/app` and overlays `data/config`, `data/pages`, `data/assets`, and `node_modules` — see [.github/workflows/main.yml](.github/workflows/main.yml).
 
+## Word meanings in parallel texts
+
+Select a single Lojban cell under `/[lang]/texts/[slug]/` to see English meanings in reading order. Each `...` in a root definition stands for one place, in order. Use the arrow keys to move, Enter to reopen and Escape to dismiss. On touchscreens, tap another Lojban cell to read it. To copy several cells, choose **Select range** and tap the last cell.
+
+The scrollable pane shows known combinations first, followed by the individual words in reading order. Consecutive repetitions share a row with a count. Written topic changes follow CLL §19.3. For example, `ni'o ×2` clears earlier pronoun and relation assignments and `ni'o ×3` also resets tense and attitude cues.
+
+The reader loads [the learner dictionary](data/learner/) on demand. It uses the original spelling for lookup in all four display scripts. It splits joined particles when every part is known. It does not parse sentences, infer missing arguments or guess unfamiliar compounds.
+
+- [gismu.json](data/learner/gismu.json) - no annotations, keeps a few plain-English hints and checks place order and counts. Edit shorter wording in [the generator](scripts/learner-gismu.py). The two source rows for `mamta` share one entry. The CSV also contains the experimental particle `xa'o`.
+- [cmavo.json](data/learner/cmavo.json) is edited directly. Its inventory and short glosses draw on `data/dictionaries/cmavo.tsv`, CLL chapter 20 and its linked sections, `archive/cmavo-dictionary.yml` and [Learn Lojban](data/pages/en/books/learn-lojban/1.md).
+- [combinations.json](data/learner/combinations.json) uses space-separated keys for both joined and separated spellings. It draws on the 620 entries in `cmavo-compound.tsv`, with additional common expressions from CLL chapters 9, 11 and 14 and Learn Lojban. The lookup takes the longest known match at each position.
+- [other.json](data/learner/other.json) adds short English meanings from the supplemental Lojban dictionaries, mainly `lujvo.tsv` and `fuhivla.tsv`. Older forms are marked. [experimental.json](data/learner/experimental.json) keeps experimental words separate.
+- [usage.json](data/learner/usage.json) groups readings by reader slug. These are explanations of how the translation uses a word. They appear only in that text, with the label “in this text”. A short gloss may give just the sense used in the passage. It does not establish a complete place structure. When a word recurs across texts, give it one shared meaning in the dictionary. Put a more specific phrase in `combinations.json`. For example, `badytci` (`bandu` + `tutci`) is a protective device, and `badytci boxfo` is protective cloth such as a bandage.
+
+The site builds from the JSON alone. To refresh the roots and check particle coverage, run `python3 scripts/learner-gismu.py ../formalize-lojban-directory`. Run `pnpm exec tsx --test scripts/learner*.test.ts` for the lookup tests. With the dev server running, use `node scripts/check-learner-reader.mjs` for the browser tests. Set `CHROME_CHANNEL=chrome` to use installed Chrome.
+
 ## Docker dev shell
 
 ```bash

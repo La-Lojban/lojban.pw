@@ -125,6 +125,7 @@ function LayoutChrome({
             children
           )}
         </main>
+        {orthography && <div id="korpora-gloss-slot" className="shrink-0" />}
         <Footer />
 
         <NavigationWidget

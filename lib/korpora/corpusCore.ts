@@ -389,6 +389,16 @@ function corpusColumnLabel(lang: string): string {
   return langInfo[clean]?.native ?? clean;
 }
 
+function readerColumnGroup(basename: string, lang: string) {
+  const source = lang.replace(/\|\|/g, "").trim().toLowerCase();
+  if (
+    source === "lojbo" || source === "lojban" ||
+    (basename === "formal-gismu" && source === "word") ||
+    (basename === "dictionary-with-examples" && source === "valsi")
+  ) return 0;
+  return /^(?:sampu\s+)?(?:lojbo|lojban)(?:\s|$)/.test(source) ? 1 : 2;
+}
+
 export function buildKorporaReader(
   data: ProcessedCorpusData,
   pageLangKey: string
@@ -399,19 +409,20 @@ export function buildKorporaReader(
   const selected = [...(sidecar.columns?.keys() ?? [])].filter((lang) => langs.includes(lang));
   const available = selected.length ? selected : langs;
   const preferred = sidecar.visibleColumns?.filter((lang) => available.includes(lang));
-  const langsOrdered = preferred?.length
+  const displayOrder = preferred?.length
     ? [...new Set([...preferred, ...available])]
     : selected.length ? selected : orderLangsForPage(langs, pageLangKey);
 
+  // Keep the primary Lojban text beside the line numbers, then its variants.
+  // Stable sorting preserves the configured order within each group.
+  const group = (lang: string) => readerColumnGroup(data.basename, lang);
+  const langsOrdered = [...displayOrder].sort((a, b) => group(a) - group(b));
   const visible = new Set(preferred?.length ? preferred : langsOrdered);
   const nowrapSet = new Set(nowrapColIds);
   const rtlSet = new Set(rtlColIds);
   const readerColumns = langsOrdered.map((lang) => {
     const id = cssifyName(lang);
-    const source = lang.replace(/\|\|/g, "").trim().toLowerCase();
-    const isLojban = /^(?:sampu\s+)?(?:lojbo|lojban)(?:\s|$)/.test(source)
-      || (data.basename === "formal-gismu" && source === "word")
-      || (data.basename === "dictionary-with-examples" && source === "valsi");
+    const isLojban = group(lang) < 2;
     const code = langInfo[lang]?.short ?? (isLojban ? "jbo" : lang === "suomi" ? "fi" : undefined);
     const nowrap = nowrapSet.has(id) ? ' data-korpora-nowrap=""' : "";
     const language = code ? ` lang="${escapeHtml(code)}"` : "";

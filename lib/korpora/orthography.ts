@@ -192,7 +192,7 @@ const LOJBAN_WORD = /^[aeiouybcdfghjklmnprstvxz'’,]+$/i;
 const CMEVLA_END = /[bcdfgjklmnprstvxz],*$/i;
 const VOWEL_NUCLEUS = /[iu][aeiouy]|ai|au|ei|oi|[aeiouy]/gi;
 
-function isCmevla(word: string): boolean {
+export function isCmevla(word: string): boolean {
   return LOJBAN_WORD.test(word) && CMEVLA_END.test(word);
 }
 

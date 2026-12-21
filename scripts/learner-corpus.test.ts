@@ -1,0 +1,105 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import usage from "../data/learner/usage.json";
+import {
+  buildKorporaReader,
+  listKorporaBasenames,
+  loadProcessedCorpus,
+} from "../lib/korpora/corpusCore";
+import { explainCell } from "../lib/korpora/learner";
+
+function loadReader(slug: string) {
+  const data = loadProcessedCorpus(slug);
+  assert.ok(data);
+  return buildKorporaReader(data, "glico");
+}
+
+test("Kalevala has a meaning for every word in all 344 verses", () => {
+  const reader = loadReader("kalevala");
+  const verses = reader.rows.filter((row) => "cells" in row);
+  assert.equal(verses.length, 344);
+  for (const row of verses) {
+    const entries = explainCell(String(row.cells[0]), reader.slug);
+    assert.ok(entries.length);
+    for (const entry of entries)
+      assert.notEqual(
+        entry.meaning,
+        "No entry yet",
+        row.verse + " " + entry.word,
+      );
+  }
+  const horizon = verses.find((row) => row.verse === "146");
+  assert.deepEqual(horizon?.cells.slice(0, 3), [
+    ".i ca limna vi ro tankoi",
+    "and swam along every edge of the sky.",
+    "Uipi kaikki ilman rannat,",
+  ]);
+  assert.match(explainCell("tankoi")[0].meaning, /horizon/);
+  assert.match(explainCell("xaskoi")[0].meaning, /shore of sea/);
+  assert.match(explainCell("xulkoi", reader.slug)[0].meaning, /smooth shore/);
+});
+
+test("keep local readings, general entries and experimental vocabulary distinct", () => {
+  const poem = "texts/kalevala";
+  assert.match(explainCell("sagbe'i", poem)[0].meaning, /brings a song/);
+  assert.equal(explainCell("sagbe'i", poem)[0].note, "in this text");
+  assert.equal(
+    explainCell("sagbe'i", "texts/forest-nymph")[0].meaning,
+    "No entry yet",
+  );
+  assert.match(explainCell("cpizda")[0].meaning, /nest/);
+  assert.equal(explainCell("kanpe")[0].note, "experimental");
+  assert.equal(
+    explainCell("zo'oi Tatoeba")[1].meaning,
+    "the quoted foreign word",
+  );
+  assert.equal(explainCell("la'oi Coke")[1].meaning, "a foreign name");
+  assert.equal(
+    explainCell("zoi gy. cpizda .gy.", poem)[2].meaning,
+    "part of the quoted text",
+  );
+});
+
+test("shared words keep one meaning and longer phrases come first", () => {
+  const local = Object.values(usage).flatMap(Object.keys);
+  assert.equal(new Set(local).size, local.length);
+  const tablet = explainCell("badytci", "texts/emerald-tablet");
+  const story = explainCell("badytci boxfo", "texts/to-kill-a-child");
+  assert.match(tablet[0].meaning, /protection/);
+  assert.deepEqual(story[1], tablet[0]);
+  assert.equal(story[0].combination, true);
+  assert.match(story[0].meaning, /bandage/);
+  assert.equal(
+    explainCell("fìnti")[0].meaning,
+    explainCell("finti")[0].meaning,
+  );
+});
+
+test("report new gaps across all reader sources and translations", () => {
+  // Isolated spelling problems, one unverified form and a misplaced Spanish line.
+  const outstanding = new Map([
+    ["dictionary-with-examples", ["lу", "mi'u'u"]],
+    ["muplis-database", ["visra", "ozutse"]],
+    ["tlon-uqbar", ["Encantada", "olvida", "torna", "que"]],
+  ]);
+  for (const source of listKorporaBasenames()) {
+    const known = outstanding.get(source) ?? [];
+    const reader = loadReader(source);
+    const missing: string[] = [];
+    for (const row of reader.rows) {
+      if (!("cells" in row)) continue;
+      reader.columns.forEach(({ isLojban }, i) => {
+        if (!isLojban) return;
+        for (const entry of explainCell(String(row.cells[i]), reader.slug)) {
+          if (entry.meaning === "No entry yet") missing.push(entry.word);
+        }
+      });
+    }
+    assert.deepEqual(
+      missing.filter((word) => !known.includes(word)),
+      [],
+      source,
+    );
+    assert.ok(missing.length <= known.length, source);
+  }
+});
