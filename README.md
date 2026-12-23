@@ -47,7 +47,7 @@ Select a single Lojban cell under `/[lang]/texts/[slug]/` to see English meaning
 
 The scrollable pane shows known combinations first, followed by the individual words in reading order. Consecutive repetitions share a row with a count. Written topic changes follow CLL §19.3. For example, `ni'o ×2` clears earlier pronoun and relation assignments and `ni'o ×3` also resets tense and attitude cues.
 
-The reader loads [the learner dictionary](data/learner/) on demand. It uses the original spelling for lookup in all four display scripts. It splits joined particles when every part is known. It does not parse sentences, infer missing arguments or guess unfamiliar compounds.
+The reader loads [the learner dictionary](data/learner/) on demand. It uses the original spelling for lookup in all four display scripts. It checks whole words and text-specific readings before splitting joined particles. Following CLL §§4.3 and 4.6, it checks for consonant pairs across a y-hyphen so `pacyzu'e` stays one word even when the individual particles `pa cy zu'e` all have meanings. It does not parse sentences, infer missing arguments or guess unfamiliar compounds.
 
 - [gismu.json](data/learner/gismu.json) - no annotations, keeps a few plain-English hints and checks place order and counts. Edit shorter wording in [the generator](scripts/learner-gismu.py). The two source rows for `mamta` share one entry. The CSV also contains the experimental particle `xa'o`.
 - [cmavo.json](data/learner/cmavo.json) is edited directly. Its inventory and short glosses draw on `data/dictionaries/cmavo.tsv`, CLL chapter 20 and its linked sections, `archive/cmavo-dictionary.yml` and [Learn Lojban](data/pages/en/books/learn-lojban/1.md).

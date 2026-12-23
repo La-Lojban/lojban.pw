@@ -36,10 +36,25 @@ function normalize(word: string) {
     .replace(/[’ʼh]/g, "'");
 }
 
-function splitWord(word: string) {
+// CLL §§4.3, 4.6. A consonant pair in the first five letters rules
+// out joined particles. A y-hyphen can hide the pair, as in pacyzu'e.
+// Require two vowel nuclei so letter names with bu can still split.
+function hasBrivlaShape(key: string) {
+  if (!/[aeiou]$/.test(key) || !/[aeiou].*[aeiou]/.test(key)) return false;
+  const start = key.replace(/[y']/g, "").slice(0, 5);
+  return /[bcdfgjklmnprstvxz]{2}/.test(start);
+}
+
+function splitWord(word: string, local?: ReadonlyMap<string, string>) {
   const key = normalize(word);
-  if (cmavo.has(key) || predicates.has(key) || experimentalWords.has(key) || phraseParts.has(key))
-    return [word];
+  if (
+    cmavo.has(key) ||
+    predicates.has(key) ||
+    experimentalWords.has(key) ||
+    local?.has(key) ||
+    phraseParts.has(key) ||
+    hasBrivlaShape(key)
+  ) return [word];
   // A consonant starts the next particle in joined forms like .ije or lenu.
   const parts = word.split(/(?=[bcdfgjklmnprstvxz])/i);
   return parts.every((part) => cmavo.has(normalize(part)) || phraseParts.has(normalize(part)))
@@ -47,7 +62,8 @@ function splitWord(word: string) {
     : [word];
 }
 
-function tokenize(text: string) {
+function tokenize(text: string, slug: string) {
+  const local = localGlosses.get(slug);
   const words = text.normalize("NFC").match(/[\p{L}\p{N}]+(?:['’ʼ,][\p{L}\p{N}]+)*/gu) ?? [];
   const result: Token[] = [];
   let delimiter: string | undefined;
@@ -66,7 +82,7 @@ function tokenize(text: string) {
       delimiter = delimiter === key ? undefined : delimiter || key;
       continue;
     }
-    for (const part of splitWord(word)) {
+    for (const part of splitWord(word, local)) {
       const token = normalize(part);
       if (quoteNext) {
         result.push({ word: part, key: token, quoted: "the quoted word" });
@@ -168,6 +184,6 @@ function phraseGlosses(tokens: Token[]) {
 }
 
 export function explainCell(text: string, slug = ""): Gloss[] {
-  const tokens = tokenize(text);
+  const tokens = tokenize(text, slug);
   return [...phraseGlosses(tokens), ...wordGlosses(tokens, slug)];
 }

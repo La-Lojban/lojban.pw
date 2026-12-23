@@ -131,6 +131,15 @@ test("Mark 1–9 has a gloss for every word and identifies names", () => {
       assert.notEqual(meaning, "name", verse + " " + word);
     }
   }
+  for (const word of [
+    "kutytu'a", "pacyzu'e", "pifygau", "desyvi'u", "pifydi'u",
+    "ruxyzau", "gasyju'o", "rokyko'a", "kucyga'a",
+  ]) {
+    const entries = explainCell(word, reader.slug);
+    assert.equal(entries.length, 1, word);
+    assert.equal(entries[0].word, word);
+    assert.notEqual(entries[0].meaning, "No entry yet", word);
+  }
   assert.equal(explainCell(".iesus.", reader.slug)[0].meaning, "Jesus");
   assert.match(explainCell("flaju'o", reader.slug)[0].meaning, /scribe/);
   assert.match(explainCell("gubysku")[0].meaning, /announces/);

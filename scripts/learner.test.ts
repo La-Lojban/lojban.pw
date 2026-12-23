@@ -108,3 +108,21 @@ test("each listed combination is recognized before its parts", () => {
     assert.equal(explainCell(phrase)[0].meaning, meaning, phrase);
   }
 });
+
+test("a y-hyphen keeps compounds intact even without a dictionary entry", () => {
+  const words = (text: string, slug = "") =>
+    explainCell(text, slug).filter((entry) => !entry.combination);
+  for (const word of ["pacyzu'e", "pácyzu’e", "pacyzuhe"]) {
+    const entries = words(word);
+    assert.deepEqual(entries.map((entry) => entry.word), [word]);
+    assert.match(entries[0].meaning, /sins by doing/);
+  }
+  // CLL §4.6 example. All three of pa, ty and ta'a have glosses.
+  assert.deepEqual(words("patyta'a").map((entry) => entry.word), ["patyta'a"]);
+  assert.deepEqual(words("pacuzy'e").map((entry) => entry.word), ["pacuzy'e"]);
+  assert.deepEqual(words("pa cy zu'e").map((entry) => entry.word), ["pa", "cy", "zu'e"]);
+  assert.deepEqual(words("byky bybu").map((entry) => entry.word), ["by", "ky", "by", "bu"]);
+  assert.deepEqual(words("daxiny").map((entry) => entry.word), ["da", "xi", "ny"]);
+  assert.match(words("dotybau")[0].meaning, /German/);
+  assert.match(words("tizyji'o", "texts/kalevala")[0].meaning, /bench/);
+});
