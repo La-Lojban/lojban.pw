@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { explainCell } from "../lib/korpora/learner";
+import places from "../data/learner/places.json";
 import phrases from "../data/learner/combinations.json";
 import particles from "../data/learner/cmavo.json";
 import roots from "../data/learner/gismu.json";
@@ -125,4 +126,38 @@ test("a y-hyphen keeps compounds intact even without a dictionary entry", () => 
   assert.deepEqual(words("daxiny").map((entry) => entry.word), ["da", "xi", "ny"]);
   assert.match(words("dotybau")[0].meaning, /German/);
   assert.match(words("tizyji'o", "texts/kalevala")[0].meaning, /bench/);
+});
+
+test("SE readings name the original place and retain both words", () => {
+  for (const [prefix, meaning] of [
+    ["se", "destination"],
+    ["te", "starting point"],
+    ["ve", "route"],
+    ["xe", "means of travel"],
+  ]) {
+    const entries = explainCell(prefix + " klama");
+    assert.equal(entries[0].meaning, meaning);
+    assert.deepEqual(entries.slice(1).map((entry) => entry.word), [prefix, "klama"]);
+  }
+  assert.equal(explainCell("le se vóksa")[0].meaning, "having a voice");
+  assert.equal(explainCell("te lisri")[0].meaning, "storyteller");
+  assert.equal(explainCell("se pilno")[0].meaning, "tool");
+  assert.equal(explainCell("te pilno")[0].meaning, "purpose");
+  assert.ok(!explainCell("zo se voksa").some((entry) => entry.combination));
+  assert.ok(!explainCell("zoi gy. se voksa .gy.").some((entry) => entry.combination));
+});
+
+test("place readings cover the learner roots without inventing places", () => {
+  const keys = new Map(Object.entries(places));
+  for (const [word, definition] of Object.entries(roots)) {
+    const arity = definition.split("...").length - 1;
+    ["se", "te", "ve", "xe"].forEach((prefix, index) => {
+      const phrase = prefix + " " + word;
+      assert.equal(keys.has(phrase), index + 2 <= arity, phrase);
+    });
+  }
+  for (const [phrase, meaning] of keys) {
+    assert.ok(meaning.trim(), phrase);
+    assert.equal(explainCell(phrase)[0].meaning, meaning, phrase);
+  }
 });

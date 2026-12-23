@@ -3,6 +3,7 @@ import usage from "../../data/learner/usage.json";
 import other from "../../data/learner/other.json";
 import particles from "../../data/learner/cmavo.json";
 import roots from "../../data/learner/gismu.json";
+import places from "../../data/learner/places.json";
 import phrases from "../../data/learner/combinations.json";
 import { isCmevla } from "./orthography";
 
@@ -14,7 +15,7 @@ const localGlosses = new Map<string, Map<string, string>>(
 const experimentalWords = new Map(Object.entries(experimental));
 const cmavo = new Map(Object.entries(particles));
 const predicates = new Map(Object.entries({ ...other, ...roots }));
-const combinations = new Map(Object.entries(phrases));
+const combinations = new Map(Object.entries({ ...places, ...phrases }));
 const phraseParts = new Set(Object.keys(phrases).flatMap((phrase) => phrase.split(" ")));
 const longest = Math.max(...Object.keys(phrases).map((phrase) => phrase.split(" ").length));
 const digits = "no pa re ci vo mu xa ze bi so".split(" ");
