@@ -180,6 +180,7 @@ export default function KorporaTableClient({ storageSlug, reader, orthography }:
 
   return (
     <KorporaGloss
+      key={reader.slug}
       slug={reader.slug}
       cell={cell}
       text={text}

@@ -46,3 +46,4 @@ data/assets/**/*-hero.webp
 /public/search-index.json
 /public/search-data/
 scripts/learner-gismu.py
+/data/learner/generated/

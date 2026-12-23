@@ -1,6 +1,6 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { explainCell } from "../lib/korpora/learner";
+import { dictionary, explainCell, type Dictionary } from "../lib/korpora/gloss";
 import { convertOrthography, type Orthography } from "../lib/korpora/orthography";
 
 type Props = {
@@ -12,11 +12,37 @@ type Props = {
   onClose: () => void;
 };
 
+const dictionaries = new Map<string, Promise<Dictionary>>();
+
+function loadDictionary(slug: string) {
+  const name = slug.slice("texts/".length);
+  let pending = dictionaries.get(slug);
+  if (!pending) {
+    pending = import(`../data/learner/generated/${name}.json`)
+      .then((module) => dictionary(module.default))
+      .catch((error) => {
+        dictionaries.delete(slug);
+        throw error;
+      });
+    dictionaries.set(slug, pending);
+  }
+  return pending;
+}
+
 export default function KorporaGloss({ slug, cell, text, orthography, onExtend, onClose }: Props) {
   const pane = useRef<HTMLElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const slot = document.getElementById("korpora-gloss-slot");
-  const entries = explainCell(text, slug);
+  const [dict, setDict] = useState<Dictionary | null>();
+  useEffect(() => {
+    let active = true;
+    loadDictionary(slug).then(
+      (value) => { if (active) setDict(value); },
+      () => { if (active) setDict(null); },
+    );
+    return () => { active = false; };
+  }, [slug]);
+  const entries = dict ? explainCell(text, dict) : [];
   const combinations = entries.filter((entry) => entry.combination);
   const words = entries.filter((entry) => !entry.combination);
   const line = cell.parentElement?.firstElementChild?.textContent;
@@ -35,7 +61,7 @@ export default function KorporaGloss({ slug, cell, text, orthography, onExtend, 
         ?.scrollBy(0, rect.top - top - Math.max(0, (bottom - top - rect.height) / 2));
     }
     return () => reader?.classList.remove("korpora--reading");
-  }, [cell]);
+  }, [cell, dict]);
 
   if (!slot) return null;
   return createPortal(
@@ -78,6 +104,11 @@ export default function KorporaGloss({ slug, cell, text, orthography, onExtend, 
           role="region"
           aria-label="Glossary"
         >
+          {!dict && (
+            <p role="status">
+              {dict === null ? "Could not load word meanings. Close and reopen to retry." : "Loading word meanings…"}
+            </p>
+          )}
           {[
             { label: "Combinations", items: combinations },
             { label: "Words in reading order", items: words },
