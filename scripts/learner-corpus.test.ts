@@ -140,6 +140,8 @@ test("Mark 1–9 has a gloss for every word and identifies names", () => {
     assert.equal(entries[0].word, word);
     assert.notEqual(entries[0].meaning, "No entry yet", word);
   }
+  assert.match(explainCell("zo selsonci", reader.slug)[1].meaning, /Legion/);
+  assert.match(explainCell("zo .bo,anerges.", reader.slug)[1].meaning, /Sons of Thunder/);
   assert.equal(explainCell(".iesus.", reader.slug)[0].meaning, "Jesus");
   assert.match(explainCell("flaju'o", reader.slug)[0].meaning, /scribe/);
   assert.match(explainCell("gubysku")[0].meaning, /announces/);

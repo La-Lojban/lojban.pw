@@ -85,7 +85,12 @@ function tokenize(text: string, slug: string) {
     for (const part of splitWord(word, local)) {
       const token = normalize(part);
       if (quoteNext) {
-        result.push({ word: part, key: token, quoted: "the quoted word" });
+        const reading = local?.get(token);
+        result.push({
+          word: part,
+          key: token,
+          quoted: reading ? `the quoted word “${reading}”` : "the quoted word",
+        });
         quoteNext = false;
         continue;
       }
