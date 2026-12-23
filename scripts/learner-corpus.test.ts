@@ -103,3 +103,26 @@ test("report new gaps across all reader sources and translations", () => {
     assert.ok(missing.length <= known.length, source);
   }
 });
+
+test("Mark 1–9 has a gloss for every word and identifies names", () => {
+  const reader = loadReader("gospel-of-mark");
+  const rows = reader.rows.filter((row) => "cells" in row);
+  assert.equal(reader.slug, "texts/gospel-of-mark");
+  assert.equal(rows.length, 300);
+  assert.equal(rows[0].verse, "Mk 1:1");
+  assert.equal(rows.at(-1)?.verse, "Mk 9:49-50");
+  assert.equal(new Set(rows.map((row) => row.verse)).size, rows.length);
+  for (const { verse, cells } of rows) {
+    assert.match(verse, /^Mk [1-9]:\d+(?:-\d+)?$/);
+    const entries = explainCell(String(cells[0]), reader.slug);
+    assert.ok(entries.length, verse);
+    for (const { word, meaning } of entries) {
+      assert.ok(meaning.trim(), verse);
+      assert.notEqual(meaning, "No entry yet", verse + " " + word);
+      assert.notEqual(meaning, "name", verse + " " + word);
+    }
+  }
+  assert.equal(explainCell(".iesus.", reader.slug)[0].meaning, "Jesus");
+  assert.match(explainCell("flaju'o", reader.slug)[0].meaning, /scribe/);
+  assert.match(explainCell("gubysku")[0].meaning, /announces/);
+});
