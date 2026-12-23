@@ -3,6 +3,7 @@ import { test } from "node:test";
 import usage from "../data/learner/usage.json";
 import {
   buildKorporaReader,
+  getCorpusTranslationLanguages,
   listKorporaBasenames,
   loadProcessedCorpus,
 } from "../lib/korpora/corpusCore";
@@ -105,7 +106,15 @@ test("report new gaps across all reader sources and translations", () => {
 });
 
 test("Mark 1–9 has a gloss for every word and identifies names", () => {
-  const reader = loadReader("gospel-of-mark");
+  const data = loadProcessedCorpus("gospel-of-mark");
+  assert.ok(data);
+  assert.deepEqual(getCorpusTranslationLanguages(data).sort(), [
+    "en",
+    "grc",
+    "jbo",
+    "ru",
+  ]);
+  const reader = buildKorporaReader(data, "glico");
   const rows = reader.rows.filter((row) => "cells" in row);
   assert.equal(reader.slug, "texts/gospel-of-mark");
   assert.equal(rows.length, 300);

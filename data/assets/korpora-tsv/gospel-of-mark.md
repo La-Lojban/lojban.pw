@@ -5,7 +5,7 @@ visibleColumns: [lojbo, glico]
 columns:
   lojbo: Lojban
   glico: English
-  xelso: Ελληνικά
+  dzena xelso: Ελληνικά
   rusko: Русский
 ---
 
