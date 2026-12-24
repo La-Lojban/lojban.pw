@@ -3,6 +3,8 @@
         "jungo": {
             "native": "普通话",
             "short": "zh",
+            "moreLanguages": "更多语言",
+            "andOthers": "等",
             "currentPageContents": "本页内容：",
             "directorySegments": {
                 "books": "书籍",
@@ -15,6 +17,8 @@
         "lojbo": {
             "native": "lojbo",
             "short": "jbo",
+            "moreLanguages": "lo drata bangu",
+            "andOthers": ".e lo drata",
             "corpusAliases": ["Lojban"],
             "currentPageContents": "tcila le papri",
             "directorySegments": {
@@ -28,6 +32,8 @@
         "sampu lojbo": {
             "native": "sampu lojbo",
             "short": "jbo-sampu",
+            "moreLanguages": "lo drata bangu",
+            "andOthers": ".e lo drata",
             "currentPageContents": "tcila le papri",
             "directorySegments": {
                 "books": "cukta",
@@ -40,6 +46,8 @@
         "dzena xelso": {
             "native": "αρχαία ελληνικά",
             "short": "grc",
+            "moreLanguages": "ἄλλαι γλῶτται",
+            "andOthers": "καὶ ἄλλαι",
             "currentPageContents": "Περιεχόμενα τῆς σελίδος:",
             "directorySegments": {
                 "books": "βιβλία",
@@ -52,6 +60,8 @@
         "spero": {
             "native": "Esperanto",
             "short": "eo",
+            "moreLanguages": "Pliaj lingvoj",
+            "andOthers": "kaj aliaj",
             "currentPageContents": "Enhavo de ĉi tiu paĝo:",
             "directorySegments": {
                 "books": "Libroj",
@@ -64,6 +74,8 @@
         "spano": {
             "native": "español",
             "short": "es",
+            "moreLanguages": "Más idiomas",
+            "andOthers": "y otros",
             "currentPageContents": "Contenido de esta página:",
             "directorySegments": {
                 "books": "Libros",
@@ -76,6 +88,8 @@
         "glico": {
             "native": "English",
             "short": "en",
+            "moreLanguages": "More languages",
+            "andOthers": "and others",
             "currentPageContents": "Current page contents:",
             "directorySegments": {
                 "books": "Books",
@@ -88,6 +102,8 @@
         "xrabo": {
             "native": "العربية",
             "short": "ar",
+            "moreLanguages": "لغات أخرى",
+            "andOthers": "وغيرها",
             "direction": "RTL",
             "currentPageContents": "محتويات هذه الصفحة:",
             "directorySegments": {
@@ -101,6 +117,8 @@
         "porto": {
             "native": "português",
             "short": "pt",
+            "moreLanguages": "Mais idiomas",
+            "andOthers": "e outros",
             "currentPageContents": "Conteúdo desta página:",
             "directorySegments": {
                 "books": "Livros",
@@ -113,6 +131,8 @@
         "rusko": {
             "native": "русский",
             "short": "ru",
+            "moreLanguages": "Другие языки",
+            "andOthers": "и другие",
             "currentPageContents": "Содержание страницы:",
             "directorySegments": {
                 "books": "Книги",
@@ -125,6 +145,8 @@
         "dotco": {
             "native": "Deutsch",
             "short": "de",
+            "moreLanguages": "Weitere Sprachen",
+            "andOthers": "und weitere",
             "currentPageContents": "Inhalt dieser Seite:",
             "directorySegments": {
                 "books": "Bücher",
@@ -137,6 +159,8 @@
         "fraso": {
             "native": "français",
             "short": "fr",
+            "moreLanguages": "Autres langues",
+            "andOthers": "et d’autres",
             "currentPageContents": "Contenu de la page :",
             "directorySegments": {
                 "books": "Livres",
@@ -149,6 +173,8 @@
         "baurgulugu": {
             "native": "galego",
             "short": "gl",
+            "moreLanguages": "Máis linguas",
+            "andOthers": "e outras",
             "currentPageContents": "Contido desta páxina:",
             "directorySegments": {
                 "books": "Libros",
@@ -161,6 +187,8 @@
         "sfe'ero": {
             "native": "svenska",
             "short": "sv",
+            "moreLanguages": "Fler språk",
+            "andOthers": "och andra",
             "currentPageContents": "Innehåll på den här sidan:",
             "directorySegments": {
                 "books": "Böcker",
@@ -173,6 +201,8 @@
         "tokpona": {
             "native": "toki pona",
             "short": "tok",
+            "moreLanguages": "toki ante",
+            "andOthers": "en toki ante",
             "currentPageContents": "ijo pi lipu ni:",
             "directorySegments": {
                 "books": "lipu suli",
@@ -185,6 +215,8 @@
         "bantugulu": {
             "native": "Tagalog",
             "short": "tl",
+            "moreLanguages": "Iba pang wika",
+            "andOthers": "at iba pa",
             "currentPageContents": "Mga nilalaman ng pahinang ito:",
             "directorySegments": {
                 "books": "Mga libro",
@@ -197,6 +229,8 @@
         "balgaro": {
             "native": "български",
             "short": "bg",
+            "moreLanguages": "Още езици",
+            "andOthers": "и други",
             "currentPageContents": "Съдържание на страницата:",
             "directorySegments": {
                 "books": "Книги",
@@ -209,6 +243,8 @@
         "dzena stuna slovo": {
             "native": "рѹсьскыи",
             "short": "orv",
+            "moreLanguages": "Инии ѩзыци",
+            "andOthers": "и инии",
             "siteLocale": false,
             "currentPageContents": "Съдьржаниѥ страницѧ:",
             "directorySegments": {

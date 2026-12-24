@@ -25,7 +25,10 @@ type ReaderRow =
   | { figure: string }
   | { verse: string; kind: "heading" | "meta" | "body"; cells: (string | string[][])[] };
 
+export const primaryColumnCount = 3;
+
 export type KorporaReader = {
+  moreLanguages: string;
   slug: string;
   columns: ReaderColumn[];
   rows: ReaderRow[];
@@ -33,7 +36,7 @@ export type KorporaReader = {
 
 /** Render the same table from compact page data during export and client navigation. */
 export function renderKorporaReader(
-  { columns, rows }: KorporaReader,
+  { columns, rows, moreLanguages }: KorporaReader,
   orthography: Orthography = defaultOrthography,
 ) {
   const numVisible = columns.filter(({ visible }) => visible).length;
@@ -84,9 +87,17 @@ export function renderKorporaReader(
 
   // Copy and Check paths from Lucide (ISC, https://lucide.dev/license).
   const icon = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
+  const overflow = buttons.length > primaryColumnCount
+    ? `<details class="korpora__more">
+        <summary aria-label="${escapeHtml(moreLanguages)}" title="${escapeHtml(moreLanguages)}">
+          <svg ${icon}><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div>${buttons.slice(primaryColumnCount).join("\n")}</div>
+      </details>`
+    : "";
   return {
     columns: columns.map(({ id }) => id).join(","),
-    toolbarHtml: `${buttons.join("\n  ")}
+    toolbarHtml: `${buttons.slice(0, primaryColumnCount).join("\n  ")}${overflow}
       <button type="button" class="korpora__copy" aria-label="Copy selected cells" title="Copy selected cells" disabled>
         <svg ${icon} data-copy-icon="copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
         <svg ${icon} data-copy-icon="check"><path d="M20 6 9 17l-5-5"/></svg>

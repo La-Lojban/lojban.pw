@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { renderKorporaReader } from "../lib/korpora/readerHtml";
+import locales from "../config/locales.json";
 import { buildKorporaReader, loadProcessedCorpus } from "../lib/korpora/corpusCore";
 
 test("Lojban precedes page language, other translations and explicit column ordering", () => {
@@ -18,4 +20,27 @@ test("Lojban precedes page language, other translations and explicit column orde
     assert.ok(first && "cells" in first);
     assert.equal(first.cells[0], source.columns[expected[0]][0], slug);
   }
+});
+
+test("the chevron and metadata use the same three columns in every locale", () => {
+  const source = loadProcessedCorpus("gospel-of-mark");
+  assert.ok(source);
+  for (const [key, locale] of Object.entries(locales.languages)) {
+    const reader = buildKorporaReader(source, key);
+    const { toolbarHtml } = renderKorporaReader({ ...reader, rows: [] });
+    const [primary, extra] = toolbarHtml.split("<details");
+    assert.equal(primary.match(/korpora__toggle/g)?.length, 3);
+    assert.ok(extra.includes(`aria-label="${locale.moreLanguages}"`));
+    assert.ok(extra.includes('data-korpora-col="rusko"'));
+    assert.ok(reader.languageSummary.endsWith(locale.andOthers));
+    if (key === "glico") assert.equal(reader.languageSummary, "Lojban, English, Ancient Greek and others");
+  }
+});
+
+test("three columns need neither a chevron nor an overflow suffix", () => {
+  const source = loadProcessedCorpus("forest-nymph");
+  assert.ok(source);
+  const reader = buildKorporaReader(source, "glico");
+  assert.equal(reader.languageSummary, "Lojban, English, Bulgarian");
+  assert.doesNotMatch(renderKorporaReader(reader).toolbarHtml, /<details/);
 });

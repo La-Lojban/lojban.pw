@@ -6,13 +6,15 @@ import fs from "fs";
 import path from "path";
 import { csvParseRows } from "d3-dsv";
 import matter from "gray-matter";
-import { escapeHtml, type KorporaReader } from "./readerHtml";
+import { escapeHtml, primaryColumnCount, type KorporaReader } from "./readerHtml";
 import { sluggify } from "../html-prettifier/slugger";
 import locales from "../../config/locales.json";
 import { getKorporaTsvPath, getPublicAssetsPath } from "../paths";
 
 type LangRecord = Record<string, {
   native: string;
+  moreLanguages: string;
+  andOthers: string;
   short: string;
   direction?: string;
   corpusAliases?: string[];
@@ -402,7 +404,7 @@ function readerColumnGroup(basename: string, lang: string) {
 export function buildKorporaReader(
   data: ProcessedCorpusData,
   pageLangKey: string
-): KorporaReader {
+): KorporaReader & { languageSummary: string } {
   const { columns, langs, figurePlacements, rowKinds, verses, nowrapColIds, rtlColIds, columnsWithTables } = data;
   const sidecar = readKorporaSidecarFields(data.basename);
   // Frontmatter maps source headers to reader labels in display order.
@@ -420,6 +422,21 @@ export function buildKorporaReader(
   const visible = new Set(preferred?.length ? preferred : langsOrdered);
   const nowrapSet = new Set(nowrapColIds);
   const rtlSet = new Set(rtlColIds);
+  const locale = langInfo[pageLangKey] ?? langInfo.glico;
+  const labelFor = (lang: string) => sidecar.columns?.get(lang) ?? corpusColumnLabel(lang);
+  const names = Intl.DisplayNames.supportedLocalesOf(locale.short).length
+    ? new Intl.DisplayNames(locale.short, { type: "language", fallback: "none" })
+    : undefined;
+  const labels = langsOrdered.slice(0, primaryColumnCount).map((lang) => {
+    const code = langInfo[lang]?.short ?? (lang === "suomi" ? "fi" : undefined);
+    // Keep the reader’s distinct labels for Lojban editions.
+    if (!code || code.startsWith("jbo")) return labelFor(lang);
+    return names?.of(code) ?? labelFor(lang);
+  });
+  const separator = locale.short === "zh" ? "、" : locale.short === "ar" ? "، " : ", ";
+  const suffix = langsOrdered.length > primaryColumnCount
+    ? (locale.short === "zh" ? "" : " ") + locale.andOthers
+    : "";
   const readerColumns = langsOrdered.map((lang) => {
     const id = cssifyName(lang);
     const isLojban = group(lang) < 2;
@@ -428,7 +445,7 @@ export function buildKorporaReader(
     const language = code ? ` lang="${escapeHtml(code)}"` : "";
     return {
       id,
-      label: escapeHtml(sidecar.columns?.get(lang) ?? corpusColumnLabel(lang)),
+      label: escapeHtml(labelFor(lang)),
       attributes: `data-korpora-col="${id}"${nowrap}${language}`,
       visible: visible.has(lang),
       isLojban,
@@ -460,7 +477,13 @@ export function buildKorporaReader(
     });
   }
 
-  return { slug: `texts/${data.slug}`, columns: readerColumns, rows };
+  return {
+    slug: `texts/${data.slug}`,
+    columns: readerColumns,
+    rows,
+    moreLanguages: locale.moreLanguages,
+    languageSummary: labels.join(separator) + suffix,
+  };
 }
 
 export function getCorpusPostFields(

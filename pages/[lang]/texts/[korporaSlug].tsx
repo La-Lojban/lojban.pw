@@ -24,8 +24,8 @@ import {
   korporaLanguageKeys,
   resolveKorporaDisplayTitle,
   resolveKorporaAuthorLine,
-  resolveKorporaDescriptionLine,
   resolveKorporaCoverImage,
+  resolveKorporaDescriptionLine,
   readKorporaPreambleBodyMarkdown,
 } from "../../../lib/korpora/corpusCore";
 import { TPost } from "../../../types/post";
@@ -166,13 +166,11 @@ export async function getStaticProps({
 
   const langKey = langKeyFromShort(params.lang);
   const reader = buildKorporaReader(data, langKey);
+  const { languageSummary } = reader;
   const meta = getCorpusPostFields(data, langKey);
   const pageTitle = resolveKorporaDisplayTitle(params.korporaSlug, meta.title);
   const authorName = resolveKorporaAuthorLine(params.korporaSlug, meta.author);
-  const descriptionLine = resolveKorporaDescriptionLine(
-    params.korporaSlug,
-    meta.description
-  );
+  const descriptionLine = [pageTitle, authorName, languageSummary].filter(Boolean).join(" | ");
 
   const preamblePath = getPreambleMdPath(params.korporaSlug);
   let preambleHtml = "";
@@ -201,13 +199,13 @@ export async function getStaticProps({
     "meta.title": pageTitle,
     "meta.type": "korpora",
     "meta.description": descriptionLine,
-    "meta.keywords": meta.keywords,
+    "meta.keywords": [pageTitle, languageSummary].join(", "),
     "meta.author": authorName,
     "meta.priority": meta.priority,
     date: "",
     coverImage,
     author: { name: authorName, picture: "" },
-    excerpt: descriptionLine,
+    excerpt: resolveKorporaDescriptionLine(params.korporaSlug, meta.description),
     content: preambleHtml,
     toc,
     imgs: imgs as GalleryImg[],

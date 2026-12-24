@@ -1017,6 +1017,7 @@ article section.korpora {
   @apply flex flex-wrap items-center gap-1.5 font-sans;
 }
 
+.korpora__more summary,
 .korpora__toggle,
 .korpora__copy {
   @apply inline-flex min-h-9 items-center rounded-md border border-brown-200 bg-white px-2.5 text-sm font-medium text-brown-800;
@@ -1031,6 +1032,7 @@ article section.korpora {
   @apply border-brown-600;
 }
 
+.korpora__more summary:focus-visible,
 .korpora__toggle:focus-visible,
 .korpora__copy:focus-visible {
   outline: 2px solid var(--korpora-accent);
@@ -1041,11 +1043,33 @@ article section.korpora {
   cursor: default;
 }
 
+.korpora__toolbar:has(.korpora__more[open]) {
+  @apply items-start;
+}
+
+.korpora__more summary {
+  @apply cursor-pointer list-none;
+}
+
+.korpora__more summary::-webkit-details-marker {
+  display: none;
+}
+
+.korpora__more[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.korpora__more > div {
+  @apply mt-1 flex flex-wrap gap-1.5;
+}
+
+.korpora__more summary,
 .korpora__copy {
   @apply justify-center;
   @apply w-9 shrink-0 p-0;
 }
 
+.korpora__more summary svg,
 .korpora__copy svg {
   @apply h-4 w-4;
 }
